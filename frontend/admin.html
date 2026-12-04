@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — KidsandCloud</title>
+  <link rel="stylesheet" href="/css/style.css?v=1120">
+  <link rel="stylesheet" href="/css/admin.css?v=1118">
+    <link rel="manifest" href="/admin-manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IK Admin">
+  <meta name="application-name" content="IK Admin">
+  <meta name="theme-color" content="#2f1808">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png?v=11">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png?v=11">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=11">
+  <link rel="shortcut icon" href="/assets/images/favicon.ico?v=11">
+  <script src="/js/security.js?v=1118"></script>
+</head>
+
+<body class="admin-body">
+  <!-- ==========================================================================
+       ADMIN AUTHENTICATION LOGIN SCREEN
+       ========================================================================== -->
+  <div id="adminLoginScreen" class="admin-login-overlay">
+    <div class="admin-login-card">
+      <div class="admin-login-header">
+        <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" style="height: 56px; width: auto; max-width: 230px; object-fit: contain; margin: 0 auto 14px; display: block;">
+        <span class="brand-badge" style="margin-top: 6px;">BABY &amp; MOTHER CLOTHING ADMIN HUB</span>
+        <p style="color: var(--admin-muted); font-size: 13px; margin-top: 8px;">Please enter administrator credentials to manage KidsandCloud clothing catalog, orders &amp; settings</p>
+      </div>
+
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+        <div id="loginErrorMessage" class="login-error-alert" style="display: none;"></div>
+
+        <div class="form-field" style="margin-bottom: 16px;">
+          <label>Admin Email / Username *</label>
+          <input type="text" id="adminLoginUser" placeholder="jalakandeshwaran" required autocomplete="username">
+        </div>
+
+        <div class="form-field" style="margin-bottom: 20px;">
+          <label>Password *</label>
+          <input type="password" id="adminLoginPass" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn-admin btn-admin-primary"
+          style="width: 100%; justify-content: center; padding: 12px; font-size: 15px;">
+          🔐 Sign In to Admin Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Admin App Shell (Hidden when logged out) -->
+  <div id="adminAppShell" style="display: none; flex-direction: column; width: 100%; min-height: 100vh;">
+
+    <!-- ==========================================================================
+       SIDEBAR NAVIGATION (Matches User Screenshot Exact Items & Layout)
+       ========================================================================== -->
+        <!-- ==========================================================================
+       MOBILE TOP NAVIGATION BAR (Visible on mobile screens <= 820px)
+       ========================================================================== -->
+    <header class="ik-mobile-topbar" id="ikMobileTopbar">
+      <div class="ik-mobile-topbar-left">
+        <button type="button" class="ik-mobile-menu-btn" id="ikMobileMenuBtn" onclick="toggleAdminSidebar()" aria-label="Open navigation menu">
+          <span class="ik-menu-icon">&#9776;</span>
+          <span class="ik-menu-text">Menu</span>
+        </button>
+        <div class="ik-mobile-brand" onclick="switchAdminTab('orders')" title="KidsandCloud Admin">
+          <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" class="ik-mobile-logo">
+          <span class="brand-badge">ADMIN</span>
+        </div>
+      </div>
+      <div class="ik-mobile-topbar-right">
+        <button type="button" class="ik-mobile-action-btn" id="btnEnableOrderNotifMobile" style="display: none; background: #f59e0b; color: #ffffff; border: none; font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 11px;" onclick="requestOrderNotificationPermission()" title="Enable Mobile Order Alerts">🔔 Alerts</button>
+        <button type="button" class="ik-mobile-action-btn" id="btnInstallAdminAppMobile" style="display: none; background: #0284c7; color: #ffffff; border: none; font-weight: 700; padding: 4px 10px; border-radius: 6px;" onclick="triggerAdminAppInstall()" title="Install Admin Mobile App">📲 App</button>
+        <a href="/" target="_blank" class="ik-mobile-action-btn" title="View Customer Store">&#128722; Store</a>
+        <button type="button" class="ik-mobile-action-btn" onclick="refreshOrdersData()" title="Refresh Orders">&#128260;</button>
+      </div>
+    </header>
+
+    <!-- Mobile Horizontal Quick Tab Bar (Swipeable) -->
+    <nav class="ik-mobile-tab-bar" id="ikMobileTabBar">
+      <button type="button" class="ik-tab-pill active" data-tab="orders" onclick="switchAdminTab('orders')">&#128230; Orders</button>
+      <button type="button" class="ik-tab-pill" data-tab="whatsapp-orders" onclick="switchAdminTab('whatsapp-orders')">&#128172; WhatsApp Orders</button>
+      <button type="button" class="ik-tab-pill" data-tab="abandoned" onclick="switchAdminTab('abandoned')">&#128722; Abandoned</button>
+      <button type="button" class="ik-tab-pill" data-tab="analytics" onclick="switchAdminTab('analytics')">&#128202; Visitors</button>
+      <button type="button" class="ik-tab-pill" data-tab="products" onclick="switchAdminTab('products')">&#128092; Products</button>
+      <button type="button" class="ik-tab-pill" data-tab="combos" onclick="switchAdminTab('combos')">&#127857; Combos</button>
+      <button type="button" class="ik-tab-pill" data-tab="users" onclick="switchAdminTab('users')">&#128101; Users</button>
+      <button type="button" class="ik-tab-pill" data-tab="shipping" onclick="switchAdminTab('shipping')">&#128666; Shipping</button>
+      <button type="button" class="ik-tab-pill" data-tab="coupons" onclick="switchAdminTab('coupons')">&#127991; Coupons</button>
+      <button type="button" class="ik-tab-pill" onclick="toggleAdminSidebar(true)">&#9776; All Tabs...</button>
+    </nav>
+
+    <!-- Sidebar Backdrop for Mobile overlay -->
+    <div class="ik-drawer-backdrop" id="ikDrawerBackdrop" onclick="toggleAdminSidebar(false)"></div>
+
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+          <div class="brand-title">
+            <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud Logo" class="brand-image">
+            <span class="brand-badge">ADMIN</span>
+          </div>
+          <button type="button" class="ik-sidebar-close-btn" onclick="toggleAdminSidebar(false)" aria-label="Close menu">&times;</button>
+        </div>
+        <div style="font-size: 12px; color: var(--admin-muted); margin-top: 4px;"><span>Once You Try, You Can’t
+            Stop!</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- 1. Orders (Default active matching screenshot) -->
+        <a class="sidebar-item active" data-tab="orders">
+          <span class="item-icon">📦</span>
+          <span>Orders</span>
+        </a>
+        <!-- 1b. WhatsApp Converted Orders -->
+        <a class="sidebar-item" data-tab="whatsapp-orders" id="sidebarNavWhatsappOrders">
+          <span class="item-icon">💬</span>
+          <span>WhatsApp Orders</span>
+          <span id="sidebarWhatsappOrdersBadge" style="display:none; margin-left:auto; font-size:10px; font-weight:800; background:#22c55e; color:#fff; padding:2px 7px; border-radius:10px;">0</span>
+        </a>
+
+        <!-- 1b. Abandoned Checkouts -->
+        <a class="sidebar-item" data-tab="abandoned" id="sidebarNavAbandoned">
+          <span class="item-icon">🛒</span>
+          <span>Abandoned Orders</span>
+          <span id="sidebarAbandonedBadge" style="display:none; margin-left:auto; font-size:10px; font-weight:800; background:#f97316; color:#fff; padding:2px 7px; border-radius:10px;">0</span>
+        </a>
+
+        <!-- 1c. Visitor Analytics & Meta Ad Tracker -->
+        <a class="sidebar-item" data-tab="analytics" id="sidebarNavAnalytics">
+          <span class="item-icon">📊</span>
+          <span>Visitor Analytics</span>
+          <span id="sidebarVisitorsBadge" style="margin-left:auto; font-size:10px; font-weight:800; background:#3b82f6; color:#fff; padding:2px 7px; border-radius:10px;">0 TODAY</span>
+        </a>
+
+
+        <!-- 2. Products -->
+        <a class="sidebar-item" data-tab="products">
+          <span class="item-icon">🛍️</span>
+          <span>Products</span>
+        </a>
+
+        <!-- 2b. Combo Selection -->
+        <a class="sidebar-item" data-tab="combos">
+          <span class="item-icon">🍱</span>
+          <span>Combo Selection</span>
+        </a>
+
+        <!-- 3. Categories (Parent Taxonomies) -->
+        <a class="sidebar-item" data-tab="categories">
+          <span class="item-icon">📂</span>
+          <span>Categories</span>
+        </a>
+
+        <!-- 4. Subcategories -->
+        <a class="sidebar-item" data-tab="subcategories">
+          <span class="item-icon">📑</span>
+          <span>Subcategories</span>
+        </a>
+
+        <!-- 5. Users -->
+        <a class="sidebar-item" data-tab="users">
+          <span class="item-icon">👥</span>
+          <span>Users</span>
+        </a>
+
+        <!-- 5. Shipping -->
+        <a class="sidebar-item" data-tab="shipping">
+          <span class="item-icon">🚚</span>
+          <span>Shipping</span>
+        </a>
+
+        <!-- 6. Coupons -->
+        <a class="sidebar-item" data-tab="coupons">
+          <span class="item-icon">🏷️</span>
+          <span>Coupons</span>
+        </a>
+
+
+        <!-- 7. Inventory Alerts -->
+        <a class="sidebar-item" data-tab="inventory">
+          <span class="item-icon">⚠️</span>
+          <span>Inventory Alerts</span>
+        </a>
+
+        <!-- 8. Best Sellers & Stock -->
+        <a class="sidebar-item" data-tab="bestsellers">
+          <span class="item-icon">🔥</span>
+          <span>Best Sellers & Stock</span>
+        </a>
+
+
+        <!-- 9. Customer Reviews -->
+        <a class="sidebar-item" data-tab="reviews">
+          <span class="item-icon">&#11088;</span>
+          <span>Customer Reviews</span>
+        </a>
+
+        <!-- 10. Customer Moments Gallery -->
+        <a class="sidebar-item" data-tab="gallery">
+          <span class="item-icon">📸</span>
+          <span>Customer Gallery</span>
+        </a>
+
+        <!-- 11. Announcement Bar -->
+        <a class="sidebar-item" data-tab="announcement">
+          <span class="item-icon">📢</span>
+          <span>Announcement Bar</span>
+        </a>
+
+        <!-- 12. Website Control (Maintenance Mode) -->
+        <a class="sidebar-item" data-tab="websitecontrol" id="sidebarNavWebsiteControl">
+          <span class="item-icon">🛠️</span>
+          <span>Website Control</span>
+          <span id="sidebarMaintenanceBadge" style="display:none; margin-left:auto; font-size:10px; font-weight:800; background:#ef4444; color:#fff; padding:2px 7px; border-radius:10px; letter-spacing:0.5px;">ON</span>
+        </a>
+
+        <!-- 13. Resend Email Automation -->
+        <a class="sidebar-item" data-tab="email">
+          <span class="item-icon">📧</span>
+          <span>Email Automation</span>
+        </a>
+
+        <!-- Logout -->
+        <a href="#" class="sidebar-item logout-item" onclick="handleAdminLogout(event)"
+          title="Sign out of Admin Dashboard">
+          <span class="item-icon">↪️</span>
+          <span>Logout</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ==========================================================================
+       MAIN ADMIN CONTENT
+       ========================================================================== -->
+    <main class="admin-main">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="admin-title-wrap">
+          <h1 id="adminPageTitle">Orders Management</h1>
+          <p>Live merchant management portal for KidsandCloud</p>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Topbar Website Status Pill -->
+          <div id="topbarSiteStatusPill" onclick="switchAdminTab('websitecontrol')" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; border: 1px solid #bbf7d0; background: #f0fdf4; color: #15803d;" title="Click to manage Website Control & Maintenance Mode">
+            <span id="topbarStatusDot" style="width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; box-shadow: 0 0 0 2px rgba(34,197,94,0.3);"></span>
+            <span id="topbarStatusText">Website: Live</span>
+          </div>
+
+          <button type="button" id="btnEnableOrderNotifDesktop" class="btn-admin" style="display: none; background: #f59e0b; color: #ffffff; border-color: #d97706; font-weight: 700;" onclick="requestOrderNotificationPermission()" title="Enable Real-Time Order Notifications">🔔 Enable Order Alerts</button>
+          <button type="button" id="btnInstallAdminApp" class="btn-admin" style="display: none; background: #0284c7; color: #ffffff; border-color: #0284c7; font-weight: 700;" onclick="triggerAdminAppInstall()">📲 Install Admin App</button>
+          <a href="/" target="_blank" class="btn-admin btn-admin-outline">🛒 View Customer Store</a>
+          <button class="btn-admin btn-admin-outline" style="border-color:#16a34a;color:#16a34a;font-weight:700;" onclick="openRecoverOrderModal()">🔄 Recover Razorpay Order</button>
+          <button class="btn-admin btn-admin-primary" onclick="exportOrdersCSV()">⬇️ Export CSV</button>
+        </div>
+      </header>
+
+      <!-- Stat Highlights -->
+      <section class="admin-stats-grid">
+        <div class="admin-stat-card" style="border-left: 4px solid #10b981;">
+          <div class="stat-header">
+            <span class="stat-label" style="font-weight: 700; color: #065f46;">
+              <span id="adminRevenueCardLabel">Today Revenue</span> <span id="adminRevenueCardBadge" style="background: #dcfce7; color: #15803d; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 4px;">TODAY</span>
+            </span>
+            <span class="stat-icon" style="background: #ecfdf5; color: #10b981;">💵</span>
+          </div>
+          <div class="stat-value" id="adminTodayRevenue" style="color: #047857;">₹0</div>
+          <div class="stat-sub" id="adminTodayRevenueSub">0 orders placed today (IST)</div>
+        </div>
+
+        <div class="admin-stat-card" style="border-left: 4px solid #3b82f6;">
+          <div class="stat-header">
+            <span class="stat-label" style="font-weight: 700; color: #1e40af;">
+              <span id="adminOrdersCardLabel">Today Orders</span> <span id="adminOrdersCardBadge" style="background: #eff6ff; color: #1d4ed8; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 4px;">TODAY</span>
+            </span>
+            <span class="stat-icon" style="background: #eff6ff; color: #3b82f6;">🛒</span>
+          </div>
+          <div class="stat-value" id="adminTodayOrders" style="color: #1d4ed8;">0</div>
+          <div class="stat-sub" id="adminTodayOrdersSub">Today's confirmed orders</div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Total Revenue</span>
+            <span class="stat-icon" style="background: #ecfdf5; color: #10b981;">💰</span>
+          </div>
+          <div class="stat-value" id="adminTotalSales">₹0</div>
+          <div class="stat-sub" id="adminTotalSalesSub">From online &amp; WhatsApp customer orders</div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Total Orders</span>
+            <span class="stat-icon" style="background: #eff6ff; color: #3b82f6;">📦</span>
+          </div>
+          <div class="stat-value" id="adminTotalOrders">0</div>
+          <div class="stat-sub">Across all regions</div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Active Products</span>
+            <span class="stat-icon" style="background: #fffbeb; color: #f59e0b;">🛍️</span>
+          </div>
+          <div class="stat-value" id="adminTotalProducts">0</div>
+          <div class="stat-sub">Baby &amp; Mother clothing collections</div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Stock Alerts</span>
+            <span class="stat-icon" style="background: #fef2f2; color: #ef4444;">⚠️</span>
+          </div>
+          <div class="stat-value" id="adminTotalAlerts" style="color: #ef4444;">0</div>
+          <div class="stat-sub">Products below 20 units</div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB 1: ORDERS ===================== -->
+      <section id="tab-orders" class="admin-tab-content active">
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+            <div>
+              <h2>Customer Orders & Payment Management</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Syncing live with backend · IST Order
+                Timestamps</span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button id="refreshOrdersBtn" onclick="refreshOrdersData()" class="btn-admin" style="background: var(--admin-card); border: 1px solid var(--admin-border); color: var(--admin-text); padding: 7px 14px; font-size: 13px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;" title="Refresh orders list from server">
+                🔄 Refresh Orders
+              </button>
+              <div id="ordersStatsSummary" style="display: flex; gap: 10px; font-size: 12px; font-weight: 700;">
+                <!-- Dynamically populated stats summary -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Filters Bar -->
+          <div
+            style="background: #f8fafc; border: 1px solid var(--admin-border); border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+            <div style="flex: 1; min-width: 180px;">
+              <label
+                style="font-size: 11.5px; font-weight: 700; color: var(--admin-muted); text-transform: uppercase; display: block; margin-bottom: 4px;">Search
+                Orders</label>
+              <input type="text" id="orderSearchInput" class="admin-input" placeholder="Search Order ID, Name, Phone..."
+                oninput="applyOrderFilters()" style="width: 100%;">
+            </div>
+
+            <div style="min-width: 140px;">
+              <label
+                style="font-size: 11.5px; font-weight: 700; color: var(--admin-muted); text-transform: uppercase; display: block; margin-bottom: 4px;">Order
+                Date</label>
+              <input type="date" id="orderDateFilter" class="admin-input" onchange="applyOrderFilters()" oninput="applyOrderFilters()"
+                style="width: 100%;">
+            </div>
+
+            <div style="min-width: 140px;">
+              <label
+                style="font-size: 11.5px; font-weight: 700; color: var(--admin-muted); text-transform: uppercase; display: block; margin-bottom: 4px;">Payment
+                Method</label>
+              <select id="orderPaymentMethodFilter" class="admin-input" onchange="applyOrderFilters()"
+                style="width: 100%;">
+                <option value="ALL">All Methods</option>
+                <option value="PREPAID">Prepaid (Online)</option>
+                <option value="COD">Cash on Delivery (COD)</option>
+              </select>
+            </div>
+
+            <div style="min-width: 150px;">
+              <label
+                style="font-size: 11.5px; font-weight: 700; color: var(--admin-muted); text-transform: uppercase; display: block; margin-bottom: 4px;">Payment
+                Status</label>
+              <select id="orderPaymentStatusFilter" class="admin-input" onchange="applyOrderFilters()"
+                style="width: 100%;">
+                <option value="ALL">All Payment Statuses</option>
+                <option value="PAID">Paid</option>
+                <option value="PARTIALLY PAID">Partially Paid</option>
+                <option value="PENDING">Pending</option>
+                <option value="UNPAID">Unpaid</option>
+              </select>
+            </div>
+
+            <div style="min-width: 150px;">
+              <label
+                style="font-size: 11.5px; font-weight: 700; color: var(--admin-muted); text-transform: uppercase; display: block; margin-bottom: 4px;">Fulfillment
+                Status</label>
+              <select id="orderStatusFilter" class="admin-input" onchange="applyOrderFilters()" style="width: 100%;">
+                <option value="ALL">All Fulfillment Statuses</option>
+                <option value="Pending">⏳ Pending</option>
+                <option value="Processing">📦 Processing</option>
+                <option value="Shipped">🚚 Shipped</option>
+                <option value="Delivered">✅ Delivered</option>
+                <option value="Cancelled">❌ Cancelled</option>
+              </select>
+            </div>
+
+            <div>
+              <button type="button" class="btn-admin btn-admin-outline" onclick="resetOrderFilters()"
+                style="height: 38px; padding: 0 14px; font-size: 12px;">
+                🔄 Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID & Date (IST)</th>
+                  <th>Customer & Shipping State</th>
+                  <th>Items & Quantities</th>
+                  <th>Order Financials</th>
+                  <th>Payment Details</th>
+                  <th>Fulfillment Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody">
+                <!-- Rendered via admin.js?v=93 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      
+      <!-- ===================== TAB: VISITOR & AD ANALYTICS ===================== -->
+      <section id="tab-analytics" class="admin-tab-content">
+        <div class="admin-panel" style="margin-bottom: 24px;">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+            <div>
+              <h2>📊 Daily Website Visitors & Meta Ad Tracker</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Live visitor traffic, Meta ad conversions & device analytics (IST)</span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <span id="analyticsLastUpdated" style="font-size: 12px; color: var(--admin-muted);">Live Sync</span>
+              <button onclick="loadVisitorAnalytics()" class="btn-admin btn-admin-primary" style="padding: 7px 14px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;">
+                🔄 Refresh Traffic
+              </button>
+            </div>
+          </div>
+
+          <!-- Top KPI Cards -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 20px 0;">
+            <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; font-weight: 700; color: #1e40af;">👥 Today's Total Visitors</span>
+                <span style="font-size: 20px;">🚀</span>
+              </div>
+              <div id="analyticsTodayVisitors" style="font-size: 32px; font-weight: 800; color: #1d4ed8; margin: 8px 0 4px;">0</div>
+              <div style="font-size: 12px; color: #3b82f6;" id="analyticsTodayViewsSub">0 total pageviews today</div>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; font-weight: 700; color: #0f172a;">📱 Meta Ads (Insta / FB)</span>
+                <span style="font-size: 20px;">🎯</span>
+              </div>
+              <div id="analyticsMetaAdVisitors" style="font-size: 32px; font-weight: 800; color: #0f172a; margin: 8px 0 4px;">0</div>
+              <div style="font-size: 12px; color: #64748b;" id="analyticsMetaViewsSub">Direct clicks from your paid ads</div>
+            </div>
+
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; font-weight: 700; color: #166534;">🌐 Direct & Organic</span>
+                <span style="font-size: 20px;">🔍</span>
+              </div>
+              <div id="analyticsDirectVisitors" style="font-size: 32px; font-weight: 800; color: #15803d; margin: 8px 0 4px;">0</div>
+              <div style="font-size: 12px; color: #22c55e;" id="analyticsDirectViewsSub">Google search & direct visitors</div>
+            </div>
+
+            <div style="background: #fefce8; border: 1px solid #fef08a; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; font-weight: 700; color: #854d0e;">📱 Device Breakdown</span>
+                <span style="font-size: 20px;">⚡</span>
+              </div>
+              <div id="analyticsDeviceBreakdown" style="font-size: 22px; font-weight: 800; color: #a16207; margin: 12px 0 4px;">0% Mobile</div>
+              <div style="font-size: 12px; color: #ca8a04;" id="analyticsDeviceSub">Mobile vs Desktop</div>
+            </div>
+          </div>
+
+          <!-- 7-Day Trend & Top Pages -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 24px;">
+            <!-- Past 7 Days Table -->
+            <div style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 18px 20px;">
+              <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 15px;">📅 Past 7 Days Daily Traffic</h3>
+              <div class="table-responsive">
+                <table class="admin-table" style="font-size: 13px;">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Total Visitors</th>
+                      <th>Meta Ads</th>
+                      <th>Direct / Google</th>
+                      <th>Total Views</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analyticsTrendTableBody">
+                    <tr><td colspan="5" style="text-align: center; color: var(--admin-muted);">Loading daily trend...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            
+            <!-- Top Cities & Districts -->
+            <div style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 18px 20px;">
+              <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 15px;">📍 Top Visitor Cities &amp; Districts</h3>
+              <div class="table-responsive">
+                <table class="admin-table" style="font-size: 13px;">
+                  <thead>
+                    <tr>
+                      <th>City / Region</th>
+                      <th>Visitors Today</th>
+                      <th>Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analyticsTopCitiesTableBody">
+                    <tr><td colspan="3" style="text-align: center; color: var(--admin-muted);">Loading visitor cities...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Top Visited Pages & Products -->
+            <div style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 18px 20px;">
+              <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 15px;">🔥 Most Viewed Products & Pages Today</h3>
+              <div class="table-responsive">
+                <table class="admin-table" style="font-size: 13px;">
+                  <thead>
+                    <tr>
+                      <th>Page / Product</th>
+                      <th>Views Today</th>
+                      <th>Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analyticsTopPagesTableBody">
+                    <tr><td colspan="3" style="text-align: center; color: var(--admin-muted);">Loading page views...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Recent Visitors Log -->
+          <div style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 18px 20px; margin-top: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h3 style="margin: 0; font-size: 15px;">⚡ Recent Live Website Activity (Last 25 Visitors)</h3>
+              <span style="font-size: 11px; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-weight: 700;">LIVE FEED</span>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table" style="font-size: 12.5px;">
+                <thead>
+                  <tr>
+                    <th>Time (IST)</th>
+                    <th>Location (City, State)</th>
+                    <th>Source</th>
+                    <th>Device</th>
+                    <th>Page Visited</th>
+                    <th>Ad Campaign</th>
+                  </tr>
+                </thead>
+                <tbody id="analyticsRecentTableBody">
+                  <tr><td colspan="5" style="text-align: center; color: var(--admin-muted);">Waiting for website visitors...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB: ABANDONED CHECKOUTS ===================== -->
+      <section id="tab-abandoned" class="admin-tab-content">
+        <!-- Overview Summary Stat Cards -->
+        <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
+          <div class="admin-panel" style="padding: 18px 20px; border-left: 4px solid #f97316; margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--admin-muted); font-weight: 600;">Active Abandoned Checkouts</div>
+            <div id="abandonedTotalCount" style="font-size: 26px; font-weight: 800; color: #ea580c; margin-top: 6px;">0</div>
+            <div style="font-size: 11px; color: var(--admin-muted); margin-top: 4px;">Potential customers who dropped off</div>
+          </div>
+
+          <div class="admin-panel" style="padding: 18px 20px; border-left: 4px solid #ef4444; margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--admin-muted); font-weight: 600;">Potential Recoverable Revenue</div>
+            <div id="abandonedLostRevenue" style="font-size: 26px; font-weight: 800; color: #dc2626; margin-top: 6px;">₹0</div>
+            <div style="font-size: 11px; color: var(--admin-muted); margin-top: 4px;">Value of currently unpaid carts</div>
+          </div>
+
+          <div class="admin-panel" style="padding: 18px 20px; border-left: 4px solid #10b981; margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--admin-muted); font-weight: 600;">Successfully Recovered</div>
+            <div id="abandonedRecoveredCount" style="font-size: 26px; font-weight: 800; color: #059669; margin-top: 6px;">0 Recovered</div>
+            <div style="font-size: 11px; color: var(--admin-muted); margin-top: 4px;">Orders converted through follow-up</div>
+          </div>
+        </div>
+
+        <!-- Main Panel Table Card -->
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+            <div>
+              <h2 style="display: flex; align-items: center; gap: 8px;">🛒 Abandoned Checkouts & Unpaid Orders</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">
+                Customers who filled in shipping details and reached payment, but did not finish transaction.
+              </span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button onclick="refreshAbandonedCheckouts()" class="btn-admin" style="background: var(--admin-card); border: 1px solid var(--admin-border); color: var(--admin-text); padding: 7px 14px; font-size: 13px; border-radius: 8px; cursor: pointer;">
+                🔄 Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div style="padding: 16px 20px; background: #f8fafc; border-bottom: 1px solid var(--admin-border); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <span style="font-size: 12px; font-weight: 700; color: var(--admin-muted); text-transform: uppercase;">Status:</span>
+              <button id="abnFilterAll" onclick="filterAbandonedCheckouts('all')" class="btn-sm active" style="padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1px solid #cbd5e1; background: #0f172a; color: #fff;">All</button>
+              <button id="abnFilterAbandoned" onclick="filterAbandonedCheckouts('abandoned')" class="btn-sm" style="padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #475569;">⚠️ Unpaid (Abandoned)</button>
+              <button id="abnFilterRecovered" onclick="filterAbandonedCheckouts('recovered')" class="btn-sm" style="padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #475569;">✅ Recovered</button>
+            </div>
+
+            <div style="position: relative; min-width: 260px;">
+              <input type="text" id="abandonedSearchInput" oninput="searchAbandonedCheckouts(this.value)" placeholder="Search by name, phone, city..." style="width: 100%; padding: 7px 12px; border: 1px solid var(--admin-border); border-radius: 8px; font-size: 13px;">
+            </div>
+          </div>
+
+          <!-- Abandoned Table -->
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Checkout Time</th>
+                  <th>Customer Info</th>
+                  <th>Selected Items & Varieties</th>
+                  <th>Cart Value</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminAbandonedTableBody">
+                <!-- Rendered dynamically via admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB: WHATSAPP CONVERTED ORDERS ===================== -->
+      <section id="tab-whatsapp-orders" class="admin-tab-content">
+        <!-- WhatsApp Stat Cards (Dedicated Dashboard) -->
+        <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
+          <div class="admin-panel" style="padding: 18px 20px; border-left: 4px solid #22c55e; margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--admin-muted); font-weight: 600;">💬 WhatsApp Total Revenue</div>
+            <div id="waTotalRevenue" style="font-size: 26px; font-weight: 800; color: #15803d; margin-top: 6px;">₹0</div>
+            <div style="font-size: 11px; color: var(--admin-muted); margin-top: 4px;">Direct payments collected via WhatsApp</div>
+          </div>
+
+          <div class="admin-panel" style="padding: 18px 20px; border-left: 4px solid #0284c7; margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--admin-muted); font-weight: 600;">📦 WhatsApp Converted Orders</div>
+            <div id="waTotalOrdersCount" style="font-size: 26px; font-weight: 800; color: #0369a1; margin-top: 6px;">0 Orders</div>
+            <div style="font-size: 11px; color: var(--admin-muted); margin-top: 4px;">Orders converted from chat &amp; direct payment</div>
+          </div>
+
+          <div class="admin-panel" style="padding: 18px 20px; border-left: 4px solid #f59e0b; margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--admin-muted); font-weight: 600;">🚚 Pending Shipments</div>
+            <div id="waPendingShipmentCount" style="font-size: 26px; font-weight: 800; color: #b45309; margin-top: 6px;">0 Pending</div>
+            <div style="font-size: 11px; color: var(--admin-muted); margin-top: 4px;">Orders waiting to be packed &amp; dispatched</div>
+          </div>
+
+          <div class="admin-panel" style="padding: 18px 20px; border-left: 4px solid #8b5cf6; margin-bottom: 0;">
+            <div style="font-size: 13px; color: var(--admin-muted); font-weight: 600;">📊 Avg Order Value (AOV)</div>
+            <div id="waAvgOrderValue" style="font-size: 26px; font-weight: 800; color: #6d28d9; margin-top: 6px;">₹0</div>
+            <div style="font-size: 11px; color: var(--admin-muted); margin-top: 4px;">Average WhatsApp order ticket size</div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Orders Table Card -->
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+            <div>
+              <h2 style="display: flex; align-items: center; gap: 8px;">💬 WhatsApp Converted Orders &amp; Fulfillment</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">
+                Orders converted from WhatsApp inquiries, chats &amp; direct payments. Manage shipping, tracking numbers &amp; customer updates.
+              </span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button onclick="refreshWhatsappOrders()" class="btn-admin" style="background: var(--admin-card); border: 1px solid var(--admin-border); color: var(--admin-text); padding: 7px 14px; font-size: 13px; border-radius: 8px; cursor: pointer;">
+                🔄 Refresh
+              </button>
+              <button onclick="exportWhatsappOrdersCSV()" class="btn-admin btn-admin-primary" style="background: #16a34a; border-color: #16a34a; padding: 7px 14px; font-size: 13px; border-radius: 8px; cursor: pointer;">
+                ⬇️ Export WhatsApp CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div style="padding: 16px 20px; background: #f8fafc; border-bottom: 1px solid var(--admin-border); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <span style="font-size: 12px; font-weight: 700; color: var(--admin-muted); text-transform: uppercase;">Shipment Status:</span>
+              <button id="waFilterAll" onclick="filterWhatsappOrders('all')" class="btn-sm active" style="padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1px solid #cbd5e1; background: #0f172a; color: #fff;">All</button>
+              <button id="waFilterPending" onclick="filterWhatsappOrders('pending')" class="btn-sm" style="padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #475569;">⏳ Pending</button>
+              <button id="waFilterShipped" onclick="filterWhatsappOrders('shipped')" class="btn-sm" style="padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #475569;">🚚 Dispatched</button>
+              <button id="waFilterDelivered" onclick="filterWhatsappOrders('delivered')" class="btn-sm" style="padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #475569;">✅ Delivered</button>
+            </div>
+
+            <div style="position: relative; min-width: 260px;">
+              <input type="text" id="waOrderSearchInput" oninput="searchWhatsappOrders(this.value)" placeholder="Search by name, phone, order ID, city..." style="width: 100%; padding: 7px 12px; border: 1px solid var(--admin-border); border-radius: 8px; font-size: 13px;">
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID &amp; Date</th>
+                  <th>Customer Info</th>
+                  <th>Ordered Items &amp; Varieties</th>
+                  <th>Amount &amp; Payment</th>
+                  <th>Fulfillment &amp; Courier</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminWhatsappOrdersTableBody">
+                <!-- Populated dynamically via renderWhatsappOrdersTable() -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB 2: PRODUCTS ===================== -->
+      <section id="tab-products" class="admin-tab-content">
+        <!-- Add Product Card -->
+        <!-- Add / Edit Product Card -->
+        <div class="admin-panel">
+          <div class="panel-header">
+            <h2 id="productFormTitle">➕ Add New Baby / Mother Garment</h2>
+            <span style="font-size: 13px; color: var(--admin-muted);">Attach product photos and configure weight / pack
+              size
+              variants</span>
+          </div>
+          <form id="adminProductForm" onsubmit="handleAddProductForm(event)">
+            <input type="hidden" id="editingProductId" value="">
+
+            <div class="admin-form-grid">
+              <div class="form-field">
+                <label>Product Name *</label>
+                <input type="text" id="newProdName" placeholder="e.g. Organic Cotton Newborn Jabla Set (Pack of 3)" required>
+              </div>
+
+              <div class="form-field">
+                <label>Category *</label>
+                <select id="newProdCategory" onchange="syncSubcategoriesDropdownForProduct()">
+                  <option value="">-- Select Category --</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label>Subcategory</label>
+                <select id="newProdSubcategory">
+                  <option value="">-- Select Subcategory --</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label>Combo Type / Subtitle</label>
+                <input type="text" id="newProdComboType" placeholder="e.g. 5-in-1 Starter Kit / Heirloom Special"
+                  value="">
+              </div>
+
+              <div class="form-field">
+                <label>Promotional Badge</label>
+                <input type="text" id="newProdBadge" placeholder="e.g. Bestseller / Chef Choice / Pure Salem"
+                  value="Bestseller">
+              </div>
+
+              <div class="form-field">
+                <label>Icon Emoji (Fallback)</label>
+                <input type="text" id="newProdEmoji" placeholder="🥘 / 🌶️ / 🥣 / 🫙 / 🎁" value="🥘">
+              </div>
+
+              <div class="form-field">
+                <label>Total Available Stock (Packs) *</label>
+                <input type="number" id="newProdStock" value="50" min="1" required>
+              </div>
+              <div class="form-field">
+                <label style="font-weight: 700;">Product Status (Visibility) *</label>
+                <select id="newProdStatus" style="font-weight: 700; border-radius: 6px;">
+                  <option value="active" selected>🟢 Active (Visible across Store & All Categories)</option>
+                  <option value="inactive">🔴 Inactive (Hidden from All Store Pages & Categories)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Product Image Browser / Upload -->
+            <div class="form-field" style="margin-bottom: 20px;">
+              <label style="font-weight: 700;">📸 Product Image (Browse & Pick from Computer / Device)</label>
+              <div class="image-picker-box" id="newProdImageDropzone">
+                <input type="file" id="newProdImageFile" accept="image/*"
+                  onchange="handleImageFileSelect(event, 'newProd')">
+                <div style="font-size: 32px;">🖼️</div>
+                <div style="font-weight: 600; font-size: 14px; color: var(--admin-blue);">
+                  Click to browse and pick image from your computer
+                </div>
+                <div style="font-size: 12px; color: var(--admin-muted);">Supports PNG, JPG, JPEG, WEBP</div>
+              </div>
+
+              <div id="newProdImagePreviewWrapper" class="image-preview-wrapper" style="display: none;">
+                <img id="newProdImagePreview" class="image-preview-thumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Preview">
+                <div>
+                  <strong id="newProdImageName" style="font-size: 13px; display: block;">photo.png</strong>
+                  <button type="button" class="btn-remove-img" onclick="removeSelectedImage('newProd')">✕ Remove
+                    Image</button>
+                </div>
+              </div>
+              <input type="hidden" id="newProdImageData" value="">
+            </div>
+
+            <!-- Dynamic Product Variants (Pack Sizes & Prices) -->
+            <div class="variants-builder-section">
+              <div class="variants-builder-header">
+                <div>
+                  <strong style="font-size: 15px;">👕 Clothing Size Variants & Pricing</strong>
+                  <p style="font-size: 12px; color: var(--admin-muted);">Define pack weights (100g, 250g, 500g, 1kg,
+                    Combo Box)
+                    with individual prices</p>
+                </div>
+
+                <!-- Quick Presets -->
+                <div class="variants-presets">
+                  <span style="font-size: 12px; font-weight: 600; color: var(--admin-muted); align-self: center;">Quick
+                    Add:</span>
+                  <button type="button" class="btn-preset" onclick="addVariantRow('newProd', '100g', 65, 85, 40)">+
+                    100g</button>
+                  <button type="button" class="btn-preset" onclick="addVariantRow('newProd', '250g', 150, 190, 60)">+
+                    250g</button>
+                  <button type="button" class="btn-preset" onclick="addVariantRow('newProd', '500g', 285, 360, 35)">+
+                    500g</button>
+                  <button type="button" class="btn-preset" onclick="addVariantRow('newProd', '1kg', 540, 690, 20)">+
+                    1kg</button>
+                  <button type="button" class="btn-preset"
+                    onclick="addVariantRow('newProd', 'Combo Box', 699, 950, 25)">+
+                    Combo Box</button>
+                </div>
+              </div>
+
+              <div
+                style="display: grid; grid-template-columns: 1.4fr 1.1fr 1.1fr 0.9fr 44px; gap: 12px; padding: 0 14px 6px; font-size: 12px; font-weight: 700; color: var(--admin-muted); text-transform: uppercase;">
+                <span>Clothing Size</span>
+                <span>Selling Price (₹) *</span>
+                <span>MRP / Original (₹)</span>
+                <span>Stock Units</span>
+                <span></span>
+              </div>
+
+              <div id="newProdVariantsList" class="variants-list">
+                <!-- Rendered via JS -->
+              </div>
+
+              <button type="button" class="btn-admin btn-admin-outline" style="font-size: 13px;"
+                onclick="addVariantRow('newProd', 'Custom', 150, 190, 30)">
+                ➕ Add Another Clothing Size
+              </button>
+            </div>
+
+            <div class="form-field" style="margin-bottom: 16px;">
+              <label>Product Description &amp; Story</label>
+              <textarea id="newProdDesc" rows="2"
+                placeholder="Traditional taste, heritage recipe story, aroma notes, and cooking tips..."></textarea>
+            </div>
+
+            <!-- Extra Description Box: 100% Pure Fabric &amp; Care Details & Aroma Profile -->
+            <div class="form-field" style="margin-bottom: 22px;">
+              <label style="display: flex; align-items: center; justify-content: space-between;">
+                <span>🌿 100% Pure Fabric &amp; Care Details &amp; Aroma Profile (Extra Description Box)</span>
+                <span
+                  style="font-size: 11.5px; font-weight: normal; color: #15803d; background: #dcfce7; padding: 2px 8px; border-radius: 6px;">Shown
+                  on Product Page Box</span>
+              </label>
+              <textarea id="newProdIngredients" rows="3"
+                placeholder="List authentic garments, aroma profile, stone-ground ingredients, zero preservatives details... (e.g., Tellicherry black pepper, fennel seeds, kalpasi, star anise, Salem turmeric. 100% natural, no preservatives.)"></textarea>
+              <small style="color: var(--admin-muted); font-size: 12px; margin-top: 4px; display: block;">
+                This appears in the highlighted <strong>"🌿 100% Pure Fabric &amp; Care Details &amp; Aroma Profile"</strong> box on
+                the customer product page.
+              </small>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <button type="submit" id="saveProductSubmitBtn" class="btn-admin btn-admin-primary">
+                💾 Save Product to Catalog
+              </button>
+              <button type="button" id="cancelEditBtn" class="btn-admin btn-admin-outline" style="display: none;"
+                onclick="cancelProductEditMode()">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Products Table -->
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;">
+            <div>
+              <h2>Active Product Catalog</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Click "✏️ Edit" to update pricing, variants or image</span>
+            </div>
+            <button type="button" id="optimizeImagesBtn" class="btn-admin" onclick="optimizeAllExistingProductImages()" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-size: 12.5px; font-weight: 700; padding: 7px 15px; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 2px 8px rgba(217,119,6,0.3); display: inline-flex; align-items: center; gap: 6px;">
+              ⚡ 1-Click Compress &amp; Optimize Images
+            </button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image / Icon</th>
+                  <th>Name & Classification</th>
+                  <th>Visibility Status</th>
+                  <th>Pricing & Variants</th>
+                  <th>Total Stock</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      
+      <!-- ===================== TAB: COMBO SELECTION MANAGEMENT ===================== -->
+      <section id="tab-combos" class="admin-tab-content">
+        <!-- Add / Edit Combo Selection Form Card -->
+        <div class="admin-panel" id="comboFormPanel">
+          <div class="panel-header">
+            <div>
+              <h2 id="comboFormTitle">Configure Product Combo Selection</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">
+                Configure selectable item varieties for combo packs (e.g. 4-in-1, 6-in-1, 12-item packs). Customers can choose their required varieties on the product page.
+              </span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-outline" onclick="resetComboForm()">
+              🔄 Reset Form
+            </button>
+          </div>
+
+          <form id="adminComboForm" onsubmit="handleComboFormSubmit(event)">
+            <input type="hidden" id="editingComboId" value="">
+
+            <div class="form-grid-2">
+              <!-- Linked Product -->
+              <div class="form-group">
+                <label for="comboProductSelect" style="display: flex; justify-content: space-between; align-items: center;">
+                  <span>Linked Product: <span style="color: var(--admin-red);">*</span></span>
+                  <span style="font-size: 11px; font-weight: normal; color: var(--admin-muted);">Catalog Products</span>
+                </label>
+                <div style="margin-bottom: 6px;">
+                  <input type="text" id="comboProductSearchInput" class="admin-input" placeholder="🔍 Type product name to filter..." oninput="filterComboProductDropdown(this.value)" style="font-size: 12.5px; padding: 6px 10px;">
+                </div>
+                <select id="comboProductSelect" class="admin-input" required onchange="onComboProductSelected(this.value)">
+                  <option value="">-- Select a Product to Attach Combos --</option>
+                </select>
+                <div id="comboProductPreview" style="margin-top: 6px; font-size: 12px; color: #15803d; font-weight: 600; display: none;"></div>
+              </div>
+
+              <!-- Customer Selection Limit -->
+              <div class="form-group">
+                <label for="comboSelectionLimit">
+                  Customer Selection Limit (Number of Varieties): <span style="color: var(--admin-red);">*</span>
+                </label>
+                <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;">
+                  <input type="number" id="comboSelectionLimit" class="admin-input" min="1" max="50" value="4" required style="width: 100px; font-weight: 700; font-size: 16px;">
+                  <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                    <button type="button" class="btn-chip" onclick="setComboLimitPreset(4)">4-in-1</button>
+                    <button type="button" class="btn-chip" onclick="setComboLimitPreset(5)">5-in-1</button>
+                    <button type="button" class="btn-chip" onclick="setComboLimitPreset(6)">6-in-1</button>
+                    <button type="button" class="btn-chip" onclick="setComboLimitPreset(9)">9-in-1</button>
+                    <button type="button" class="btn-chip" onclick="setComboLimitPreset(12)">12-Pack</button>
+                  </div>
+                </div>
+                <span style="font-size: 12px; color: var(--admin-muted);">
+                  Defines exactly how many varieties the customer can and must choose on the product page.
+                </span>
+              </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="form-group" style="margin-top: 14px;">
+              <label for="comboInstructions">Customer Heading / Instruction:</label>
+              <input type="text" id="comboInstructions" class="admin-input" placeholder="e.g. Choose any 4 varieties from our fresh stone-ground items below" value="Choose any 4 varieties of your choice">
+            </div>
+
+            <!-- Varieties Manager -->
+            <div class="form-group" style="margin-top: 16px; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 10px; padding: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                <div>
+                  <label style="font-weight: 700; font-size: 14px; color: #0f172a; margin: 0;">
+                    Available Item Varieties: <span style="color: var(--admin-red);">*</span>
+                  </label>
+                  <p style="font-size: 12px; color: #64748b; margin: 2px 0 0 0;">
+                    Customers will select their required combo from this variety list. Add, edit, or remove varieties anytime.
+                  </p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn-admin btn-admin-outline" style="font-size: 12px; padding: 5px 12px; background: #ffffff; color: #15803d; border-color: #86efac;" onclick="loadPopularItemPresets()">
+                    Auto-Fill 12 Traditional Items
+                  </button>
+                  <button type="button" class="btn-admin btn-admin-outline" style="font-size: 12px; padding: 5px 10px; color: #ef4444; border-color: #fca5a5; background: #ffffff;" onclick="clearAllComboVarieties()">
+                    Clear All
+                  </button>
+                </div>
+              </div>
+
+              <!-- Add Variety Input Row -->
+              <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <input type="text" id="newVarietyInput" class="admin-input" placeholder="Type variety name (e.g. Moringa Item, Pirandai Item, Curry Leaves Item...)" style="flex: 1; background: #ffffff;" onkeydown="if(event.key==='Enter'){event.preventDefault();addComboVarietyFromInput();}">
+                <button type="button" class="btn-admin btn-admin-primary" style="background: #15803d; border-color: #15803d; white-space: nowrap; padding: 8px 18px;" onclick="addComboVarietyFromInput()">
+                  + Add Variety
+                </button>
+              </div>
+
+              <!-- Tags Container -->
+              <div id="comboVarietiesTagList" style="display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; padding: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <!-- Populated via JS -->
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px;">
+                <span id="comboVarietiesCountBadge" style="font-weight: 700; color: #15803d;">0 varieties available</span>
+                <span style="color: #64748b;">Available varieties must be at least equal to selection limit.</span>
+              </div>
+            </div>
+
+            <!-- Active Toggle -->
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 16px;">
+              <label class="switch-toggle">
+                <input type="checkbox" id="comboActiveToggle" checked>
+                <span class="slider"></span>
+              </label>
+              <label for="comboActiveToggle" style="margin: 0; cursor: pointer; font-weight: 600; font-size: 13.5px;">
+                Combo Selection Active (Enabled on customer-facing product detail page)
+              </label>
+            </div>
+
+            <!-- Actions -->
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+              <button type="submit" id="saveComboBtn" class="btn-admin btn-admin-primary" style="background: #15803d; border-color: #15803d; padding: 10px 24px; font-size: 14px;">
+                Save Combo Configuration
+              </button>
+              <button type="button" class="btn-admin btn-admin-outline" onclick="resetComboForm()">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Combos Table Panel -->
+        <div class="admin-panel" style="margin-top: 24px;">
+          <div class="panel-header">
+            <div>
+              <h2>Configured Combo Selections</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">
+                Products with active customer variety selection rules
+              </span>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <input type="text" id="comboFilterSearchInput" class="admin-input" placeholder="🔍 Filter combos..." oninput="filterComboConfigsTable(this.value)" style="width: 220px; font-size: 13px; padding: 6px 12px;">
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table" id="combosTable">
+              <thead>
+                <tr>
+                  <th>Linked Product</th>
+                  <th>Selection Limit</th>
+                  <th>Available Varieties</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="combosTableBody">
+                <tr>
+                  <td colspan="5" style="text-align: center; padding: 30px; color: var(--admin-muted);">
+                    Loading combo configurations...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      
+      
+
+      <!-- ===================== TAB 3: USERS & CUSTOMER DATABASE ===================== -->
+      <section id="tab-users" class="admin-tab-content">
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 14px;">
+            <div>
+              <h2>👥 Customer Database &amp; Profiles</h2>
+              <span style="font-size: 13px; color: var(--admin-muted); display: block; margin-top: 4px;">
+                Comprehensive live profiles of purchased buyers, registered accounts, and Google/OTP authenticated members
+              </span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button type="button" class="btn-admin btn-admin-outline" onclick="loadAdminData().then(renderUsersList)">
+                🔄 Refresh
+              </button>
+              <button type="button" class="btn-admin btn-admin-primary" onclick="exportCustomersCSV()">
+                ⬇️ Export Customers CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Customer Database KPI Cards -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px;">
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 14px;">
+              <span style="font-size: 26px; background: #e2e8f0; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">👥</span>
+              <div>
+                <div style="font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px;">Total Customers</div>
+                <div id="custSummaryTotal" style="font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 2px;">0</div>
+              </div>
+            </div>
+
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 14px;">
+              <span style="font-size: 26px; background: #dcfce7; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">🛒</span>
+              <div>
+                <div style="font-size: 12px; font-weight: 600; color: #166534; text-transform: uppercase; letter-spacing: 0.4px;">Purchased Customers</div>
+                <div id="custSummaryPurchased" style="font-size: 20px; font-weight: 700; color: #15803d; margin-top: 2px;">0</div>
+              </div>
+            </div>
+
+            <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 14px;">
+              <span style="font-size: 26px; background: #dbeafe; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">🔑</span>
+              <div>
+                <div style="font-size: 12px; font-weight: 600; color: #1e40af; text-transform: uppercase; letter-spacing: 0.4px;">Registered / Login Users</div>
+                <div id="custSummaryRegistered" style="font-size: 20px; font-weight: 700; color: #2563eb; margin-top: 2px;">0</div>
+              </div>
+            </div>
+
+            <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 14px;">
+              <span style="font-size: 26px; background: #ffedd5; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">💰</span>
+              <div>
+                <div style="font-size: 12px; font-weight: 600; color: #9a3412; text-transform: uppercase; letter-spacing: 0.4px;">Total Customer Spend</div>
+                <div id="custSummarySpent" style="font-size: 20px; font-weight: 700; color: #c2410c; margin-top: 2px;">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Segmentation Filters & Search Bar -->
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <button type="button" class="btn-customer-filter active" data-cust-filter="all" onclick="setCustomerSegmentFilter('all')">
+                All Customers (<span id="pillCountAll">0</span>)
+              </button>
+              <button type="button" class="btn-customer-filter" data-cust-filter="purchased" onclick="setCustomerSegmentFilter('purchased')">
+                🛒 Purchased Customers (<span id="pillCountPurchased">0</span>)
+              </button>
+              <button type="button" class="btn-customer-filter" data-cust-filter="registered" onclick="setCustomerSegmentFilter('registered')">
+                🔑 Logged-in / Registered (<span id="pillCountRegistered">0</span>)
+              </button>
+              <button type="button" class="btn-customer-filter" data-cust-filter="registered_buyer" onclick="setCustomerSegmentFilter('registered_buyer')">
+                🌟 Registered Buyers (<span id="pillCountRegBuyers">0</span>)
+              </button>
+              <button type="button" class="btn-customer-filter" data-cust-filter="guest" onclick="setCustomerSegmentFilter('guest')">
+                👤 Guest Purchasers (<span id="pillCountGuest">0</span>)
+              </button>
+            </div>
+
+            <div style="position: relative;">
+              <input type="text" id="customerSearchInput" placeholder="🔍 Search customer name, email address, phone number, city, or order ID..."
+                oninput="handleCustomerSearch(this.value)"
+                style="width: 100%; padding: 11px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #ffffff;">
+            </div>
+          </div>
+
+          <!-- Customer Profiles Table -->
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Customer Profile</th>
+                  <th>Contact Details</th>
+                  <th>Location</th>
+                  <th>Account &amp; Status</th>
+                  <th style="text-align: center;">Orders Placed</th>
+                  <th style="text-align: right;">Lifetime Spent</th>
+                  <th>Last Activity</th>
+                  <th style="text-align: center;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- Rendered dynamically via renderUsersList() -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB: CATEGORIES ===================== -->
+      <section id="tab-categories" class="admin-tab-content">
+        <!-- Add / Edit Category Form Card -->
+        <div class="admin-panel" id="categoryFormPanel">
+          <div class="panel-header">
+            <div>
+              <h2 id="categoryFormTitle">➕ Add New Category</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Create or manage parent categories (Combos,
+                Garments, Maternity, Combos, etc.)</span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-outline" onclick="startNewCategoryMode()">
+              🔄 Reset Form
+            </button>
+          </div>
+
+          <form id="adminCategoryForm" onsubmit="handleCategorySubmit(event)">
+            <input type="hidden" id="editingCategoryId" value="">
+
+            <div class="admin-form-grid">
+              <div class="form-field">
+                <label>Category Name *</label>
+                <input type="text" id="catName" placeholder="e.g. Newborn Essentials / Baby Girl / Maternity" required
+                  oninput="autoGenerateCategorySlug(this.value)">
+              </div>
+
+              <div class="form-field">
+                <label>Category Slug / Key *</label>
+                <input type="text" id="catSlug" placeholder="e.g. newborn-essentials / baby-girl / mother-maternity-feeding" required>
+              </div>
+
+              <div class="form-field">
+                <label>Status</label>
+                <select id="catStatus">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+
+              <div class="form-field" style="grid-column: 1 / -1;">
+                <label style="display: flex; justify-content: space-between; align-items: center;">
+                  <span>Category Image *</span>
+                  <span style="font-size: 11px; font-weight: normal; color: var(--admin-muted);">Upload image or enter file path / URL</span>
+                </label>
+                <div style="display: flex; gap: 14px; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px;">
+                  <div style="width: 68px; height: 68px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+                    <img id="catImagePreview" src="/assets/images/kidsandcloud-logo.png?v=5" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/assets/images/kidsandcloud-logo.png'">
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                      <input type="file" id="catImageFile" accept="image/*" class="admin-input" style="padding: 6px 10px; font-size: 12px; background: #fff; max-width: 260px;" onchange="handleCatImageFileUpload(event)">
+                      <span style="font-size: 12px; color: var(--admin-muted);">or path / URL:</span>
+                    </div>
+                    <input type="text" id="catImageUrl" class="admin-input" placeholder="assets/images/placeholder-baby.svg or https://..." value="assets/images/placeholder-baby.svg" oninput="updateCatImagePreview(this.value)" style="background: #fff; font-size: 13px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field" style="margin-bottom: 20px;">
+              <label>Category Culinary Description</label>
+              <textarea id="catDesc" rows="2"
+                placeholder="Brief note on garment blend roast method, flavor profile, or regional specialty..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <button type="submit" id="saveCatSubmitBtn" class="btn-admin btn-admin-primary">
+                💾 Save Category
+              </button>
+              <button type="button" id="cancelCatEditBtn" class="btn-admin btn-admin-outline" style="display: none;"
+                onclick="cancelCategoryEditMode()">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Active Categories Table Card -->
+        <div class="admin-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Parent Categories Catalog</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">These categories are the parent options
+                available when creating subcategories and products. Click "✏️ Edit" to update or "+ New Category" to
+                add.</span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="startNewCategoryMode()">
+              ➕ New Category
+            </button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 70px; text-align: center;">Image</th>
+                  <th>Category Name</th>
+                  <th>Slug / Code</th>
+                  <th>Status</th>
+                  <th>Subcategories</th>
+                  <th>Description</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categoriesTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB 4: SUBCATEGORIES ===================== -->
+      <section id="tab-subcategories" class="admin-tab-content">
+        <!-- Add / Edit Subcategory Form Card -->
+        <div class="admin-panel" id="subcategoryFormPanel">
+          <div class="panel-header">
+            <div>
+              <h2 id="subcategoryFormTitle">➕ Add New Subcategory</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Create or update product taxonomies, parent
+                category groupings and details</span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-outline" onclick="startNewSubcategoryMode()">
+              🔄 Reset Form
+            </button>
+          </div>
+
+          <form id="adminSubcategoryForm" onsubmit="handleSubcategorySubmit(event)">
+            <input type="hidden" id="editingSubcategoryId" value="">
+
+            <div class="admin-form-grid">
+              <div class="form-field">
+                <label>Subcategory Name *</label>
+                <input type="text" id="subcatName" placeholder="e.g. Newborn Sleepsuits / Nursing Dresses" required>
+              </div>
+
+              <div class="form-field">
+                <label>Parent Category *</label>
+                <select id="subcatParent" required>
+                  <option value="">-- Select Parent Category --</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label>Category Emoji / Icon</label>
+                <input type="text" id="subcatIcon" placeholder="👶 / 🍼 / 🌸 / 👗 / 🎁" value="🍲">
+              </div>
+
+              <div class="form-field">
+                <label>URL Slug / Code</label>
+                <input type="text" id="subcatSlug" placeholder="e.g. newborn-sleepsuits">
+              </div>
+
+              <div class="form-field">
+                <label>Taxonomy Status</label>
+                <select id="subcatStatus">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label>Estimated Items Count</label>
+                <input type="number" id="subcatItemCount" value="0" min="0">
+              </div>
+            </div>
+
+            <div class="form-field" style="margin-bottom: 20px;">
+              <label>Subcategory Culinary Description</label>
+              <textarea id="subcatDesc" rows="2"
+                placeholder="Brief note on garment blend, aroma notes, traditional roasting methods, or recipe pairing..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <button type="submit" id="saveSubcatSubmitBtn" class="btn-admin btn-admin-primary">
+                💾 Save Subcategory
+              </button>
+              <button type="button" id="cancelSubcatEditBtn" class="btn-admin btn-admin-outline" style="display: none;"
+                onclick="cancelSubcategoryEditMode()">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Active Subcategories Table Card -->
+        <div class="admin-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Product Subcategories</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Manage all active product subcategories. Click
+                "✏️ Edit" to update or "+ New Subcategory" to add.</span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="startNewSubcategoryMode()">
+              ➕ New Subcategory
+            </button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px; text-align: center;">Icon</th>
+                  <th>Subcategory Name</th>
+                  <th>Parent Category</th>
+                  <th>Slug</th>
+                  <th>Status</th>
+                  <th>Item Count</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subcategoriesTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB 5: SHIPPING ===================== -->
+      <section id="tab-shipping" class="admin-tab-content">
+        <!-- Free Shipping & Automation Rules Card (White Background, Multi-Rule CRUD) -->
+        <div class="admin-panel" id="freeShippingRulesPanel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 22px;">🚚</span>
+                <h2 style="margin: 0; font-size: 18px;" id="fsFormHeaderTitle">Free Shipping &amp; Logistics Rules</h2>
+              </div>
+              <span style="font-size: 13px; color: var(--admin-muted);">Configure custom free delivery rules by specific products, cart amounts, or all-India delivery. Create, edit, and delete rules anytime.</span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="startNewFreeShippingRuleMode()">
+              ➕ Create Free Shipping Rule
+            </button>
+          </div>
+
+          <!-- Free Shipping Rule Create/Edit Form -->
+          <form id="freeShippingRulesForm" onsubmit="handleFreeShippingRulesSubmit(event)">
+            <input type="hidden" id="editingFreeShippingRuleId" value="">
+
+            <div class="admin-form-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;">
+              <!-- 1. Rule Name -->
+              <div class="form-field">
+                <label for="fsRuleName">Rule Name (Optional)</label>
+                <input type="text" id="fsRuleName" placeholder="e.g. TN 4-in-1 Combo Offer, National ₹999+ Free Delivery">
+              </div>
+
+              <!-- 2. Free Shipping Mode (Exactly 3 Options) -->
+              <div class="form-field">
+                <label for="fsRuleMode">Free Shipping Mode *</label>
+                <select id="fsRuleMode" onchange="onFreeShippingModeChange(this.value)" required>
+                  <option value="SPECIFIC_PRODUCT">Specific Product(s) Only</option>
+                  <option value="CART_AMOUNT">Cart Amount (Order Subtotal)</option>
+                  <option value="ALL_INDIA">All Over India Free Shipping</option>
+                </select>
+              </div>
+
+              <!-- 3. Geographic Scope (All 36 States & UTs) -->
+              <div class="form-field" id="fsStateScopeGroup">
+                <label for="fsStateScope">Geographic Scope *</label>
+                <select id="fsStateScope" required>
+                  <option value="ALL">🌐 All States Across India</option>
+                  <optgroup label="Southern States &amp; UTs">
+                    <option value="Tamil Nadu" selected>Tamil Nadu</option>
+                    <option value="Puducherry">Puducherry</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Telangana">Telangana</option>
+                  </optgroup>
+                  <optgroup label="Western &amp; Central States">
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Chhattisgarh">Chhattisgarh</option>
+                  </optgroup>
+                  <optgroup label="Northern States &amp; UTs">
+                    <option value="Delhi">Delhi</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Uttarakhand">Uttarakhand</option>
+                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                    <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                    <option value="Ladakh">Ladakh</option>
+                    <option value="Chandigarh">Chandigarh</option>
+                  </optgroup>
+                  <optgroup label="Eastern &amp; North-Eastern States">
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Odisha">Odisha</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Jharkhand">Jharkhand</option>
+                    <option value="Assam">Assam</option>
+                    <option value="Sikkim">Sikkim</option>
+                    <option value="Meghalaya">Meghalaya</option>
+                    <option value="Tripura">Tripura</option>
+                    <option value="Manipur">Manipur</option>
+                    <option value="Nagaland">Nagaland</option>
+                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                    <option value="Mizoram">Mizoram</option>
+                  </optgroup>
+                  <optgroup label="Island Territories &amp; Others">
+                    <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                    <option value="Lakshadweep">Lakshadweep</option>
+                    <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                    <option value="Special Remote &amp; Hill Regions">Special Remote &amp; Hill Regions</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- 4. Min Order Amount for Free Delivery -->
+              <div class="form-field" id="fsMinAmountGroup">
+                <label for="fsMinOrderAmount">
+                  Min Order Amount (₹) <span id="fsMinAmountReqStar" style="color: var(--admin-red);">*</span>
+                </label>
+                <input type="number" id="fsMinOrderAmount" min="0" step="1" placeholder="e.g. 400" value="400">
+                <small style="color: var(--admin-muted); font-size: 11px;">Cart subtotal reaches this amount → Shipping offer applies.</small>
+              </div>
+
+              <!-- 5. Shipping Charge (₹) -->
+              <div class="form-field" id="fsShippingFeeGroup">
+                <label for="fsShippingFee">
+                  Special / Offer Shipping Charge (₹) *
+                </label>
+                <input type="number" id="fsShippingFee" min="0" step="1" placeholder="0 for Free, or e.g. 40" value="0" required>
+                <small style="color: var(--admin-muted); font-size: 11px;">Enter <b>0</b> for 100% Free Delivery, or set e.g. <b>40</b> (e.g. Bangalore ₹80 becomes ₹40 on orders ₹500+ or specific products).</small>
+              </div>
+
+              <!-- 6. Rule Status -->
+              <div class="form-field">
+                <label for="fsRuleEnabled">Rule Status *</label>
+                <select id="fsRuleEnabled" required>
+                  <option value="true">Active (Rule Enabled)</option>
+                  <option value="false">Inactive (Paused)</option>
+                </select>
+              </div>
+
+              <!-- 7. Allow Coupon with Free Delivery? -->
+              <div class="form-field">
+                <label for="fsAllowCoupons">Allow Coupon with Delivery Offer? *</label>
+                <select id="fsAllowCoupons" required>
+                  <option value="false">❌ No — Do NOT combine (Delivery Offer Only)</option>
+                  <option value="true">✅ Yes — Allow Both (Delivery Offer + Coupon)</option>
+                </select>
+                <small style="color: var(--admin-muted); font-size: 11px;">If 'No', coupons cannot stack with this shipping offer.</small>
+              </div>
+            </div>
+
+            <!-- 8. Specific Products Multi-Select (For SPECIFIC_PRODUCT mode) -->
+            <div id="fsProductsSelectorGroup" style="margin-top: 18px; background: #f8fafc; border: 1px solid var(--admin-border); border-radius: 10px; padding: 14px 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <label style="font-weight: 700; color: #1e293b; font-size: 13.5px; margin: 0;">
+                  🍱 Products Qualifying for Shipping Offer:
+                </label>
+                <div style="font-size: 11.5px;">
+                  <button type="button" onclick="selectAllFreeShippingProducts(true)" style="background:none; border:none; color:var(--admin-blue); cursor:pointer; text-decoration:underline; font-size:11.5px;">Select All</button> | 
+                  <button type="button" onclick="selectAllFreeShippingProducts(false)" style="background:none; border:none; color:var(--admin-red); cursor:pointer; text-decoration:underline; font-size:11.5px;">Clear</button>
+                </div>
+              </div>
+              <small style="color: var(--admin-muted); font-size: 11.5px; display: block; margin-bottom: 10px;">
+                Purchasing any selected product gives this delivery offer (e.g. ₹0 Free Delivery, or custom ₹40 charge).
+              </small>
+              <div id="fsProductsChecklist" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; max-height: 180px; overflow-y: auto; padding: 4px;">
+                <div style="color: #94a3b8; font-size: 12px;">Loading products...</div>
+              </div>
+            </div>
+
+            <!-- 8. Announcement Text -->
+            <div class="form-field" style="margin-top: 16px;">
+              <label for="fsBannerText">Storefront &amp; Cart Announcement Text</label>
+              <input type="text" id="fsBannerText" placeholder="e.g. 🚚 FREE Delivery across Tamil Nadu on 4-in-1 Combo!" value="🚚 FREE Delivery across Tamil Nadu on 4-in-1 Combo!">
+            </div>
+
+            <div style="margin-top: 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <button type="submit" id="saveFreeShippingBtn" class="btn-admin btn-admin-primary">
+                💾 Save Free Shipping Rule
+              </button>
+              <button type="button" id="cancelFsRuleEditBtn" class="btn-admin btn-admin-outline" style="display: none;" onclick="cancelFreeShippingRuleEdit()">
+                Cancel Edit
+              </button>
+              <span id="fsSaveIndicator" style="font-size: 12px; color: var(--admin-green); font-weight: 600; display: none;">✅ Saved successfully!</span>
+            </div>
+          </form>
+
+          <!-- Free Shipping Rules Active List Table -->
+          <div style="margin-top: 24px; border-top: 1px solid var(--admin-border); padding-top: 18px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h3 style="margin: 0; font-size: 15px; font-weight: 700; color: #1e293b;">📋 Configured Free Shipping Rules</h3>
+              <span id="fsRulesCountBadge" style="background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 12px;">0 Rules</span>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Rule Name</th>
+                    <th>Mode</th>
+                    <th>Geographic Scope</th>
+                    <th>Condition / Qualification</th>
+                    <th>Delivery Charge</th>
+                    <th>Allow Coupon?</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="fsRulesTableBody">
+                  <tr><td colspan="8" style="text-align: center; padding: 24px; color: var(--admin-muted);">Loading free shipping rules...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cash on Delivery (COD) Master Control Switch Card -->
+        <div class="admin-panel" id="adminCodControlPanel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 22px;">💵</span>
+                <h2 style="margin: 0; font-size: 18px;">Cash on Delivery (COD) Setting</h2>
+              </div>
+              <span style="font-size: 13px; color: var(--admin-muted);">
+                Enable or disable Cash on Delivery payment option for storefront checkout.
+              </span>
+            </div>
+            <div id="codCurrentStatusBadge" style="font-size: 12.5px; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0;">
+              🟢 COD Active (Enabled)
+            </div>
+            <script>
+              (function() {
+                try {
+                  if (localStorage.getItem('ik_cod_enabled') === 'false') {
+                    document.addEventListener('DOMContentLoaded', function() {
+                      var s = document.getElementById('adminCodStatusSelect');
+                      var b = document.getElementById('codCurrentStatusBadge');
+                      if (s) s.value = 'false';
+                      if (b) {
+                        b.style.background = '#fee2e2';
+                        b.style.color = '#b91c1c';
+                        b.style.borderColor = '#fecaca';
+                        b.textContent = '🔴 COD Inactive (Disabled)';
+                      }
+                    });
+                  }
+                } catch(e) {}
+              })();
+            </script>
+          </div>
+
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; margin-top: 14px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+              <div style="max-width: 580px;">
+                <label style="font-weight: 700; font-size: 14px; color: #0f172a; display: block; margin-bottom: 4px;">
+                  Storefront Cash on Delivery Option
+                </label>
+                <p style="margin: 0; font-size: 13px; color: #64748b; line-height: 1.5;">
+                  <strong>Enabled:</strong> The Cash on Delivery tab is displayed on the checkout page (for eligible Tamil Nadu orders with ₹100 advance payment).<br>
+                  <strong>Disabled:</strong> The Cash on Delivery option is completely hidden on checkout. Customers can only order via Prepaid (Online).
+                </p>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <select id="adminCodStatusSelect" class="admin-input" style="width: 220px; font-weight: 700; font-size: 13px; background: #ffffff;" onchange="updateCodAdminBadgePreview(this.value)">
+                  <option value="true">🟢 Enabled (Show on Checkout)</option>
+                  <option value="false">🔴 Disabled (Hide on Checkout)</option>
+                </select>
+
+                <button type="button" class="btn-admin btn-admin-primary" onclick="saveAdminCodSetting()" style="white-space: nowrap; height: 38px;">
+                  💾 Save COD Setting
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add / Edit Shipping Zone Form Card -->
+        <div class="admin-panel" id="shippingZoneFormPanel">
+          <div class="panel-header">
+            <div>
+              <h2 id="shippingFormTitle">➕ Add Shipping Zone</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Configure custom state-based delivery charges
+                across India for storefront checkout</span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="startNewShippingZoneMode()">
+              ➕ Add Shipping Zone
+            </button>
+          </div>
+
+          <form id="adminShippingForm" onsubmit="handleShippingFormSubmit(event)">
+            <input type="hidden" id="editingShippingZoneId" value="">
+
+            <div class="admin-form-grid"
+              style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+              <div class="form-field">
+                <label for="zoneStateSelect">State / Union Territory *</label>
+                <select id="zoneStateSelect" required>
+                  <option value="">-- Select State / Union Territory --</option>
+                  <optgroup label="Southern States & UTs">
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Puducherry">Puducherry</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Telangana">Telangana</option>
+                  </optgroup>
+                  <optgroup label="Western & Central States">
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Chhattisgarh">Chhattisgarh</option>
+                  </optgroup>
+                  <optgroup label="Northern States & UTs">
+                    <option value="Delhi">Delhi</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Uttarakhand">Uttarakhand</option>
+                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                    <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                    <option value="Ladakh">Ladakh</option>
+                    <option value="Chandigarh">Chandigarh</option>
+                  </optgroup>
+                  <optgroup label="Eastern & North-Eastern States">
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Odisha">Odisha</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Jharkhand">Jharkhand</option>
+                    <option value="Assam">Assam</option>
+                    <option value="Sikkim">Sikkim</option>
+                    <option value="Meghalaya">Meghalaya</option>
+                    <option value="Tripura">Tripura</option>
+                    <option value="Manipur">Manipur</option>
+                    <option value="Nagaland">Nagaland</option>
+                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                    <option value="Mizoram">Mizoram</option>
+                  </optgroup>
+                  <optgroup label="Island Territories & Others">
+                    <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                    <option value="Lakshadweep">Lakshadweep</option>
+                    <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu
+                    </option>
+                  </optgroup>
+                  <optgroup label="Special Remote Regions">
+                    <option value="Special Remote & Hill Regions">Special Remote & Hill Regions</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="zoneShippingAmount">Shipping Amount (₹) *</label>
+                <input type="number" id="zoneShippingAmount" placeholder="e.g. 40" min="0" step="1" required>
+              </div>
+
+              <div class="form-field">
+                <label for="zoneDeliveryDays">Est. Delivery Time / Days *</label>
+                <input type="text" id="zoneDeliveryDays" placeholder="e.g. 1 - 3 Days, 2 - 4 Days" value="1 - 3 Days"
+                  required>
+              </div>
+
+              <div class="form-field">
+                <label for="zoneStatus">Status</label>
+                <select id="zoneStatus">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: center; margin-top: 18px;">
+              <button type="submit" id="saveShippingSubmitBtn" class="btn-admin btn-admin-primary">
+                💾 Save Shipping Zone
+              </button>
+              <button type="button" id="cancelShippingEditBtn" class="btn-admin btn-admin-outline"
+                style="display: none;" onclick="cancelShippingEditMode()">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Active Shipping Zones Table Card -->
+        <div class="admin-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Configured State Shipping Zones</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Active delivery rates matched during customer
+                checkout. Prevented duplicate states.</span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="startNewShippingZoneMode()">
+              ➕ Add Shipping Zone
+            </button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>State / Union Territory</th>
+                  <th>Shipping Amount</th>
+                  <th>Est. Delivery Time</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shippingZonesTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB: COUPONS MANAGEMENT ===================== -->
+      <section id="tab-coupons" class="admin-tab-content">
+        <!-- Add / Edit Coupon Form Card -->
+        <div class="admin-panel" id="couponFormPanel">
+          <div class="panel-header">
+            <div>
+              <h2 id="couponFormTitle">➕ Create New Promotional Coupon</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Configure coupon code discounts, percentage or
+                flat deductions, minimum cart spend, and customer eligibility rules</span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-outline" onclick="startNewCouponMode()">
+              🔄 Reset Form
+            </button>
+          </div>
+
+          <form id="adminCouponForm" onsubmit="handleCouponFormSubmit(event)">
+            <input type="hidden" id="editingCouponId" value="">
+
+            <div class="admin-form-grid">
+              <div class="form-field">
+                <label>Coupon Code *</label>
+                <input type="text" id="couponCode" placeholder="e.g. DIWALI25" required
+                  style="text-transform: uppercase; font-weight: 700;">
+              </div>
+
+              <div class="form-field">
+                <label>Discount Type *</label>
+                <select id="couponDiscountType" onchange="onCouponTypeChange(this.value)">
+                  <option value="percentage">Percentage Discount (%)</option>
+                  <option value="flat">Flat Amount Discount (₹)</option>
+                  <option value="free_shipping">Free Shipping</option>
+                </select>
+              </div>
+
+              <div class="form-field" id="couponValueGroup">
+                <label id="couponValueLabel">Discount Value (Percentage %) *</label>
+                <input type="number" id="couponDiscountValue" placeholder="e.g. 15" min="1" max="100" value="10">
+              </div>
+
+              <div class="form-field">
+                <label>Minimum Order Spend (₹) *</label>
+                <input type="number" id="couponMinSpend" placeholder="e.g. 499" min="0" value="299" required>
+              </div>
+
+              <div class="form-field">
+                <label>Payment Eligibility *</label>
+                <select id="couponPaymentEligibility">
+                  <option value="BOTH">🌐 Both (Prepaid Online &amp; COD)</option>
+                  <option value="PREPAID">💳 Prepaid Only (Online UPI / Cards)</option>
+                  <option value="COD">💵 Cash on Delivery (COD) Only</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label>Status *</label>
+                <select id="couponStatus">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label>Promo Description *</label>
+                <input type="text" id="couponDesc" placeholder="e.g. 10% OFF on all authentic heritage garment mixes"
+                  required>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: center; margin-top: 14px;">
+              <button type="submit" id="saveCouponSubmitBtn" class="btn-admin btn-admin-primary">
+                💾 Save Coupon Code
+              </button>
+              <button type="button" id="cancelCouponEditBtn" class="btn-admin btn-admin-outline" style="display: none;"
+                onclick="cancelCouponEditMode()">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Active Coupons Table Card -->
+        <div class="admin-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Active Promotional Coupons & Discount Offers</h2>
+              <span style="font-size: 13px; color: var(--admin-muted);">Manage coupon codes applicable by customers on
+                the storefront checkout page.</span>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="startNewCouponMode()">
+              ➕ New Coupon
+            </button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Coupon Code</th>
+                  <th>Discount Details</th>
+                  <th>Min Spend</th>
+                  <th>Payment Allowed</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="couponsTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===================== TAB 7: INVENTORY ALERTS ===================== -->
+      <section id="tab-inventory" class="admin-tab-content">
+        <div class="admin-panel">
+          <div class="panel-header">
+            <h2>⚠️ Low Stock Alerts (Under 25 units)</h2>
+          </div>
+          <div id="inventoryAlertsList">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB 8: BEST SELLERS & STOCK ===================== -->
+      <section id="tab-bestsellers" class="admin-tab-content">
+        <div class="admin-panel">
+          <div class="panel-header">
+            <h2>🔥 Best Sellers & Stock Analytics</h2>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Product Name</th>
+                  <th>Combo Type</th>
+                  <th>Performance Rating</th>
+                  <th>Demand Level</th>
+                  <th>Available Units</th>
+                </tr>
+              </thead>
+              <tbody id="bestSellersTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB 9: CUSTOMER REVIEWS ===================== -->
+      <section id="tab-reviews" class="admin-tab-content">
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+            <h2>&#11088; Customer Reviews &amp; Cooking Experiences</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <select id="adminReviewProductFilter" class="admin-input" style="min-width:200px;"
+                onchange="renderAdminReviews()">
+                <option value="all">All Products</option>
+              </select>
+              <select id="adminReviewStarFilter" class="admin-input" style="min-width:130px;"
+                onchange="renderAdminReviews()">
+                <option value="all">All Stars</option>
+                <option value="5">&#11088;&#11088;&#11088;&#11088;&#11088; 5 Star</option>
+                <option value="4">&#11088;&#11088;&#11088;&#11088; 4 Star</option>
+                <option value="3">&#11088;&#11088;&#11088; 3 Star</option>
+                <option value="2">&#11088;&#11088; 2 Star</option>
+                <option value="1">&#11088; 1 Star</option>
+              </select>
+              <input type="text" id="adminReviewSearch" class="admin-input"
+                placeholder="&#128269; Search reviewer / title..." style="min-width:180px;"
+                oninput="renderAdminReviews()">
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div id="adminReviewStats" style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;"></div>
+
+          <!-- Reviews Table -->
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="adminReviewsTable">
+              <thead>
+                <tr>
+                  <th style="width:50px">#</th>
+                  <th>Reviewer</th>
+                  <th>Product</th>
+                  <th style="width:90px">Rating</th>
+                  <th>Title &amp; Comment</th>
+                  <th style="width:90px">Date</th>
+                  <th style="width:80px">Helpful</th>
+                  <th style="width:80px">Status</th>
+                  <th style="width:110px">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminReviewsTableBody">
+                <tr>
+                  <td colspan="9" style="text-align:center;padding:28px;color:#94a3b8;">Loading reviews...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB 10: ANNOUNCEMENT BAR ===================== -->
+      <section id="tab-announcement" class="admin-tab-content">
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2>📢 Store Announcement Bar Manager</h2>
+              <p style="font-size: 13px; color: var(--admin-muted); margin-top: 4px;">
+                Configure the top announcement banner shown across all customer storefront pages.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="btn-admin btn-admin-primary" onclick="saveAdminAnnouncement()">
+                💾 Save Changes
+              </button>
+            </div>
+          </div>
+
+          <!-- Announcement Settings Form -->
+          <div style="display: grid; grid-template-columns: 1fr 380px; gap: 24px; margin-top: 10px;">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+
+              <!-- Announcement Content -->
+              <div style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 22px;">
+                <label
+                  style="font-size: 13px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 8px;">
+                  Announcement Message / Text:
+                </label>
+                <textarea id="adminAnnouncementText" class="admin-input" rows="3"
+                  style="width: 100%; font-size: 14px; line-height: 1.5; resize: vertical;"
+                  placeholder="e.g. 🎉 Special Festive Offer: Get 15% OFF on all Mom &amp; Baby Combos! Use code KIDSANDCLOUD15"
+                  oninput="updateAnnouncementLivePreview()"></textarea>
+                <div style="font-size: 12px; color: #64748b; margin-top: 6px;">
+                  Tip: Whatever text you write here will be displayed live on all customer pages. You can include emojis
+                  (🎉, 🥘, ✨, 🔥, 🚚) and discount codes!
+                </div>
+              </div>
+
+              <!-- Options: Enable/Disable & Scroll/Static -->
+              <div
+                style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+                <!-- Option 1: Visibility Status (Enable / Disable) -->
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                    <strong style="font-size: 14px; color: #1e293b;">Banner Status</strong>
+                    <label class="switch-toggle"
+                      style="position: relative; display: inline-block; width: 44px; height: 24px;">
+                      <input type="checkbox" id="adminAnnouncementEnabled" onchange="updateAnnouncementLivePreview()">
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  <p id="adminAnnouncementStatusLabel"
+                    style="font-size: 12px; color: #15803d; font-weight: 600; margin: 0;">
+                    ✓ Active (Visible on all pages)
+                  </p>
+                  <small style="color: #64748b; font-size: 11.5px; display: block; margin-top: 4px;">
+                    Turn OFF to completely hide the announcement bar across all storefront pages.
+                  </small>
+                </div>
+
+                <!-- Option 2: Scroll / Marquee Option -->
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                    <strong style="font-size: 14px; color: #1e293b;">Scroll Option (Marquee)</strong>
+                    <label class="switch-toggle"
+                      style="position: relative; display: inline-block; width: 44px; height: 24px;">
+                      <input type="checkbox" id="adminAnnouncementScroll" onchange="updateAnnouncementLivePreview()">
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  <p id="adminAnnouncementScrollLabel"
+                    style="font-size: 12px; color: #64748b; font-weight: 600; margin: 0;">
+                    Static (Centered text)
+                  </p>
+                  <small style="color: #64748b; font-size: 11.5px; display: block; margin-top: 4px;">
+                    Turn ON to make text smoothly scroll across the screen like a continuous ticker.
+                  </small>
+                </div>
+
+              </div>
+
+              <!-- Color Themes & Presets -->
+              <div style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 22px;">
+                <label
+                  style="font-size: 13px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 12px;">
+                  Banner Style / Color Theme:
+                </label>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px;"
+                  id="themeRadioGroup">
+                  <label class="theme-choice" id="themeLabel_theme-blush"
+                    style="cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 8px; border: 2px solid #e11d48; background: #fff1f2;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <input type="radio" name="announcementTheme" value="theme-blush" checked
+                        onchange="updateAnnouncementLivePreview()">
+                      <span style="font-size: 13px; font-weight: 700; color: #be123c;">Blush Rose</span>
+                    </div>
+                    <div
+                      style="height: 16px; border-radius: 4px; background: linear-gradient(90deg, #be123c, #e11d48, #fb7185);">
+                    </div>
+                  </label>
+
+                  <label class="theme-choice" id="themeLabel_theme-pastel"
+                    style="cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <input type="radio" name="announcementTheme" value="theme-pastel"
+                        onchange="updateAnnouncementLivePreview()">
+                      <span style="font-size: 13px; font-weight: 700; color: #9d174d;">Cotton Pastel</span>
+                    </div>
+                    <div
+                      style="height: 16px; border-radius: 4px; border: 1px solid #fbcfe8; background: linear-gradient(90deg, #ffe4e6, #fce7f3, #fef3c7);">
+                    </div>
+                  </label>
+
+                  <label class="theme-choice" id="themeLabel_theme-lavender"
+                    style="cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <input type="radio" name="announcementTheme" value="theme-lavender"
+                        onchange="updateAnnouncementLivePreview()">
+                      <span style="font-size: 13px; font-weight: 700; color: #6d28d9;">Lavender Dream</span>
+                    </div>
+                    <div
+                      style="height: 16px; border-radius: 4px; background: linear-gradient(90deg, #6d28d9, #7c3aed, #a855f7);">
+                    </div>
+                  </label>
+
+                  <label class="theme-choice" id="themeLabel_theme-navy"
+                    style="cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <input type="radio" name="announcementTheme" value="theme-navy"
+                        onchange="updateAnnouncementLivePreview()">
+                      <span style="font-size: 13px; font-weight: 700; color: #0f172a;">Boutique Navy</span>
+                    </div>
+                    <div
+                      style="height: 16px; border-radius: 4px; background: linear-gradient(90deg, #0f172a, #1e293b, #334155);">
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Column: Live Storefront Preview -->
+            <div
+              style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 16px; height: fit-content;">
+              <h3
+                style="font-size: 15px; font-weight: 700; color: #1e293b; margin: 0; display: flex; align-items: center; gap: 6px;">
+                <span>👁️</span> Live Storefront Preview
+              </h3>
+              <p style="font-size: 12.5px; color: #64748b; margin: 0;">
+                Here is exactly how the announcement banner appears at the top of every storefront page:
+              </p>
+
+              <!-- Live Bar Display -->
+              <div id="adminAnnouncementPreviewContainer"
+                style="border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #f8fafc; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+                <div
+                  style="background: #e2e8f0; padding: 6px 12px; font-size: 11px; font-weight: 600; color: #64748b; display: flex; align-items: center; gap: 6px;">
+                  <span
+                    style="width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
+                  <span
+                    style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
+                  <span
+                    style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+                  <span style="margin-left: 6px;">Customer Browser Header</span>
+                </div>
+                <div id="adminAnnouncementLiveBar" class="top-announcement" style="margin: 0; border-radius: 0;">
+                  <span id="adminAnnouncementLiveText">Loading...</span>
+                </div>
+              </div>
+
+              <!-- Quick Presets Button List -->
+              <div style="border-top: 1px solid #f1f5f9; padding-top: 14px; margin-top: 4px;">
+                <label
+                  style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; display: block; margin-bottom: 8px;">
+                  Quick One-Click Templates:
+                </label>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <button type="button" class="btn-admin btn-admin-outline"
+                    style="text-align: left; font-size: 12px; padding: 7px 10px;" onclick="applyAnnouncementPreset(1)">
+                    🎉 Welcome Offer (10% OFF + Free Shipping)
+                  </button>
+                  <button type="button" class="btn-admin btn-admin-outline"
+                    style="text-align: left; font-size: 12px; padding: 7px 10px;" onclick="applyAnnouncementPreset(2)">
+                    🚚 Free Express Shipping Over ₹599 across India
+                  </button>
+                  <button type="button" class="btn-admin btn-admin-outline"
+                    style="text-align: left; font-size: 12px; padding: 7px 10px;" onclick="applyAnnouncementPreset(3)">
+                    🌸 Weekend Special: Buy 2 Baby Outfits &amp; Get Free Shipping!
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="btn-admin btn-admin-primary"
+                style="width: 100%; justify-content: center; padding: 12px; font-size: 14px;"
+                onclick="saveAdminAnnouncement()">
+                💾 Save &amp; Publish Announcement
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           TAB: WEBSITE CONTROL & MAINTENANCE MODE
+           ========================================================================== -->
+      <section id="tab-websitecontrol" class="admin-tab-content">
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px; align-items: flex-start;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #0f172a;">🛠️ Website Control &amp; Status Hub</h2>
+                <span id="siteControlHeaderBadge" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;">
+                  <span id="siteControlHeaderDot" style="width: 7px; height: 7px; border-radius: 50%; background: #22c55e;"></span>
+                  <span id="siteControlHeaderText">LIVE STOREFRONT</span>
+                </span>
+              </div>
+              <p style="font-size: 13px; color: var(--admin-muted); margin-top: 6px; max-width: 720px; line-height: 1.5;">
+                Control customer access to KidsandCloud. If you are experiencing technical problems, updating products or prices, or performing maintenance on the website, turn this button <strong>ON</strong>. Customers will see a friendly under-maintenance screen while your admin panel remains 100% accessible.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <a href="/" target="_blank" class="btn-admin btn-admin-outline" title="Open storefront in a new tab">
+                🌐 View Storefront
+              </a>
+              <button type="button" class="btn-admin btn-admin-primary" onclick="saveAdminSiteControl()" style="display: flex; align-items: center; gap: 6px;">
+                💾 Save Settings
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Control Grid -->
+          <div style="display: grid; grid-template-columns: 1fr 440px; gap: 24px; margin-top: 14px;">
+
+            <!-- Left Column: Controls & Settings -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+
+              <!-- Master Switch Box Card -->
+              <div id="masterSwitchCard" style="background: #ffffff; border: 2px solid #bbf7d0; border-radius: 16px; padding: 26px; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+                  <div>
+                    <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; display: block; margin-bottom: 4px;">Master Access Switch</span>
+                    <h3 id="masterSwitchTitle" style="font-size: 18px; font-weight: 800; color: #1e293b; margin: 0;">
+                      Website Maintenance Mode
+                    </h3>
+                    <p id="masterSwitchSubtitle" style="font-size: 13px; color: #64748b; margin-top: 4px; line-height: 1.4;">
+                      Currently: <strong>OFF (Website is Live)</strong> — Customers can browse and purchase normally.
+                    </p>
+                  </div>
+
+                  <!-- Big ON/OFF Switch -->
+                  <div style="display: flex; align-items: center; gap: 14px;">
+                    <span id="switchStatusTag" style="font-size: 13px; font-weight: 800; padding: 6px 14px; border-radius: 20px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
+                      LIVE (OFF)
+                    </span>
+                    <label class="switch-toggle" style="position: relative; display: inline-block; width: 62px; height: 34px;">
+                      <input type="checkbox" id="adminMaintenanceToggle" onchange="handleMaintenanceToggleChange()">
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Status Banner within the Card -->
+                <div id="masterSwitchAlert" style="margin-top: 18px; padding: 14px 18px; border-radius: 10px; font-size: 13px; line-height: 1.5; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; display: flex; align-items: flex-start; gap: 12px;">
+                  <span id="masterSwitchAlertIcon" style="font-size: 18px; line-height: 1;">ℹ️</span>
+                  <div id="masterSwitchAlertText">
+                    <strong>Normal Store Mode:</strong> All customer storefront pages are active and visible. Turn this switch <strong>ON</strong> whenever you are working on the website or fixing a problem.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Admin-Only View Access Card -->
+              <div id="adminOnlyAccessCard" style="background: #ffffff; border: 1px solid var(--admin-border); border-radius: 14px; padding: 22px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <span style="font-size: 20px;">👁️</span>
+                      <h4 style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a;">
+                        Admin-Only Website View Option
+                      </h4>
+                    </div>
+                    <p style="font-size: 12.5px; color: var(--admin-muted); margin-top: 4px; line-height: 1.45; max-width: 520px;">
+                      When enabled, <strong>ONLY the Administrator</strong> can see and browse the full website while it is under maintenance. Regular customers will continue to see only the maintenance screen.
+                    </p>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="adminOnlyStatusText" style="font-size: 12px; font-weight: 700; color: #15803d; background: #ecfdf5; border: 1px solid #bbf7d0; padding: 4px 10px; border-radius: 20px;">
+                      ✓ Enabled (Admin Can View)
+                    </span>
+                    <label class="switch-toggle" style="position: relative; display: inline-block; width: 52px; height: 30px;">
+                      <input type="checkbox" id="adminOnlyAccessToggle" checked onchange="handleAdminOnlyAccessToggle()">
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--admin-border-subtle); align-items: center;">
+                  <button type="button" class="btn-admin btn-admin-primary" onclick="openWebsiteAsAdmin()" style="font-size: 13px; padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;">
+                    👁️ Browse Website as Admin
+                  </button>
+                  <button type="button" class="btn-admin btn-admin-outline" onclick="copyAdminBypassLink()" style="font-size: 13px; padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;">
+                    📋 Copy Admin Access Link
+                  </button>
+                  <span id="copyLinkSuccessMsg" style="display: none; font-size: 12px; color: #16a34a; font-weight: 700;">✓ Copied link to clipboard!</span>
+                </div>
+              </div>
+
+              <!-- Maintenance Screen Content Customization -->
+              <div style="background: #ffffff; border: 1px solid var(--admin-border); border-radius: 14px; padding: 24px;">
+                <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                  <span>📝</span> Customer Notice Message &amp; Content
+                </h4>
+
+                <div class="form-field" style="margin-bottom: 18px;">
+                  <label style="font-size: 13px; font-weight: 700; color: #1e293b; display: block; margin-bottom: 6px;">
+                    Notice Headline / Title:
+                  </label>
+                  <input type="text" id="adminMaintenanceTitle" class="admin-input"
+                    value="We're Currently Improving Our Website"
+                    placeholder="e.g. We're Currently Improving Our Website"
+                    oninput="updateSiteControlLivePreview()"
+                    style="width: 100%; font-size: 14px; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                </div>
+
+                <div class="form-field" style="margin-bottom: 18px;">
+                  <label style="font-size: 13px; font-weight: 700; color: #1e293b; display: block; margin-bottom: 6px;">
+                    Customer Explanation Message:
+                  </label>
+                  <textarea id="adminMaintenanceMessage" class="admin-input" rows="3"
+                    oninput="updateSiteControlLivePreview()"
+                    style="width: 100%; font-size: 14px; line-height: 1.5; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; resize: vertical;"
+                    placeholder="Write a friendly message explaining that you are working on updates and will be back shortly...">KidsandCloud is currently undergoing scheduled updates and maintenance. We will be back online shortly! For urgent orders or inquiries, please contact us directly.</textarea>
+                  <small style="color: #64748b; font-size: 12px; margin-top: 4px; display: block;">
+                    This message will be shown prominently to customers on the maintenance screen.
+                  </small>
+                </div>
+
+                <div class="form-field" style="margin-bottom: 18px;">
+                  <label style="font-size: 13px; font-weight: 700; color: #1e293b; display: block; margin-bottom: 6px;">
+                    Estimated Downtime / Status Tag:
+                  </label>
+                  <input type="text" id="adminMaintenanceDowntime" class="admin-input"
+                    value="Back in a short while"
+                    placeholder="e.g. Back in 30 minutes, Back at 2:00 PM, Working on website updates"
+                    oninput="updateSiteControlLivePreview()"
+                    style="width: 100%; font-size: 14px; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+                    <button type="button" class="btn-chip" onclick="setDowntimePreset('Back in 15 minutes')">⏱️ 15 mins</button>
+                    <button type="button" class="btn-chip" onclick="setDowntimePreset('Back in 30 minutes')">⏱️ 30 mins</button>
+                    <button type="button" class="btn-chip" onclick="setDowntimePreset('Back in 1 hour')">⏱️ 1 hour</button>
+                    <button type="button" class="btn-chip" onclick="setDowntimePreset('Short maintenance break')">☕ Short Break</button>
+                    <button type="button" class="btn-chip" onclick="setDowntimePreset('Under maintenance - Back soon')">✨ Back Soon</button>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                  <div class="form-field">
+                    <label style="font-size: 13px; font-weight: 700; color: #1e293b; display: block; margin-bottom: 6px;">
+                      WhatsApp Contact Number:
+                    </label>
+                    <input type="text" id="adminMaintenanceWhatsApp" class="admin-input"
+                      value="916381901047"
+                      placeholder="e.g. 916381901047"
+                      oninput="updateSiteControlLivePreview()"
+                      style="width: 100%; font-size: 14px; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                  </div>
+                  <div class="form-field">
+                    <label style="font-size: 13px; font-weight: 700; color: #1e293b; display: block; margin-bottom: 6px;">
+                      Phone Call Number:
+                    </label>
+                    <input type="text" id="adminMaintenancePhone" class="admin-input"
+                      value="+91 6381901047"
+                      placeholder="e.g. +91 6381901047"
+                      oninput="updateSiteControlLivePreview()"
+                      style="width: 100%; font-size: 14px; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Admin Safety Assurance Card -->
+              <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 18px 22px; display: flex; align-items: flex-start; gap: 14px;">
+                <span style="font-size: 24px; line-height: 1;">🛡️</span>
+                <div>
+                  <h5 style="margin: 0; font-size: 14px; font-weight: 700; color: #166534;">Admin Access is Always Guaranteed</h5>
+                  <p style="margin: 4px 0 0; font-size: 12.5px; color: #15803d; line-height: 1.5;">
+                    Turning Maintenance Mode ON only blocks customer storefront pages. You can always sign in to this admin dashboard (<code style="background: #dcfce7; padding: 2px 4px; border-radius: 4px;">admin.html</code>) to make adjustments or turn it back OFF at any moment.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Column: Live Customer Screen Preview -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="background: #ffffff; border: 1px solid var(--admin-border); border-radius: 14px; padding: 22px; position: sticky; top: 20px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                  <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 6px;">
+                    <span>📱</span> Live Customer Screen Preview
+                  </h4>
+                  <span style="font-size: 11px; background: #f1f5f9; color: #475569; font-weight: 600; padding: 3px 8px; border-radius: 6px;">
+                    Real-time
+                  </span>
+                </div>
+
+                <!-- Mock Customer Screen Phone Frame -->
+                <div style="background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%); border: 3px solid #334155; border-radius: 18px; padding: 26px 18px; color: #ffffff; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+                  <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" style="height: 40px; max-width: 170px; object-fit: contain; margin: 0 auto 12px; display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));">
+
+                  <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px;">
+                    <span style="width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
+                    UNDER MAINTENANCE
+                  </div>
+
+                  <div style="font-size: 36px; margin-bottom: 8px;">🛠️🍲</div>
+
+                  <h5 id="previewMaintenanceTitle" style="font-size: 16px; font-weight: 800; color: #ffffff; margin: 0 0 8px; line-height: 1.3;">
+                    We're Currently Improving Our Website
+                  </h5>
+
+                  <p id="previewMaintenanceMessage" style="font-size: 11.5px; color: #94a3b8; line-height: 1.45; margin: 0 0 14px;">
+                    KidsandCloud is currently undergoing scheduled updates and maintenance. We will be back online shortly! For urgent orders or inquiries, please contact us directly.
+                  </p>
+
+                  <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 8px 12px; font-size: 11px; color: #cbd5e1; margin-bottom: 14px;">
+                    ⏱️ Status: <strong id="previewMaintenanceDowntime" style="color: #38bdf8;">Back in a short while</strong>
+                  </div>
+
+                  <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div style="background: #25d366; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                      💬 WhatsApp Order Support
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                      <span id="previewMaintenancePhone">📞 Call +91 6381901047</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="margin-top: 14px; display: flex; gap: 8px;">
+                  <button type="button" class="btn-admin btn-admin-outline" onclick="saveAdminSiteControl()" style="flex: 1; justify-content: center; font-size: 13px;">
+                    💾 Apply &amp; Save
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TAB 11: EMAIL AUTOMATION (RESEND API) ===================== -->
+      <section id="tab-email" class="admin-tab-content">
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2>📧 Automated Email Notifications</h2>
+              <p style="font-size: 13px; color: var(--admin-muted); margin-top: 4px;">
+                Transactional customer emails dispatched via <strong>Gmail SMTP</strong>
+                (<code>care@kidsandcloud.shop</code>).
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <span
+                style="background: #dcfce7; color: #15803d; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 20px; display: flex; align-items: center; gap: 6px;">
+                <span style="font-size: 10px;">🟢</span> Connected via Gmail SMTP
+              </span>
+            </div>
+          </div>
+
+          <!-- Quick Metrics Banner -->
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 16px 18px;">
+              <div style="font-size: 11px; font-weight: 700; color: #166534; text-transform: uppercase;">Active Sender
+              </div>
+              <div style="font-size: 15px; font-weight: 800; color: #15803d; margin-top: 6px; word-break: break-all;">
+                care@kidsandcloud.shop</div>
+              <small style="font-size: 11.5px; color: #166534; display: block; margin-top: 4px;">KidsandCloud
+                🍱</small>
+            </div>
+            <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 16px 18px;">
+              <div style="font-size: 11px; font-weight: 700; color: #1e40af; text-transform: uppercase;">Authentication
+              </div>
+              <div style="font-size: 15px; font-weight: 800; color: #1d4ed8; margin-top: 6px; font-family: monospace;">
+                zlzh •••• •••• tpuv</div>
+              <small style="font-size: 11.5px; color: #1e40af; display: block; margin-top: 4px;">Google App
+                Password</small>
+            </div>
+            <div style="background: #fefce8; border: 1px solid #fde68a; border-radius: 10px; padding: 16px 18px;">
+              <div style="font-size: 11px; font-weight: 700; color: #854d0e; text-transform: uppercase;">Delivery Mode
+              </div>
+              <div style="font-size: 17px; font-weight: 800; color: #b45309; margin-top: 4px;">Direct to Customer</div>
+              <small style="font-size: 11.5px; color: #854d0e; display: block; margin-top: 4px;">No domain
+                restrictions</small>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px;">
+              <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Email Triggers
+              </div>
+              <div style="font-size: 18px; font-weight: 800; color: #334155; margin-top: 4px;">Strictly 2 Triggers</div>
+              <small style="font-size: 11.5px; color: #64748b; display: block; margin-top: 4px;">Order Confirmed &bull;
+                Manage Tracking</small>
+            </div>
+          </div>
+
+          <!-- Configuration & Test Grid -->
+          <div style="display: grid; grid-template-columns: 1fr 380px; gap: 24px;">
+            <!-- Left: Active Triggers & Service Details -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 22px;">
+                <h3
+                  style="font-size: 15px; font-weight: 700; color: #1e293b; margin-top: 0; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                  <span>⚙️</span> Strict Automated Email Rules
+                </h3>
+                <div style="display: flex; flex-direction: column; gap: 14px; font-size: 13.5px; color: #334155;">
+                  <div
+                    style="display: flex; align-items: flex-start; gap: 12px; background: #f8fafc; padding: 14px 16px; border-radius: 8px; border-left: 4px solid #15803d;">
+                    <span style="font-size: 20px;">🧾</span>
+                    <div>
+                      <strong style="color: #1e293b;">1. Order Confirmed (Placed)</strong>
+                      <p style="margin: 3px 0 0; font-size: 12.5px; color: #64748b;">
+                        Triggered only when an order is created. Sends complete receipt with Order ID, customer details
+                        (name, email, phone, shipping address), and ordered items table with prices.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    style="display: flex; align-items: flex-start; gap: 12px; background: #f8fafc; padding: 14px 16px; border-radius: 8px; border-left: 4px solid #2563eb;">
+                    <span style="font-size: 20px;">🚚</span>
+                    <div>
+                      <strong style="color: #1e293b;">2. Manage Shipment &amp; Tracking Dispatched</strong>
+                      <p style="margin: 3px 0 0; font-size: 12.5px; color: #64748b;">
+                        Triggered only when you enter courier partner &amp; AWB tracking number in <em>Manage Shipment
+                          &amp; Tracking</em>. Sends courier link and delivery estimation to the customer.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    style="display: flex; align-items: flex-start; gap: 12px; background: #fef2f2; padding: 14px 16px; border-radius: 8px; border-left: 4px solid #ef4444;">
+                    <span style="font-size: 20px;">🚫</span>
+                    <div>
+                      <strong style="color: #991b1b;">No Other Emails Sent</strong>
+                      <p style="margin: 3px 0 0; font-size: 12.5px; color: #b91c1c;">
+                        Status dropdown changes, order cancellations, or tracking removals will NOT send any emails.
+                        Only the two rules above trigger email dispatch.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Send Live Test Email -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 22px;">
+                <h3
+                  style="font-size: 15px; font-weight: 700; color: #1e293b; margin-top: 0; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                  <span>🧪</span> Send Live Test Email
+                </h3>
+                <p style="font-size: 12.5px; color: #64748b; margin-top: 0; margin-bottom: 16px;">
+                  Test your email connection right now by sending a verification receipt.
+                </p>
+
+                <div style="margin-bottom: 14px;">
+                  <label style="display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 6px;">
+                    Send Test To:
+                  </label>
+                  <input type="email" id="resendTestRecipientEmail" class="admin-input" placeholder="customer@gmail.com"
+                    value="care@kidsandcloud.shop" style="width: 100%; font-size: 13px;">
+                  <small style="display: block; color: #166534; font-size: 11px; margin-top: 4px; font-weight: 600;">
+                    ✓ Live Delivery: Can send directly to any customer email address!
+                  </small>
+                </div>
+
+                <button type="button" id="resendTestSendBtn" class="btn-admin btn-admin-primary"
+                  style="width: 100%; justify-content: center; padding: 11px; font-size: 13px;"
+                  onclick="sendAdminResendTestEmail()">
+                  🚀 Send Live Test Email via Gmail
+                </button>
+
+                <div id="resendTestResultBox"
+                  style="display: none; margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.5;">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- ===================== TAB 12: CUSTOMER MOMENTS GALLERY ===================== -->
+      <section id="tab-gallery" class="admin-tab-content">
+        <div class="admin-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2>📸 Customer Moments Gallery</h2>
+              <p style="font-size: 13px; color: var(--admin-muted); margin-top: 4px;">
+                Upload, preview, edit captions, and manage customer food photos displayed on the storefront carousel.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="btn-admin btn-admin-primary" onclick="openAddGalleryModal()">
+                ➕ Upload New Photo
+              </button>
+            </div>
+          </div>
+
+          <!-- Gallery Table -->
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="adminGalleryTable">
+              <thead>
+                <tr>
+                  <th style="width: 70px;">Preview</th>
+                  <th>Caption</th>
+                  <th style="width: 170px;">Customer Credit</th>
+                  <th style="width: 150px;">Product Tag</th>
+                  <th style="width: 100px;">Status</th>
+                  <th style="width: 140px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminGalleryTableBody">
+                <tr>
+                  <td colspan="6" style="text-align:center;padding:28px;color:#94a3b8;">Loading gallery images...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div> <!-- /adminAppShell -->
+
+  <!-- ===================== CUSTOMER GALLERY MODAL ===================== -->
+  <div id="adminGalleryModal" class="admin-modal-overlay">
+    <div class="admin-modal-card" style="max-width: 580px;">
+      <div class="admin-modal-header">
+        <h3 id="galleryModalTitle">📸 Add Customer Moment Photo</h3>
+        <button class="modal-close-btn" onclick="closeAdminGalleryModal()">✕</button>
+      </div>
+      <form id="adminGalleryForm" onsubmit="saveAdminGalleryImage(event)" style="padding: 24px;">
+        <input type="hidden" id="galleryEditId" value="">
+
+        <!-- File Upload + Preview Row -->
+        <div class="form-field" style="margin-bottom: 16px;">
+          <label style="font-weight: 700; margin-bottom: 6px; display: block;">Upload Image File</label>
+          <input type="file" id="galleryFileInput" accept="image/*" class="admin-input" style="padding: 8px;"
+            onchange="handleGalleryFileSelect(event)">
+          <small style="color: #64748b; font-size: 11.5px; display: block; margin-top: 4px;">Select a JPG/PNG/WebP photo
+            from your computer</small>
+        </div>
+
+        <!-- Or Direct Image URL -->
+        <div class="form-field" style="margin-bottom: 16px;">
+          <label style="font-weight: 700; margin-bottom: 6px; display: block;">Or Image URL / Path</label>
+          <input type="text" id="galleryImageUrl" class="admin-input"
+            placeholder="assets/images/placeholder-baby.svg or https://..." oninput="updateGalleryPreview()">
+        </div>
+
+        <!-- Live Image Preview Box -->
+        <div id="galleryPreviewBox"
+          style="margin-bottom: 18px; border-radius: 12px; border: 1.5px dashed #cbd5e1; height: 180px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f8fafc;">
+          <img id="galleryPreviewImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Preview"
+            style="max-height: 100%; max-width: 100%; object-fit: contain; display: none;">
+          <span id="galleryPreviewPlaceholder" style="color: #94a3b8; font-size: 13px;">No photo selected</span>
+        </div>
+
+        <!-- Caption -->
+        <div class="form-field" style="margin-bottom: 16px;">
+          <label style="font-weight: 700; margin-bottom: 6px; display: block;">Caption / Story *</label>
+          <textarea id="galleryCaption" class="admin-input" rows="3"
+            placeholder="e.g. Little Aarav comfy in our organic cotton newborn romper" required></textarea>
+        </div>
+
+        <!-- Customer Name & Location -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+          <div class="form-field">
+            <label style="font-weight: 700; margin-bottom: 6px; display: block;">Customer Name</label>
+            <input type="text" id="galleryCustomerName" class="admin-input" placeholder="e.g. Kavitha R., Madurai"
+              required>
+          </div>
+          <div class="form-field">
+            <label style="font-weight: 700; margin-bottom: 6px; display: block;">Product Tag</label>
+            <input type="text" id="galleryProductTag" class="admin-input" placeholder="e.g. Organic Cotton Romper">
+          </div>
+        </div>
+
+        <!-- Active Checkbox -->
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 24px;">
+          <input type="checkbox" id="galleryActive" checked
+            style="width: 18px; height: 18px; accent-color: var(--primary);">
+          <label for="galleryActive" style="font-weight: 600; font-size: 14px; cursor: pointer;">Active (Display on
+            storefront carousel)</label>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn-admin btn-admin-outline" onclick="closeAdminGalleryModal()">Cancel</button>
+          <button type="submit" class="btn-admin btn-admin-primary">💾 Save Gallery Photo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== ORDER DETAILS POPUP MODAL ===================== -->
+  <div id="adminOrderModal" class="admin-modal-overlay">
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <h3>
+          <span>📦 Order Details:</span>
+          <span id="modalOrderId" style="color: var(--admin-blue);">#IK-2026-0000</span>
+        </h3>
+        <button class="modal-close-btn" onclick="closeAdminOrderModal()" title="Close Popup">✕</button>
+      </div>
+
+      <div class="admin-modal-body" id="modalOrderBody">
+        <!-- Injected via viewOrderReceipt() -->
+      </div>
+
+      <div class="admin-modal-footer">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <label style="font-size: 13px; font-weight: 600; color: var(--admin-muted);">Update Status:</label>
+          <select id="modalStatusSelect" onchange="handleModalStatusUpdate(this.value)"
+            style="padding: 6px 12px; border-radius: 8px; border: 1px solid var(--admin-border); font-size: 13px;">
+            <option value="Pending">⏳ Pending</option>
+            <option value="Processing">📦 Processing</option>
+            <option value="Shipped">🚚 Shipped</option>
+            <option value="Delivered">✅ Delivered</option>
+            <option value="Cancelled">❌ Cancelled</option>
+          </select>
+          <button type="button" class="btn-admin" style="background: #059669; color: #ffffff; font-size: 12px; padding: 6px 12px; border-radius: 6px;" onclick="handleModalStatusUpdate(document.getElementById('modalStatusSelect').value)">
+            💾 Update Timestamp
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button class="btn-admin btn-admin-outline" onclick="window.print()">🖨️ Print Receipt</button>
+          <button class="btn-admin btn-admin-primary" onclick="closeAdminOrderModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== REVIEW EDIT MODAL ===================== -->
+  <div id="adminReviewEditModal" class="admin-modal-overlay" style="display:none;">
+    <div class="admin-modal-card" style="max-width:520px;">
+      <div class="admin-modal-header">
+        <h3>✏️ Edit Customer Review</h3>
+        <button class="modal-close-btn" onclick="closeReviewEditModal()">✕</button>
+      </div>
+      <div class="admin-modal-body" style="padding:24px;">
+        <input type="hidden" id="editReviewId">
+        <div style="margin-bottom:14px;">
+          <label
+            style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;display:block;margin-bottom:5px;">Reviewer
+            Name</label>
+          <input type="text" id="editReviewName" class="admin-input" style="width:100%;">
+        </div>
+        <div style="margin-bottom:14px;">
+          <label
+            style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;display:block;margin-bottom:5px;">Rating
+            (1–5)</label>
+          <select id="editReviewRating" class="admin-input" style="width:100%;">
+            <option value="5">⭐⭐⭐⭐⭐ 5 — Excellent</option>
+            <option value="4">⭐⭐⭐⭐ 4 — Good</option>
+            <option value="3">⭐⭐⭐ 3 — Average</option>
+            <option value="2">⭐⭐ 2 — Below Average</option>
+            <option value="1">⭐ 1 — Poor</option>
+          </select>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label
+            style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;display:block;margin-bottom:5px;">Review
+            Title</label>
+          <input type="text" id="editReviewTitle" class="admin-input" style="width:100%;">
+        </div>
+        <div style="margin-bottom:6px;">
+          <label
+            style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;display:block;margin-bottom:5px;">Review
+            Body</label>
+          <textarea id="editReviewBody" class="admin-input" rows="4" style="width:100%;resize:vertical;"></textarea>
+        </div>
+      </div>
+      <div class="admin-modal-footer">
+        <button class="btn-admin btn-admin-outline" onclick="closeReviewEditModal()">Cancel</button>
+        <button class="btn-admin btn-admin-primary" onclick="saveReviewEdit()">💾 Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ORDER DETAILS POPUP MODAL ===================== -->
+
+  <div id="adminShipmentModal" class="admin-modal-overlay">
+    <div class="admin-modal-card" style="max-width: 540px;">
+      <div class="admin-modal-header">
+        <h3>
+          <span>🚚 Manage Shipment & Tracking:</span>
+          <span id="shipmentModalOrderId" style="color: var(--admin-blue);">#IK-2026-0000</span>
+        </h3>
+        <button class="modal-close-btn" onclick="closeShipmentModal()" title="Close Popup">✕</button>
+      </div>
+
+      <div class="admin-modal-body" style="padding: 24px;">
+        <div
+          style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px;">
+          <div style="color: var(--admin-muted); font-size: 11px; text-transform: uppercase; font-weight: 700;">
+            Recipient Destination</div>
+          <div id="shipmentModalCustomer" style="font-weight: 600; color: #1e293b; margin-top: 3px;">Customer Name</div>
+          <div style="color: #64748b; font-size: 12px; margin-top: 4px;">
+            ⚠️ Only the store admin can create, edit, update, and delete shipment details. An automated email is
+            triggered immediately to the customer upon saving or deleting.
+          </div>
+        </div>
+
+        <form id="adminShipmentForm" onsubmit="handleSaveShipmentDetails(event)">
+          <div class="form-field" style="margin-bottom: 16px;">
+            <label style="font-weight: 600; font-size: 13px; display: block; margin-bottom: 6px;">
+              Courier / Logistics Partner *
+            </label>
+            <select id="shipmentCarrier" class="form-input"
+              style="width: 100%; padding: 8px 12px; border: 1px solid var(--admin-border); border-radius: 6px;">
+              <option value="Franch Express Courier">Franch Express Courier</option>
+              <option value="ST Courier (South India)">ST Courier (South India)</option>
+              <option value="India Post Speed Post">India Post Speed Post</option>
+              <option value="DTDC Courier">DTDC Courier</option>
+              <option value="Professional Couriers">The Professional Couriers</option>
+              <option value="Direct Home Delivery (Tamil Nadu)">Direct Home Delivery (Tamil Nadu)</option>
+            </select>
+          </div>
+
+          <div class="form-field" style="margin-bottom: 16px;">
+            <label style="font-weight: 600; font-size: 13px; display: block; margin-bottom: 6px;">
+              Tracking Number / AWB Code *
+            </label>
+            <input type="text" id="shipmentTrackingNumber" class="form-input"
+              placeholder="e.g. DEL-893048123 or IP987654321IN" required
+              style="width: 100%; padding: 8px 12px; border: 1px solid var(--admin-border); border-radius: 6px; font-family: monospace; font-size: 14px;">
+            <small style="color: var(--admin-muted); font-size: 11px;">The unique tracking code or consignment number
+              provided by the courier service.</small>
+          </div>
+
+          <div class="form-field" style="margin-bottom: 16px;">
+            <label style="font-weight: 600; font-size: 13px; display: block; margin-bottom: 6px;">
+              Online Tracking URL (Optional)
+            </label>
+            <input type="url" id="shipmentTrackingUrl" class="form-input"
+              placeholder="https://www.delhivery.com/track/package/..."
+              style="width: 100%; padding: 8px 12px; border: 1px solid var(--admin-border); border-radius: 6px; font-size: 13px;">
+          </div>
+
+          <div class="form-field" style="margin-bottom: 16px;">
+            <label style="font-weight: 600; font-size: 13px; display: block; margin-bottom: 6px;">
+              Shipment Information & Dispatch Notes
+            </label>
+            <textarea id="shipmentNotes" class="form-input" rows="2"
+              placeholder="e.g. Dispatched from Salem warehouse. Package safely packed in tamper-proof pouch."
+              style="width: 100%; padding: 8px 12px; border: 1px solid var(--admin-border); border-radius: 6px; font-size: 13px; resize: vertical;"></textarea>
+          </div>
+
+          <div class="admin-modal-footer"
+            style="padding: 16px 0 0 0; margin-top: 20px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <button type="button" id="shipmentDeleteBtn" class="btn-admin" onclick="confirmDeleteShipment()"
+                style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; display: none;">
+                🗑️ Delete Shipment Info
+              </button>
+              <button type="button" id="shipmentSendWaBtn" class="btn-admin" onclick="sendOrderWhatsappShipment(currentShipmentOrderId)"
+                style="background: #0284c7; color: white; border: 1px solid #0284c7; display: none; font-weight: 700;" title="Send shipment tracking details to customer via WhatsApp">
+                🚚 Send WhatsApp
+              </button>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="btn-admin btn-admin-outline" onclick="closeShipmentModal()">Cancel</button>
+              <button type="submit" class="btn-admin btn-admin-primary">💾 Save & Notify Customer</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== UNIVERSAL DELETE CONFIRMATION POPUP MODAL ===================== -->
+  <div id="deleteConfirmModal" class="admin-modal-overlay">
+    <div class="admin-modal-card" style="max-width: 440px;">
+      <div class="admin-modal-header">
+        <h3 style="color: var(--admin-red);">
+          <span id="deleteModalTitle">🗑️ Confirm Deletion</span>
+        </h3>
+        <button class="modal-close-btn" onclick="closeDeleteConfirmModal()" title="Close Popup">✕</button>
+      </div>
+
+      <div class="admin-modal-body" style="padding: 24px;">
+        <p id="deleteConfirmMessage" style="font-size: 15px; color: var(--admin-text); line-height: 1.5;">
+          Are you sure you want to permanently delete this item?
+        </p>
+      </div>
+
+      <div class="admin-modal-footer" style="justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn-admin btn-admin-outline" onclick="closeDeleteConfirmModal()">Cancel</button>
+        <button type="button" id="confirmDeleteModalBtn" class="btn-admin"
+          style="background: var(--admin-red); color: white;" onclick="executeDeleteAction()">Delete
+          Permanently</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================== CUSTOMER DETAIL & ORDERS MODAL ===================== -->
+  
+  <!-- ===================== CONVERT TO WHATSAPP ORDER MODAL ===================== -->
+  
+  <!-- ===================== ABANDONED CHECKOUT DETAILS MODAL ===================== -->
+  <div id="abandonedDetailModal" class="admin-modal-overlay">
+    <div class="admin-modal-card" style="max-width: 820px; max-height: 90vh; overflow-y: auto;">
+      <div class="admin-modal-header" style="background: #0f172a; color: #fff;">
+        <h3 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 17px; color: #fff;">
+          <span>🛒</span> Abandoned Checkout Details: <span id="abnModalTitleId" style="font-family: monospace; color: #38bdf8;"></span>
+        </h3>
+        <button type="button" class="modal-close-btn" onclick="closeAbandonedDetailModal()" style="color: #fff;">✕</button>
+      </div>
+
+      <div class="admin-modal-body" id="abnModalContent" style="padding: 24px;">
+        <!-- Injected dynamically via openAbandonedDetailModal(id) -->
+      </div>
+
+      <div class="admin-modal-footer" id="abnModalFooter" style="padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--admin-border); background: #f8fafc; border-radius: 0 0 16px 16px; flex-wrap: wrap; gap: 10px;">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+  <div id="convertWhatsappOrderModal" class="admin-modal-overlay">
+    <div class="admin-modal-card" style="max-width: 760px; max-height: 90vh; overflow-y: auto;">
+      <div class="admin-modal-header" style="background: linear-gradient(135deg, #15803d, #16a34a); color: #fff;">
+        <h3 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 17px; color: #fff;">
+          <span>💬</span> Convert to Official WhatsApp Order
+        </h3>
+        <button type="button" class="modal-close-btn" onclick="closeConvertWhatsappModal()" style="color: #fff;">✕</button>
+      </div>
+
+      <form id="convertWhatsappOrderForm" onsubmit="submitConvertWhatsappOrder(event)">
+        <input type="hidden" id="waConvertCheckoutId" value="">
+
+        <div class="admin-modal-body" style="padding: 22px;">
+          <!-- Customer Details Banner -->
+          <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px 16px; margin-bottom: 18px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <div style="font-weight: 700; font-size: 15px; color: #166534;" id="waModalCustName">Customer Name</div>
+                <div style="font-size: 13px; color: #334155; margin-top: 3px;" id="waModalCustPhone">📞 +91 00000 00000</div>
+                <div style="font-size: 12px; color: #64748b; margin-top: 2px;" id="waModalCustEmail">✉️ email@example.com</div>
+              </div>
+              <div style="text-align: right; max-width: 320px;">
+                <div style="font-size: 11px; font-weight: 700; color: #166534; text-transform: uppercase;">Shipping Address</div>
+                <div style="font-size: 12px; color: #334155; margin-top: 2px; line-height: 1.4;" id="waModalCustAddress">Address, City, State - PIN</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Items & Varieties Card -->
+          <div style="border: 1px solid var(--admin-border); border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; background: #ffffff;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--admin-muted); text-transform: uppercase; margin-bottom: 8px;">
+              🛒 Cart Items &amp; Item Varieties
+            </div>
+            <div id="waModalItemsList" style="max-height: 180px; overflow-y: auto;">
+              <!-- Populated dynamically -->
+            </div>
+            <div style="border-top: 1px dashed var(--admin-border); margin-top: 10px; padding-top: 10px; display: flex; justify-content: space-between; font-size: 13px; color: #475569;">
+              <span id="waModalFinancialsSubtotal">Subtotal: ₹0 | Delivery: ₹0</span>
+              <strong style="font-size: 15px; color: #047857;" id="waModalFinancialsTotal">Total: ₹0</strong>
+            </div>
+          </div>
+
+          <!-- Payment & Conversion Fields -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+            <div class="form-field">
+              <label style="font-weight: 700; margin-bottom: 6px; display: block; font-size: 12.5px;">
+                Amount Received (₹) *
+              </label>
+              <input type="number" id="waModalAmountReceived" class="admin-input" required min="1" step="1" style="font-weight: 700; font-size: 15px; color: #166534;">
+            </div>
+
+            <div class="form-field">
+              <label style="font-weight: 700; margin-bottom: 6px; display: block; font-size: 12.5px;">
+                Payment Method *
+              </label>
+              <select id="waModalPaymentMethod" class="form-input" style="width: 100%; padding: 8px 12px; border: 1px solid var(--admin-border); border-radius: 6px; font-size: 13px;">
+                <option value="WhatsApp UPI" selected>WhatsApp UPI (GPay / PhonePe / Paytm)</option>
+                <option value="WhatsApp Direct Bank Transfer">WhatsApp Direct Bank Transfer / NEFT</option>
+                <option value="Cash on Delivery">Cash on Delivery (WhatsApp Confirmed)</option>
+                <option value="Other / Direct Payment">Other Direct Payment</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-bottom: 16px;">
+            <label style="font-weight: 700; margin-bottom: 6px; display: block; font-size: 12.5px;">
+              UPI Ref / Transaction ID / Notes (Optional)
+            </label>
+            <input type="text" id="waModalUpiRef" class="admin-input" placeholder="e.g. pay_TvEb40v9JlClZE or UPI 133554794956 or Paid on GPay">
+            <small style="color: #64748b; font-size: 11px; margin-top: 3px; display: block;">
+              Saved in order payment history and tracking records.
+            </small>
+          </div>
+
+          <div class="form-field" style="margin-bottom: 18px;">
+            <label style="font-weight: 700; margin-bottom: 6px; display: block; font-size: 12.5px;">
+              Order / Fulfillment Note (Optional)
+            </label>
+            <textarea id="waModalNotes" class="admin-input" rows="2" placeholder="e.g. Customer requested extra garment. Paid via WhatsApp GPay. Ready to dispatch."></textarea>
+          </div>
+
+          <!-- Email Notification Checkbox -->
+          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" id="waModalSendEmail" checked style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer;">
+            <label for="waModalSendEmail" style="font-size: 13px; font-weight: 600; color: #1e40af; cursor: pointer; margin: 0;">
+              📧 Send Official Order Confirmation Email to Customer
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-modal-footer" style="padding: 14px 22px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--admin-border); background: #f8fafc; border-radius: 0 0 16px 16px;">
+          <button type="button" class="btn-admin btn-admin-outline" onclick="closeConvertWhatsappModal()">Cancel</button>
+          <button type="submit" id="waModalSubmitBtn" class="btn-admin btn-admin-primary" style="background: #16a34a; border-color: #16a34a; font-weight: 700;">
+            ✅ Confirm &amp; Create WhatsApp Order
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="customerDetailModal" class="admin-modal-overlay">
+    <div class="admin-modal-card" style="max-width: 860px;">
+      <div class="admin-modal-header">
+        <h3 id="modalCustomerTitle">
+          <span>👤</span> Customer Profile &amp; Order History
+        </h3>
+        <button type="button" class="modal-close-btn" onclick="closeCustomerDetailModal()">✕</button>
+      </div>
+
+      <div class="admin-modal-body" id="customerModalContent" style="padding: 24px;">
+        <!-- Injected dynamically via viewCustomerDetail() -->
+      </div>
+
+      <div class="admin-modal-footer" style="padding: 16px 24px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--admin-border); background: #f8fafc; border-radius: 0 0 16px 16px;">
+        <button type="button" class="btn-admin btn-admin-outline" onclick="closeCustomerDetailModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js?v=1120"></script>
+  <script src="/js/admin.js?v=1118"></script>
+  <!-- Floating Mobile App Install Banner -->
+  <div id="adminAppInstallBanner" style="display: none; position: fixed; bottom: 18px; left: 16px; right: 16px; max-width: 440px; margin: 0 auto; background: linear-gradient(135deg, #1e293b, #0f172a); color: #ffffff; border: 1.5px solid #38bdf8; border-radius: 14px; padding: 12px 16px; z-index: 99999; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.45); align-items: center; justify-content: space-between; gap: 12px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <img src="/assets/images/favicon-192x192.png" alt="KidsandCloud Admin" style="width: 38px; height: 38px; border-radius: 9px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2);">
+      <div>
+        <div style="font-weight: 800; font-size: 13.5px; color: #f8fafc;">KidsandCloud Admin App</div>
+        <div style="font-size: 11px; color: #94a3b8;">1-tap full-screen access from home screen</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <button type="button" onclick="triggerAdminAppInstall()" style="background: #0284c7; color: #ffffff; border: none; font-weight: 700; font-size: 12px; padding: 7px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;">
+        📲 Install
+      </button>
+      <button type="button" onclick="dismissAdminInstallBanner()" style="background: transparent; color: #94a3b8; border: none; font-size: 18px; cursor: pointer; padding: 2px 6px;">&times;</button>
+    </div>
+  </div>
+
+  <!-- iOS Safari Install Guide Modal -->
+  <div id="adminIosInstallModal" class="admin-modal" style="display: none; z-index: 100000; align-items: center; justify-content: center;">
+    <div class="admin-modal-content" style="max-width: 380px; text-align: center; border-radius: 16px; padding: 24px 20px;">
+      <div style="font-size: 40px; margin-bottom: 8px;">📲</div>
+      <h3 style="margin: 0 0 8px; font-size: 18px; color: #0f172a;">Install on iPhone / iPad</h3>
+      <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin-bottom: 16px;">
+        To install the <strong>KidsandCloud Admin App</strong> to your home screen:
+      </p>
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; text-align: left; font-size: 13px; color: #334155; margin-bottom: 18px; line-height: 1.6;">
+        <div>1️⃣ Tap the <strong>Share</strong> button ( <span style="font-size: 16px; font-weight: 700;">⎋</span> ) at the bottom of Safari.</div>
+        <div style="margin-top: 8px;">2️⃣ Scroll down and tap <strong>"Add to Home Screen"</strong> ( <span style="font-weight: 700;">➕</span> ).</div>
+        <div style="margin-top: 8px;">3️⃣ Tap <strong>Add</strong> in the top-right corner.</div>
+      </div>
+      <button type="button" class="btn-admin btn-admin-primary" style="width: 100%; justify-content: center; padding: 10px; font-size: 14px;" onclick="closeIosInstallModal()">
+        Got it!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // PWA Service Worker & App Installation Controller
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/admin-sw.js').then((reg) => {
+          console.log('[Admin PWA] Service Worker registered with scope:', reg.scope);
+        }).catch((err) => {
+          console.warn('[Admin PWA] Service Worker registration failed:', err);
+        });
+      });
+    }
+
+    let deferredAdminPrompt = null;
+    const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredAdminPrompt = e;
+      if (!isStandaloneMode) {
+        const btnDesktop = document.getElementById('btnInstallAdminApp');
+        const btnMobile = document.getElementById('btnInstallAdminAppMobile');
+        const banner = document.getElementById('adminAppInstallBanner');
+        if (btnDesktop) btnDesktop.style.display = 'inline-flex';
+        if (btnMobile) btnMobile.style.display = 'inline-flex';
+        if (banner && sessionStorage.getItem('ik_admin_banner_dismissed') !== 'true') {
+          banner.style.display = 'flex';
+        }
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredAdminPrompt = null;
+      hideAllInstallPrompts();
+      if (typeof showAdminToast === 'function') {
+        showAdminToast('🎉 KidsandCloud Admin App installed to your device!', 'success');
+      }
+    });
+
+    function triggerAdminAppInstall() {
+      if (deferredAdminPrompt) {
+        deferredAdminPrompt.prompt();
+        deferredAdminPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            hideAllInstallPrompts();
+          }
+          deferredAdminPrompt = null;
+        });
+      } else {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIOS) {
+          const iosModal = document.getElementById('adminIosInstallModal');
+          if (iosModal) iosModal.style.display = 'flex';
+        } else {
+          alert('To install: Tap the 3 dots (⋮) in your mobile browser and select "Install App" or "Add to Home screen".');
+        }
+      }
+    }
+
+    function dismissAdminInstallBanner() {
+      const banner = document.getElementById('adminAppInstallBanner');
+      if (banner) banner.style.display = 'none';
+      sessionStorage.setItem('ik_admin_banner_dismissed', 'true');
+    }
+
+    function closeIosInstallModal() {
+      const iosModal = document.getElementById('adminIosInstallModal');
+      if (iosModal) iosModal.style.display = 'none';
+    }
+
+    function hideAllInstallPrompts() {
+      const btnDesktop = document.getElementById('btnInstallAdminApp');
+      const btnMobile = document.getElementById('btnInstallAdminAppMobile');
+      const banner = document.getElementById('adminAppInstallBanner');
+      if (btnDesktop) btnDesktop.style.display = 'none';
+      if (btnMobile) btnMobile.style.display = 'none';
+      if (banner) banner.style.display = 'none';
+    }
+
+    // Support iOS Safari detection on load
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!isStandaloneMode) {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIOS) {
+          const btnDesktop = document.getElementById('btnInstallAdminApp');
+          const btnMobile = document.getElementById('btnInstallAdminAppMobile');
+          const banner = document.getElementById('adminAppInstallBanner');
+          if (btnDesktop) btnDesktop.style.display = 'inline-flex';
+          if (btnMobile) btnMobile.style.display = 'inline-flex';
+          if (banner && sessionStorage.getItem('ik_admin_banner_dismissed') !== 'true') {
+            banner.style.display = 'flex';
+          }
+        }
+      }
+    });
+    // Listen for Service Worker notification click messages to open order receipt modal
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        if (event.data && event.data.type === 'OPEN_ORDER_MODAL' && event.data.orderId) {
+          if (typeof viewOrderReceipt === 'function') {
+            viewOrderReceipt(event.data.orderId);
+          }
+        }
+      });
+    }
+
+    // Auto-open order if opened via notification link (?openOrderId=...)
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const openId = urlParams.get('openOrderId');
+        if (openId) {
+          setTimeout(() => {
+            if (typeof viewOrderReceipt === 'function') {
+              viewOrderReceipt(openId);
+            }
+          }, 800);
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+
+</html>

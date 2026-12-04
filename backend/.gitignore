@@ -1,0 +1,7 @@
+target/
+*.log
+startup-error.txt
+startup-error.log
+.vscode/
+.idea/
+*.iml

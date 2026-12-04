@@ -1,0 +1,1 @@
+﻿C:\Users\lavan\Downloads\ilampirai-kitchens-20261123T163223Z-1-001\ilampirai-kitchens\backend\.vscode\launch.json:11: "file": "c:\\Users\\jawak\\.gemini\\antigravity-ide\\scratch\\ilampirai-kitchens\\frontend\\index.html"

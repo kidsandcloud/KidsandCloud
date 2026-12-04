@@ -1,0 +1,68 @@
+{
+  "name": "KidsandCloud Admin",
+  "short_name": "KidsandCloud Admin",
+  "description": "Merchant & Order Management Portal for KidsandCloud Baby & Mother Clothing",
+  "start_url": "/admin.html",
+  "scope": "/",
+  "id": "/admin.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#e11d48",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/assets/images/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Orders",
+      "short_name": "Orders",
+      "description": "View live orders",
+      "url": "/admin.html?tab=orders",
+      "icons": [
+        {
+          "src": "/assets/images/favicon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "short_name": "Products",
+      "description": "Manage products catalog",
+      "url": "/admin.html?tab=products",
+      "icons": [
+        {
+          "src": "/assets/images/favicon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
