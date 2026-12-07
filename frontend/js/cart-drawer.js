@@ -63,7 +63,7 @@
       <div class="cart-drawer-footer" id="cartDrawerFooter">
         <div class="cart-drawer-summary-row" style="font-size: 15px; font-weight: 700; color: #19241e; margin-bottom: 8px;">
           <span>Subtotal</span>
-          <span id="cartDrawerSubtotal" style="color: #15803d; font-size: 16px;">₹0</span>
+          <span id="cartDrawerSubtotal" style="color: #1d4ed8; font-size: 16px;">₹0</span>
         </div>
 
         <div class="cart-drawer-notice">
@@ -288,7 +288,7 @@
       const isFree = activeRules.length > 0 && (hasCombo || (amountRules.length > 0 && subtotal >= minAmount) || activeRules.some(r => r.mode === 'ALWAYS'));
       if (isFree) {
         noticeElem.innerHTML = `
-          <div style="background: #dcfce7; border: 1px solid #86efac; border-radius: 6px; padding: 6px 10px; color: #15803d; font-weight: 700; font-size: 12px; display: flex; align-items: center; gap: 6px;">
+          <div style="background: #eff6ff; border: 1px solid #93c5fd; border-radius: 6px; padding: 6px 10px; color: #1d4ed8; font-weight: 700; font-size: 12px; display: flex; align-items: center; gap: 6px;">
             <span>🎉</span>
             <span>You've unlocked 100% FREE Delivery across Tamil Nadu!</span>
           </div>
