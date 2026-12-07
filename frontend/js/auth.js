@@ -3,7 +3,7 @@
  * Strict Google-only authentication for all visitors
  */
 
-const DEFAULT_CLIENT_ID = '1091681841488-b7s5sckmdep7a644cat0oibhr30thncm.apps.googleusercontent.com';
+const DEFAULT_CLIENT_ID = '670047617224-lkpj6pahgjldepjltanhu6cage6ub75q.apps.googleusercontent.com';
 const GOOGLE_CLIENT_ID = localStorage.getItem('ik_google_client_id') || DEFAULT_CLIENT_ID;
 
 document.addEventListener('DOMContentLoaded', () => {
