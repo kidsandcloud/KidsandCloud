@@ -42,7 +42,7 @@ const CheckoutState = {
   shippingZones: [],
   coupons: [],
   categories: [],
-  selectedState: 'Tamil Nadu',
+  selectedState: '',
   shippingCost: 40,
   currentZone: null,
   appliedCoupon: null,
@@ -359,7 +359,7 @@ function renderCheckoutStateDropdown() {
     return s === 'Active';
   });
 
-  const prevVal = CheckoutState.selectedState || 'Tamil Nadu';
+  const prevVal = CheckoutState.selectedState || '';
 
   if (activeZones.length === 0) {
     select.innerHTML = `<option value="">-- No delivery zones currently active --</option>`;
@@ -368,24 +368,25 @@ function renderCheckoutStateDropdown() {
     return;
   }
 
-  const opts = activeZones.map(z => {
-    const name = z.state || z.zone || '';
-    const selected = name === prevVal ? ' selected' : '';
-    return `<option value="${name}"${selected}>${name}</option>`;
-  });
-
-  const stillActive = activeZones.some(z => (z.state || z.zone || '') === prevVal);
+  const stillActive = prevVal && activeZones.some(z => (z.state || z.zone || '') === prevVal);
   if (!stillActive) {
-    const firstName = activeZones[0].state || activeZones[0].zone || '';
-    opts[0] = opts[0].replace(`<option value="${firstName}">`, `<option value="${firstName}" selected>`);
-    CheckoutState.selectedState = firstName;
+    CheckoutState.selectedState = '';
   }
+
+  const opts = [
+    `<option value=""${!CheckoutState.selectedState ? ' selected' : ''}>-- Select State --</option>`,
+    ...activeZones.map(z => {
+      const name = z.state || z.zone || '';
+      const selected = name === CheckoutState.selectedState ? ' selected' : '';
+      return `<option value="${name}"${selected}>${name}</option>`;
+    })
+  ];
 
   select.innerHTML = opts.join('');
 
-  const zoneInfo = getShippingRateForState(CheckoutState.selectedState);
+  const zoneInfo = CheckoutState.selectedState ? getShippingRateForState(CheckoutState.selectedState) : { isConfigured: false };
   if (hint) {
-    if (zoneInfo.isConfigured) {
+    if (CheckoutState.selectedState && zoneInfo.isConfigured) {
       hint.textContent = `📦 Standard Prepaid Shipping to ${CheckoutState.selectedState}: ₹${zoneInfo.rate}`;
       hint.style.color = '#059669';
     } else {
@@ -444,7 +445,7 @@ function calculateCheckoutTotals() {
   // Free Shipping Evaluation from Admin Rules (Multi-Rule Support)
   const rawRules = CheckoutState.shippingRules;
   const rulesList = Array.isArray(rawRules) ? rawRules : (rawRules ? [rawRules] : []);
-  const selectedState = (CheckoutState.selectedState || 'Tamil Nadu').toLowerCase();
+  const selectedState = (CheckoutState.selectedState || '').toLowerCase();
 
   let isFreeShipping = false;
   let isDiscountedShipping = false;
@@ -453,7 +454,7 @@ function calculateCheckoutTotals() {
   let matchingRule = null;
   const matchedRules = [];
 
-  if (subtotal > 0) {
+  if (subtotal > 0 && selectedState) {
     for (const rule of rulesList) {
       if (!rule || rule.enabled === false) continue;
 
@@ -692,7 +693,19 @@ function renderCheckoutSummary() {
   const payBtn = document.getElementById('placeOrderBtn');
 
   if (banner) {
-    if (zone.isConfigured) {
+    if (!CheckoutState.selectedState) {
+      banner.style.display = 'block';
+      banner.style.background = 'var(--bg-surface-alt, #f8fafc)';
+      banner.style.borderColor = 'var(--border-light)';
+      if (zoneBadge) {
+        zoneBadge.className = 'badge badge-info';
+        zoneBadge.style.background = '';
+        zoneBadge.style.color = '';
+        zoneBadge.textContent = '📍 Select Delivery State';
+      }
+      if (zoneDays) zoneDays.textContent = 'Calculated after selecting state';
+      if (zoneCarrier) zoneCarrier.textContent = 'Delhivery / India Post';
+    } else if (zone.isConfigured) {
       banner.style.display = 'block';
       banner.style.background = 'var(--bg-surface-alt, #f8fafc)';
       banner.style.borderColor = 'var(--border-light)';
