@@ -71,7 +71,17 @@
         </div>
 
         <a href="/checkout.html" class="cart-drawer-checkout-btn" id="cartDrawerCheckoutBtn">
-          Proceed to Checkout →
+          <span>Checkout</span>
+          <span class="cart-drawer-upi-icons" aria-hidden="true">
+            <span class="cart-drawer-upi-badge" style="background:#ffffff; color:#002970; font-size:6.5px; font-weight:900; letter-spacing:-0.3px;">paytm</span>
+            <span class="cart-drawer-upi-badge" style="background:#ffffff;">
+              <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#f97316" d="M5 4l8 8-8 8V4z"/><path fill="#16a34a" d="M11 4l8 8-8 8V4z"/></svg>
+            </span>
+            <span class="cart-drawer-upi-badge" style="background:#5f259f; color:#ffffff; font-size:11px; font-weight:800;">पे</span>
+            <span class="cart-drawer-upi-badge" style="background:#ffffff;">
+              <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M12 11v3h4.3c-.2 1.1-1.3 3.2-4.3 3.2-2.6 0-4.7-2.1-4.7-4.7s2.1-4.7 4.7-4.7c1.5 0 2.5.6 3.1 1.2l2.1-2C15.9 5.8 14.1 5 12 5 7.6 5 4 8.6 4 13s3.6 8 8 8c4.6 0 7.7-3.2 7.7-7.8 0-.5-.1-.9-.1-1.2H12z"/></svg>
+            </span>
+          </span>
         </a>
         <button type="button" class="cart-drawer-continue-btn" onclick="closeCartDrawer()">
           — Continue Shopping
@@ -307,7 +317,6 @@
     const checkoutBtn = document.getElementById('cartDrawerCheckoutBtn');
     if (checkoutBtn) {
       if (window.location.pathname.includes('checkout') || window.location.href.includes('checkout')) {
-        checkoutBtn.textContent = 'Proceed to Checkout →';
         checkoutBtn.onclick = function (e) {
           e.preventDefault();
           closeCartDrawer();
