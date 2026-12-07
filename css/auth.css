@@ -364,6 +364,15 @@
 @media (max-width: 900px) {
   .dashboard-layout {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .dash-sidebar {
+    position: static !important;
+    top: auto !important;
+    width: 100%;
+  }
+  .dash-main-content {
+    min-width: 0;
   }
 }
 

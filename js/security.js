@@ -52,4 +52,31 @@
       } catch (e) {}
     });
   }
+
+  // 3. KEEP STICKY NAVBAR ALIGNED BELOW STICKY ANNOUNCEMENT BAR ON ALL PAGES
+  function syncAnnouncementOffset() {
+    try {
+      var ann = document.querySelector('.top-announcement');
+      var h = ann && !ann.classList.contains('announcement-hidden') ? ann.offsetHeight : 0;
+      document.documentElement.style.setProperty('--announcement-h', h + 'px');
+    } catch (e) {}
+  }
+  function bindAnnouncementOffset() {
+    syncAnnouncementOffset();
+    var ann = document.querySelector('.top-announcement');
+    if (ann) {
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncAnnouncementOffset).observe(ann);
+      }
+      if (typeof MutationObserver !== 'undefined') {
+        new MutationObserver(syncAnnouncementOffset).observe(ann, { attributes: true, childList: true, subtree: true });
+      }
+    }
+    window.addEventListener('resize', syncAnnouncementOffset);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAnnouncementOffset);
+  } else {
+    bindAnnouncementOffset();
+  }
 })();
