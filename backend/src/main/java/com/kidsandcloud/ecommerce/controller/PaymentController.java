@@ -397,6 +397,17 @@ public class PaymentController {
                     if (entity != null) {
                         String paymentId = (String) entity.get("id");
                         String orderId = (String) entity.get("order_id");
+
+                        // Strictly ignore webhooks for payments from other websites sharing this Razorpay account
+                        Map<String, Object> paymentNotes = (entity.get("notes") instanceof Map) ? (Map<String, Object>) entity.get("notes") : null;
+                        Object siteNote = paymentNotes != null ? paymentNotes.get("website") : null;
+                        Object domainNote = paymentNotes != null ? paymentNotes.get("domain") : null;
+                        boolean isKidsandCloud = "KidsandCloud".equalsIgnoreCase(String.valueOf(siteNote))
+                                || "kidsandcloud.shop".equalsIgnoreCase(String.valueOf(domainNote));
+                        if (!isKidsandCloud) {
+                            log.info("[PaymentController] Webhook ignored: payment {} is not for KidsandCloud (website={})", paymentId, siteNote);
+                            return ResponseEntity.ok(Map.of("status", "ignored", "reason", "not_kidsandcloud_order"));
+                        }
                         double amount = entity.get("amount") != null ? (Double.parseDouble(entity.get("amount").toString()) / 100.0) : 0.0;
                         String email = (String) entity.get("email");
                         String contact = (String) entity.get("contact");
