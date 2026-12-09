@@ -74,6 +74,170 @@
       </div>
 
       <a href="/" class="brand-logo" aria-label="KidsandCloud Home">
+        <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" style="height: 48px; width: auto; object-fit: contain;">
+      </a>
+
+      <nav class="main-nav-bar">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/catalog.html" class="nav-link">All Products</a></li>
+          <li><a href="/track-order.html" class="nav-link">Track Order</a></li>
+        </ul>
+      </nav>
+
+            <!-- Nav Actions (Search, Sign In, Cart) -->
+      <div class="nav-actions">
+        <!-- Search Icon Button -->
+        <button class="action-btn nav-search-btn" id="navSearchBtn" title="Search Products" onclick="openSearchModal()" aria-label="Search" style="border: none !important; background: transparent !important; box-shadow: none !important;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+          </svg>
+        </button>
+
+        <!-- Customer Sign In / Account -->
+        <a href="/login.html" id="navAccountBtn" class="action-btn nav-login-btn" title="Sign In" aria-label="Sign In">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+
+        <!-- Shopping Cart -->
+        <a href="/cart.html" id="navCartBtn" class="action-btn nav-cart-btn" title="Shopping Cart" aria-label="Shopping Cart" onclick="if(window.openCartDrawer){window.openCartDrawer(event);return false;}else{window.location.href='/cart.html';return false;}">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="18" height="15" rx="3" ry="3"></rect>
+            <path d="M8 7V5a4 4 0 0 1 8 0v2"></path>
+          </svg>
+          <span class="badge-count" id="navCartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Side Drawer Navigation -->
+  <div id="mobileMenuOverlay" class="mobile-menu-overlay" onclick="toggleMobileMenu(false)"></div>
+  <aside id="mobileMenuDrawer" class="mobile-menu-drawer">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo" style="gap: 6px;">
+        <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" style="height: 42px; width: auto; max-width: 140px; object-fit: contain;">
+      </div>
+      <button class="mobile-drawer-close" onclick="toggleMobileMenu(false)" aria-label="Close Navigation">✕</button>
+    </div>
+    <div class="mobile-drawer-content">
+      <!-- Customer Login Button -->
+      <a href="/login.html" id="drawerLoginBtn" class="drawer-login-card" onclick="toggleMobileMenu(false)">
+        <div class="drawer-user-icon-box"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+        <div class="drawer-login-text">
+          <strong>Customer Login</strong>
+          <small>Sign in to your account</small>
+        </div>
+        <span class="drawer-login-arrow">›</span>
+      </a>
+
+      <ul class="mobile-nav-list">
+        <li><a href="/" class="mobile-nav-item"><span class="m-icon">🏠</span> <span>Home</span></a></li>
+        <li><a href="/catalog.html" class="mobile-nav-item" onclick="window.location.href='/catalog.html'; toggleMobileMenu(false); return false;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="m-svg-icon"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <span>All Products (Catalog)</span>
+          </a></li>
+        <li><a href="/track-order.html" class="mobile-nav-item"><span class="m-icon">🚚</span> <span>Track Order</span></a></li>
+        <li><a href="/cart.html" class="mobile-nav-item" onclick="if(window.openCartDrawer){window.openCartDrawer(event);return false;}else{window.location.href='/cart.html';return false;}"><span class="m-icon">🛒</span> <span>My Cart</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN AUTHENTICATION CONTAINER ===================== -->
+  <main class="auth-page-wrapper">
+    <div class="auth-card" id="authCard" style="max-width: 440px;">
+
+      <!-- Card Header -->
+      <div class="auth-card-header" style="padding: 38px 28px 24px;">
+        <div class="auth-logo-badge" style="background: #ffffff; border-color: #e2e8f0; box-shadow: 0 4px 14px rgba(66, 133, 244, 0.15); width: 68px; height: 68px; border-radius: 20px;">
+          <svg class="google-icon" viewBox="0 0 24 24" style="width: 36px; height: 36px;">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+          </svg>
+        </div>
+        <h1 id="authHeaderTitle" style="font-size: 25px; margin-bottom: 6px; font-weight: 800;">Sign in with Google</h1>
+        <p id="authHeaderSubtitle" style="font-size: 13.5px; color: var(--text-muted); margin: 0;">to continue to KidsandCloud</p>
+      </div>
+
+      <div class="auth-body" style="padding: 24px 28px 32px;">
+
+        <!-- Global Feedback Alert (Errors / Success messages) -->
+        <div id="authAlert" class="auth-alert" style="display: none; text-align: left; margin-bottom: 18px;"></div>
+
+        <!-- Official Google OAuth Button Container -->
+        <div class="social-login-block" style="margin-bottom: 12px;">
+          <div id="googleBtnContainer" style="display: flex; justify-content: center; width: 100%;"></div>
+
+          <button type="button" class="btn-google" id="customGoogleBtn" onclick="handleGoogleSignInClick()"
+            style="width: 100%; padding: 14px 20px; font-size: 15px; font-weight: 700; border: 1.5px solid #d0d7de; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+            <svg class="google-icon" viewBox="0 0 24 24" style="width: 22px; height: 22px;">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+            </svg>
+            <span id="googleBtnLabel">Sign in with Google</span>
+          </button>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 12px;">
+          <button type="button" onclick="document.getElementById('googleAccountPrompt').style.display='block'; document.getElementById('visitorGoogleEmail').focus();"
+            style="background: none; border: none; color: #4285F4; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline;">
+            Sign in with your Google email address
+          </button>
+        </div>
+
+        <!-- Google Account Prompt Form (Opens when clicked to accept ANY visitor's Google account) -->
+        <div id="googleAccountPrompt" style="display: none; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; margin-top: 14px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <svg class="google-icon" viewBox="0 0 24 24" style="width: 18px; height: 18px;">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+              </svg>
+              <strong style="font-size: 13.5px; color: #1e293b;">Google Account Login</strong>
+            </div>
+            <button type="button" onclick="document.getElementById('googleAccountPrompt').style.display='none'" style="background:none; border:none; color:#64748b; font-size:16px; cursor:pointer;">✕</button>
+          </div>
+
+          <form onsubmit="handleGooglePromptSubmit(event)">
+            <label for="visitorGoogleEmail" style="font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 6px;">Enter your Google email address:</label>
+            <input type="email" id="visitorGoogleEmail" class="form-control" placeholder="yourname@gmail.com" required autocomplete="email"
+              style="padding: 11px 14px; font-size: 14px; border-radius: 8px; border: 1.5px solid #cbd5e1; width: 100%; margin-bottom: 12px; box-sizing: border-box;">
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 11px; font-weight: 700; font-size: 14px; border-radius: 8px;">
+              Continue with Google →
+            </button>
+          </form>
+        </div>
+
+        <!-- Security & Privacy Footer Guarantee -->
+        <div style="border-top: 1px solid #f1f5f9; padding-top: 20px; margin-top: 20px; text-align: center;">
+          <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #64748b;">
+            <span>🔒</span>
+            <span>Secured with Google Authentication &bull; No password needed</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+    <!-- ===================== SITE FOOTER ===================== -->
+  <footer class="site-footer" style="background: #ffffff !important; border-top: 1px solid #e2e8f0 !important; padding: 36px 0 18px !important; color: #0f172a !important;">
+    <div class="container">
+      <div class="footer-grid-main" style="margin-bottom: 24px;">
+        <!-- Col 1 -->
+        <div>
+          <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" style="height: 76px; width: auto; margin-bottom: 14px; background: transparent; padding: 0; border: none; box-shadow: none; display: block;">
           <p style="font-size: 13.5px; color: #475569; line-height: 1.6;">
             At KidsandCloud, we celebrate the beautiful bond between generations with clothing that brings together a mother&#39;s elegance and a little one&#39;s innocence. Every piece is thoughtfully chosen, every thread carries a touch of care, and every little detail is made with comfort and quality in mind.
           </p>
