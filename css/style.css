@@ -7705,3 +7705,33 @@ html, body, main, .main-content, .page-wrapper, .site-main,
 .footer-social-btn.social-whatsapp {
   background: #25d366;
 }
+
+/* White Footer High-Contrast Text Overrides */
+.site-footer {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+.site-footer h4 {
+  color: #0f172a !important;
+}
+.site-footer p,
+.site-footer li,
+.site-footer .footer-bottom {
+  color: #334155 !important;
+}
+.site-footer a {
+  color: #1e293b !important;
+}
+.site-footer a:hover {
+  color: #1d4ed8 !important;
+}
+.site-footer a[href*="wa.me"]:not(.footer-social-btn) {
+  color: #15803d !important;
+}
+.site-footer .footer-tagline {
+  color: #1d4ed8 !important;
+}
+.site-footer .footer-bottom {
+  border-top: 1px solid #e2e8f0 !important;
+}
