@@ -535,13 +535,55 @@
     </div>
   </section>
 
-  <!-- ===================== COMFORT MOMENT BANNER SECTION (NON-CLICKABLE) ===================== -->
-  <section class="home-comfort-banner-section" style="width: 100%; background: #ffffff; padding: 24px 14px;">
-    <div
-      style="max-width: 720px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0;">
-      <img src="/assets/images/hero/comfort-moment-desktop.jpg?v=1"
-        alt="Soft, Safe &amp; Stylish — Comfort for Every Little Moment"
-        style="width: 100%; height: auto; display: block;" loading="lazy">
+  <!-- ===================== COMFORT MOMENT & LITTLE OUTFITS BANNER SECTION (NON-CLICKABLE) ===================== -->
+  <style>
+    .home-comfort-banner-section {
+      width: 100%;
+      background: #ffffff;
+      padding: 24px 16px;
+    }
+    .comfort-dual-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .comfort-dual-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .comfort-dual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .home-comfort-banner-section {
+        padding: 18px 14px;
+      }
+      .comfort-dual-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .comfort-dual-card img {
+        height: auto;
+      }
+    }
+  </style>
+  <section class="home-comfort-banner-section">
+    <div class="comfort-dual-grid">
+      <div class="comfort-dual-card">
+        <img src="/assets/images/hero/comfort-moment-desktop.jpg?v=1" alt="Soft, Safe &amp; Stylish — Comfort for Every Little Moment" loading="lazy">
+      </div>
+      <div class="comfort-dual-card">
+        <img src="/assets/images/hero/little-outfits-banner.jpg?v=1" alt="KidsandCloud — Little Outfits, Endless Smiles!" loading="lazy">
+      </div>
     </div>
   </section>
 
