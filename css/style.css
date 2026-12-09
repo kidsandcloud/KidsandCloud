@@ -7690,20 +7690,28 @@ html, body, main, .main-content, .page-wrapper, .site-main,
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
 }
 
-.footer-social-btn.social-facebook {
-  background: #1877f2;
-}
-
-.footer-social-btn.social-instagram {
-  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-}
-
-.footer-social-btn.social-gmail {
-  background: #ffffff;
-}
-
+.footer-social-btn.social-facebook,
+.footer-social-btn.social-instagram,
+.footer-social-btn.social-gmail,
 .footer-social-btn.social-whatsapp {
-  background: #25d366;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: none !important;
+}
+
+.footer-social-btn.social-gmail svg path {
+  fill: #0f172a !important;
+}
+
+.footer-social-btn:hover {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+.footer-social-btn.social-gmail:hover svg path {
+  fill: #ffffff !important;
 }
 
 /* White Footer High-Contrast Text Overrides */
