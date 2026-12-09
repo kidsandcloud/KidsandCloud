@@ -153,8 +153,10 @@ public class PaymentController {
             courierCollectionAmount = 0.0;
         }
 
-        String receipt = "ik_rcpt_" + System.currentTimeMillis();
+        String receipt = "kc_rcpt_" + System.currentTimeMillis();
         Map<String, String> notes = new HashMap<>();
+        notes.put("website", "KidsandCloud");
+        notes.put("domain", "kidsandcloud.shop");
         notes.put("paymentMethod", isCod ? "COD_ADVANCE" : "PREPAID");
         notes.put("state", state != null ? state : "Tamil Nadu");
 
