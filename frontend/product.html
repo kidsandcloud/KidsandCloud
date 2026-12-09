@@ -67,7 +67,246 @@
 
       <!-- Brand Logo -->
       <a href="/" class="brand-logo" aria-label="KidsandCloud Home">
-        <img src="/assets/images/kidsandcloud-footer-logo.png?v=1" alt="KidsandCloud" style="height: 82px; width: auto; margin-bottom: 14px; background: transparent; padding: 0; border: none; box-shadow: none; display: block;">
+        <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" style="height: 48px; width: auto; object-fit: contain;">
+      </a>
+
+      <!-- Live Search -->
+      <div class="nav-search">
+        <div class="search-input-wrapper">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="navSearchInput" placeholder="Search newborn jablas, baby rompers, feeding kurtis, swaddles...">
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="main-nav-bar">
+        <ul class="nav-links" id="mainHeaderNavLinks">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/catalog.html" class="nav-link">All Products</a></li>
+        </ul>
+      </nav>
+
+            <!-- Nav Actions (Search, Sign In, Cart) -->
+      <div class="nav-actions">
+        <!-- Search Icon Button -->
+        <button class="action-btn nav-search-btn" id="navSearchBtn" title="Search Products" onclick="openSearchModal()" aria-label="Search" style="border: none !important; background: transparent !important; box-shadow: none !important;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+          </svg>
+        </button>
+
+        <!-- Customer Sign In / Account -->
+        <a href="/login.html" id="navAccountBtn" class="action-btn nav-login-btn" title="Sign In" aria-label="Sign In">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+
+        <!-- Shopping Cart -->
+        <a href="/cart.html" id="navCartBtn" class="action-btn nav-cart-btn" title="Shopping Cart" aria-label="Shopping Cart" onclick="if(window.openCartDrawer){window.openCartDrawer(event);return false;}else{window.location.href='/cart.html';return false;}">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="18" height="15" rx="3" ry="3"></rect>
+            <path d="M8 7V5a4 4 0 0 1 8 0v2"></path>
+          </svg>
+          <span class="badge-count" id="navCartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Side Drawer Navigation -->
+  <div id="mobileMenuOverlay" class="mobile-menu-overlay" onclick="toggleMobileMenu(false)"></div>
+  <aside id="mobileMenuDrawer" class="mobile-menu-drawer">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo" style="gap: 6px;">
+        <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" style="height: 42px; width: auto; max-width: 140px; object-fit: contain;">
+      </div>
+      <button class="mobile-drawer-close" onclick="toggleMobileMenu(false)" aria-label="Close Navigation">✕</button>
+    </div>
+
+    <div class="mobile-drawer-content">
+
+      <!-- Customer Login Button -->
+      <a href="/login.html" id="drawerLoginBtn" class="drawer-login-card" onclick="toggleMobileMenu(false)">
+        <div class="drawer-user-icon-box"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+        <div class="drawer-login-text">
+          <strong>Customer Login</strong>
+          <small>Sign in to your account</small>
+        </div>
+        <span class="drawer-login-arrow">›</span>
+      </a>
+
+            <div class="mobile-drawer-section-title">Navigation</div>
+      <ul class="mobile-nav-list">
+        <li>
+          <a href="/" class="mobile-nav-item active" onclick="toggleMobileMenu(false);">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="m-svg-icon"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="/catalog.html" class="mobile-nav-item" onclick="window.location.href='/catalog.html'; toggleMobileMenu(false); return false;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="m-svg-icon"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <span>All Products (Catalog)</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="mobile-drawer-section-title">Explore Categories</div>
+      <ul class="mobile-nav-list" id="mobileCategoriesList">
+        <!-- Dynamically rendered via JS -->
+      </ul>
+
+            <div class="mobile-drawer-section-title">Quick Actions</div>
+      <ul class="mobile-nav-list">
+        <li>
+          <a href="/cart.html" class="mobile-nav-item" onclick="if(window.openCartDrawer){window.openCartDrawer(event);return false;}else{window.location.href='/cart.html';return false;}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="m-svg-icon"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span>Shopping Cart</span>
+            <span class="badge badge-orange" id="mobileDrawerCartBadge" style="margin-left: auto;">0</span>
+          </a>
+        </li>
+        <li>
+          <a href="/track-order.html" class="mobile-nav-item" onclick="toggleMobileMenu(false);">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="m-svg-icon"><rect x="1" y="3" width="15" height="13" rx="1"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <span>Track Order</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN PRODUCT DETAIL CONTAINER ===================== -->
+  <main style="padding: 40px 0 20px;">
+    <div class="container" id="productDetailContent">
+      <div style="text-align: center; padding: 60px 0;">
+        <div style="font-size: 40px; margin-bottom: 12px;">⏳</div>
+        <p style="color: var(--text-muted);">Loading clothing details...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== CUSTOMER REVIEWS & FEEDBACK ===================== -->
+  <section class="section product-reviews-section collapsed" id="customerReviewsSection">
+    <div class="container">
+      <!-- Slim Collapsed Review Bar (Visible by default) -->
+      <div class="reviews-collapsed-bar" id="reviewsCollapsedBar" onclick="toggleReviewsSection()" role="button"
+        tabindex="0" aria-expanded="false" aria-controls="reviewsExpandedContent">
+        <div class="reviews-bar-main">
+          <div class="reviews-bar-badge-icon">⭐</div>
+          <div class="reviews-bar-text">
+            <div class="reviews-bar-title-line">
+              <h2 class="reviews-bar-heading" style="text-transform: uppercase; letter-spacing: 0.03em;">CUSTOMER REVIEWS</h2>
+              <span class="reviews-bar-rating-badge" id="reviewsBarRatingBadge">★★★★★ Customer Ratings</span>
+            </div>
+            <p class="reviews-bar-hint">Click + to view parent reviews or share your feedback</p>
+          </div>
+        </div>
+        <div class="reviews-bar-action">
+          <button type="button" class="reviews-toggle-btn" id="reviewsToggleBtn" aria-label="Toggle customer reviews">
+            <span class="toggle-symbol" id="reviewsToggleSymbol">+</span>
+            <span class="toggle-text" id="reviewsToggleText">Read Reviews</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Reviews Container (Hidden by default to save page space) -->
+      <div class="reviews-expanded-content" id="reviewsExpandedContent" style="display: none;">
+        <div class="reviews-header-block">
+          <div class="reviews-title-wrap">
+            <h2 style="text-transform: uppercase; letter-spacing: 0.03em;">CUSTOMER REVIEWS &amp; COOKING EXPERIENCES</h2>
+            <p>Verified feedback and sizing notes from loving parents and mothers shopping with KidsandCloud organic baby & mother clothing
+            </p>
+          </div>
+          <div class="reviews-header-close-btn-wrap">
+            <button type="button" class="btn-reviews-collapse-inline" onclick="toggleReviewsSection(false)"
+              aria-label="Collapse reviews">
+              <span class="symbol">−</span>
+              <span>Collapse</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rating Summary Overview Card (Average & distribution) -->
+        <div class="reviews-summary-card" id="reviewsSummaryCard">
+          <!-- Rendered via js/product.js -->
+        </div>
+
+        <!-- Write a Review Container (Simple form, open to all, no login required) -->
+        <div class="write-review-container" id="writeReviewContainer">
+          <!-- Rendered via js/product.js -->
+        </div>
+
+        <!-- Reviews Controls & Filters -->
+        <div class="reviews-controls-row">
+          <div class="reviews-count-tag" id="reviewsCountTag">
+            Showing customer reviews
+          </div>
+          <div class="reviews-filter-tools">
+            <select id="reviewSortSelect" class="form-control review-filter-select" onchange="onReviewFilterChange()">
+              <option value="recent">Most Recent First</option>
+              <option value="highest">Highest Rating (5★)</option>
+              <option value="helpful">Most Helpful First</option>
+            </select>
+            <select id="reviewRatingFilter" class="form-control review-filter-select" onchange="onReviewFilterChange()">
+              <option value="all">All Star Ratings</option>
+              <option value="5">5 Stars (★★★★★)</option>
+              <option value="4">4 Stars (★★★★☆)</option>
+              <option value="3">3 Stars (★★★☆☆)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Customer Reviews List (Displays exactly 2 reviews at a time) -->
+        <div class="customer-reviews-list" id="customerReviewsList">
+          <!-- Injected via js/product.js -->
+        </div>
+
+        <!-- Reviews Pagination (Previous / Next 2 reviews) -->
+        <div class="reviews-pagination-wrap" id="reviewsPaginationWrap">
+          <!-- Injected via js/product.js -->
+        </div>
+
+        <!-- Bottom Collapse Row -->
+        <div class="reviews-bottom-collapse-row">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleReviewsSection(false)">
+            <span>▲</span> Hide Reviews Section
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RELATED PRODUCTS ===================== -->
+  <section class="section" style="background: #fff; border-top: 1px solid var(--border-light); padding: 50px 0;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 style="text-transform: uppercase; letter-spacing: 0.03em;">PAIR WITH GENTLE BABY & MOTHER ESSENTIALS</h2>
+          <p>Pair with organic cotton swaddles, matching knot caps, and nursing loungewear</p>
+        </div>
+        <a href="/catalog.html" class="btn btn-secondary btn-sm" style="text-decoration: none;">Browse Full Catalog →</a>
+      </div>
+
+      <div class="products-grid" id="relatedProductsGrid">
+        <!-- Rendered by js/product.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOAST NOTIFICATION CONTAINER ===================== -->
+  <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ===================== SITE FOOTER ===================== -->
+    <!-- ===================== SITE FOOTER ===================== -->
+  <footer class="site-footer" style="background: #ffffff !important; border-top: 1px solid #e2e8f0 !important; padding: 36px 0 18px !important; color: #0f172a !important;">
+    <div class="container">
+      <div class="footer-grid-main" style="margin-bottom: 24px;">
+        <!-- Col 1 -->
+        <div>
+          <img src="/assets/images/kidsandcloud-footer-logo.png?v=1" alt="KidsandCloud" style="height: 82px; width: auto; margin-bottom: 14px; background: transparent; padding: 0; border: none; box-shadow: none; display: block;">
           <p style="font-size: 13.5px; color: #475569; line-height: 1.6;">
             At KidsandCloud, we celebrate the beautiful bond between generations with clothing that brings together a mother&#39;s elegance and a little one&#39;s innocence. Every piece is thoughtfully chosen, every thread carries a touch of care, and every little detail is made with comfort and quality in mind.
           </p>
