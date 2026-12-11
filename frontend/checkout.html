@@ -189,6 +189,21 @@
                 .kc-float-field { position: relative; margin-bottom: 14px; }
                 .kc-float-label {
                   position: absolute;
+                  top: 14px;
+                  left: 14px;
+                  background: transparent;
+                  padding: 0 4px;
+                  font-size: 14.5px;
+                  font-weight: 400;
+                  color: #64748b;
+                  z-index: 2;
+                  line-height: 1.2;
+                  pointer-events: none;
+                  transition: all 0.16s ease;
+                }
+                .kc-float-field .form-control:focus ~ .kc-float-label,
+                .kc-float-field .form-control:not(:placeholder-shown) ~ .kc-float-label,
+                .kc-float-field select.form-control ~ .kc-float-label {
                   top: -8px;
                   left: 12px;
                   background: #ffffff;
@@ -196,9 +211,6 @@
                   font-size: 11.5px;
                   font-weight: 500;
                   color: #475569;
-                  z-index: 2;
-                  line-height: 1.2;
-                  pointer-events: none;
                 }
                 .kc-float-field .form-control {
                   height: 48px !important;
@@ -220,44 +232,44 @@
               <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 14px;">Shipping Address</h3>
 
               <div class="kc-float-field">
+                <input type="text" id="custPincode" class="form-control" placeholder=" " required value="">
                 <label class="kc-float-label" for="custPincode">Pincode *</label>
-                <input type="text" id="custPincode" class="form-control" placeholder="600126" required value="">
               </div>
 
               <div class="form-grid-2" style="gap: 12px; margin-bottom: 0;">
                 <div class="kc-float-field">
+                  <input type="text" id="custCity" class="form-control" placeholder=" " required value="">
                   <label class="kc-float-label" for="custCity">City *</label>
-                  <input type="text" id="custCity" class="form-control" placeholder="City" required value="">
                 </div>
                 <div class="kc-float-field">
-                  <label class="kc-float-label" for="custState">State *</label>
                   <select id="custState" class="form-control" onchange="onCheckoutStateChange()" required>
                     <option value="">-- Select State --</option>
                   </select>
+                  <label class="kc-float-label" for="custState">State *</label>
                   <small id="custStateHint" style="color: var(--text-muted, #64748b); font-size: 11px; margin-top: 4px; display: block;"></small>
                 </div>
               </div>
 
               <div class="kc-float-field" style="margin-bottom: 22px;">
+                <input type="text" id="custAddress" class="form-control" placeholder=" " required value="">
                 <label class="kc-float-label" for="custAddress">Flat, House no. *</label>
-                <input type="text" id="custAddress" class="form-control" placeholder="House no, Street, Landmark" required value="">
               </div>
 
               <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 14px;">Customer Information</h3>
 
               <div class="kc-float-field">
+                <input type="text" id="custName" class="form-control" placeholder=" " required value="">
                 <label class="kc-float-label" for="custName">Full Name *</label>
-                <input type="text" id="custName" class="form-control" placeholder="Full Name" required value="">
               </div>
 
               <div class="kc-float-field">
+                <input type="tel" id="custPhone" class="form-control" placeholder=" " required value="">
                 <label class="kc-float-label" for="custPhone">Phone *</label>
-                <input type="tel" id="custPhone" class="form-control" placeholder="Phone Number" required value="">
               </div>
 
               <div class="kc-float-field" style="margin-bottom: 22px;">
+                <input type="email" id="custEmail" class="form-control" placeholder=" " value="">
                 <label class="kc-float-label" for="custEmail">Email Address *</label>
-                <input type="email" id="custEmail" class="form-control" placeholder="Email Address (for invoice receipt)" value="">
               </div>
 
               <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 12px;">Shipping Method</h3>
