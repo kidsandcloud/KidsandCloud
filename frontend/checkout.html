@@ -184,18 +184,53 @@
         <div class="checkout-forms-col" id="checkoutFormsCol">
           <form id="checkoutForm">
             <!-- Shipping Address -->
-            <div class="checkout-step-card" id="checkoutStepAddress" style="box-shadow: none; border: none; padding: 0; background: transparent; margin-bottom: 20px;">
-              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 12px;">Shipping Address</h3>
+            <div class="checkout-step-card" id="checkoutStepAddress" style="box-shadow: none; border: none; padding: 0; background: transparent; margin-bottom: 20px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+              <style>
+                .kc-float-field { position: relative; margin-bottom: 14px; }
+                .kc-float-label {
+                  position: absolute;
+                  top: -8px;
+                  left: 12px;
+                  background: #ffffff;
+                  padding: 0 5px;
+                  font-size: 11.5px;
+                  font-weight: 500;
+                  color: #475569;
+                  z-index: 2;
+                  line-height: 1.2;
+                  pointer-events: none;
+                }
+                .kc-float-field .form-control {
+                  height: 48px !important;
+                  border: 1px solid #d1d5db !important;
+                  border-radius: 10px !important;
+                  padding: 12px 14px !important;
+                  font-size: 14.5px !important;
+                  color: #111827 !important;
+                  background: #ffffff !important;
+                  width: 100% !important;
+                  box-sizing: border-box !important;
+                }
+                .kc-float-field .form-control:focus {
+                  border-color: #0284c7 !important;
+                  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.12) !important;
+                  outline: none !important;
+                }
+              </style>
+              <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 14px;">Shipping Address</h3>
 
-              <div class="form-group" style="margin-bottom: 12px;">
-                <input type="text" id="custPincode" class="form-control" placeholder="Pincode *" required value="">
+              <div class="kc-float-field">
+                <label class="kc-float-label" for="custPincode">Pincode *</label>
+                <input type="text" id="custPincode" class="form-control" placeholder="600126" required value="">
               </div>
 
-              <div class="form-grid-2" style="gap: 12px; margin-bottom: 12px;">
-                <div class="form-group" style="margin-bottom: 0;">
-                  <input type="text" id="custCity" class="form-control" placeholder="City *" required value="">
+              <div class="form-grid-2" style="gap: 12px; margin-bottom: 0;">
+                <div class="kc-float-field">
+                  <label class="kc-float-label" for="custCity">City *</label>
+                  <input type="text" id="custCity" class="form-control" placeholder="City" required value="">
                 </div>
-                <div class="form-group" style="margin-bottom: 0;">
+                <div class="kc-float-field">
+                  <label class="kc-float-label" for="custState">State *</label>
                   <select id="custState" class="form-control" onchange="onCheckoutStateChange()" required>
                     <option value="">-- Select State --</option>
                   </select>
@@ -203,21 +238,25 @@
                 </div>
               </div>
 
-              <div class="form-group" style="margin-bottom: 20px;">
-                <input type="text" id="custAddress" class="form-control" placeholder="Flat, House no., Street, Landmark *" required value="">
+              <div class="kc-float-field" style="margin-bottom: 22px;">
+                <label class="kc-float-label" for="custAddress">Flat, House no. *</label>
+                <input type="text" id="custAddress" class="form-control" placeholder="House no, Street, Landmark" required value="">
               </div>
 
-              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 12px;">Customer Information</h3>
+              <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 14px;">Customer Information</h3>
 
-              <div class="form-group" style="margin-bottom: 12px;">
-                <input type="text" id="custName" class="form-control" placeholder="Full Name *" required value="">
+              <div class="kc-float-field">
+                <label class="kc-float-label" for="custName">Full Name *</label>
+                <input type="text" id="custName" class="form-control" placeholder="Full Name" required value="">
               </div>
 
-              <div class="form-group" style="margin-bottom: 12px;">
-                <input type="tel" id="custPhone" class="form-control" placeholder="Phone *" required value="">
+              <div class="kc-float-field">
+                <label class="kc-float-label" for="custPhone">Phone *</label>
+                <input type="tel" id="custPhone" class="form-control" placeholder="Phone Number" required value="">
               </div>
 
-              <div class="form-group" style="margin-bottom: 20px;">
+              <div class="kc-float-field" style="margin-bottom: 22px;">
+                <label class="kc-float-label" for="custEmail">Email Address *</label>
                 <input type="email" id="custEmail" class="form-control" placeholder="Email Address (for invoice receipt)" value="">
               </div>
 
