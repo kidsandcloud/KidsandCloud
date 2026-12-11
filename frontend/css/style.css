@@ -4161,8 +4161,8 @@ h2.section-title {
   }
 
   .category-card {
-    flex: 0 0 112px !important;
-    width: 112px !important;
+    flex: 0 0 148px !important;
+    width: 148px !important;
     max-width: 112px !important;
     min-width: 112px !important;
     scroll-snap-align: start !important;
@@ -6996,7 +6996,7 @@ a.footer-contact-item .contact-text {
    ========================================================================== */
 @media (min-width: 992px) {
   .categories-grid {
-    grid-template-columns: repeat(auto-fit, minmax(165px, 195px)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 220px)) !important;
     justify-content: center;
     max-width: 1080px;
     margin: 0 auto;
