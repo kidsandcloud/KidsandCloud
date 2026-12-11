@@ -7931,3 +7931,27 @@ html, body, main, .main-content, .page-wrapper, .site-main,
   font-weight: 600 !important;
   justify-content: center !important;
 }
+
+/* Global Editorial Serif Headings & Subheadings (All Pages Except Checkout) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+body:not(.checkout-page) h1:not(.checkout-header *),
+body:not(.checkout-page) h2:not(.checkout-header *),
+body:not(.checkout-page) .section-title,
+body:not(.checkout-page) .inaiyan-reviews-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(26px, 3.8vw, 36px) !important;
+  letter-spacing: -0.01em !important;
+  color: #111827 !important;
+}
+
+body:not(.checkout-page) .section-subtitle,
+body:not(.checkout-page) .section-eyebrow,
+body:not(.checkout-page) .hero-subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(16px, 2vw, 20px) !important;
+  color: #475569 !important;
+  letter-spacing: 0.01em !important;
+}
