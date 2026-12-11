@@ -177,63 +177,59 @@
   </aside>
 
   <!-- ===================== MAIN CHECKOUT CONTENT ===================== -->
-  <main style="padding: 40px 0 60px;">
+  <main style="padding: 20px 0 60px;">
     <div class="container">
-      <h2 style="font-family: var(--font-serif); font-size: 28px; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.03em;">SECURE CHECKOUT &amp; PAYMENT</h2>
-
       <div class="checkout-layout">
         <!-- Left: Forms -->
         <div class="checkout-forms-col" id="checkoutFormsCol">
           <form id="checkoutForm">
-            <!-- Step 1: Customer & Delivery Address -->
-            <div class="checkout-step-card" id="checkoutStepAddress">
-              <div class="checkout-step-title">
-                <span class="step-num">1</span>
-                <span>Delivery & Shipping Address</span>
+            <!-- Shipping Address -->
+            <div class="checkout-step-card" id="checkoutStepAddress" style="box-shadow: none; border: none; padding: 0; background: transparent; margin-bottom: 20px;">
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 12px;">Shipping Address</h3>
+
+              <div class="form-group" style="margin-bottom: 12px;">
+                <input type="text" id="custPincode" class="form-control" placeholder="Pincode *" required value="">
               </div>
 
-              <div class="form-grid-2">
-                <div class="form-group">
-                  <label class="form-label" for="custName">Full Name *</label>
-                  <input type="text" id="custName" class="form-control" placeholder="e.g. S. Meenakshi" required
-                    value="">
+              <div class="form-grid-2" style="gap: 12px; margin-bottom: 12px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <input type="text" id="custCity" class="form-control" placeholder="City *" required value="">
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="custPhone">Mobile Number (for delivery SMS) *</label>
-                  <input type="tel" id="custPhone" class="form-control" placeholder="+91 98400 12345" required value="">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="custEmail">Email Address (Optional - for invoice receipt)</label>
-                <input type="email" id="custEmail" class="form-control" placeholder="meenakshi@example.com (optional)" value="">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="custAddress">Street Address / House No / Landmark *</label>
-                <input type="text" id="custAddress" class="form-control"
-                  placeholder="Flat 4B, Emerald Heights, T. Nagar" required value="">
-              </div>
-
-              <div class="form-grid-2">
-                <div class="form-group">
-                  <label class="form-label" for="custCity">City *</label>
-                  <input type="text" id="custCity" class="form-control" required value="">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="custState">State / Union Territory *</label>
+                <div class="form-group" style="margin-bottom: 0;">
                   <select id="custState" class="form-control" onchange="onCheckoutStateChange()" required>
-                    <!-- Dynamically populated from Admin-configured Active shipping zones only -->
-                    <option value="">-- Loading delivery zones... --</option>
+                    <option value="">-- Select State --</option>
                   </select>
-                  <small id="custStateHint"
-                    style="color: var(--text-muted, #64748b); font-size: 12px; margin-top: 4px; display: block;"></small>
+                  <small id="custStateHint" style="color: var(--text-muted, #64748b); font-size: 11px; margin-top: 4px; display: block;"></small>
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="custPincode">PIN Code *</label>
-                <input type="text" id="custPincode" class="form-control" placeholder="600017" required value="">
+              <div class="form-group" style="margin-bottom: 20px;">
+                <input type="text" id="custAddress" class="form-control" placeholder="Flat, House no., Street, Landmark *" required value="">
+              </div>
+
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 12px;">Customer Information</h3>
+
+              <div class="form-group" style="margin-bottom: 12px;">
+                <input type="text" id="custName" class="form-control" placeholder="Full Name *" required value="">
+              </div>
+
+              <div class="form-group" style="margin-bottom: 12px;">
+                <input type="tel" id="custPhone" class="form-control" placeholder="Phone *" required value="">
+              </div>
+
+              <div class="form-group" style="margin-bottom: 20px;">
+                <input type="email" id="custEmail" class="form-control" placeholder="Email Address (for invoice receipt)" value="">
+              </div>
+
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 12px;">Shipping Method</h3>
+              <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; background: #ffffff; margin-bottom: 8px;">
+                <div style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #0f172a; font-size: 14px;">
+                  <input type="radio" checked readonly style="accent-color: #0284c7; width: 16px; height: 16px;">
+                  <span>🚚 Standard Shipping</span>
+                </div>
+                <div style="margin-top: 6px; padding-left: 26px; font-size: 12px; color: #64748b;">
+                  <span style="background: #f1f5f9; padding: 3px 10px; border-radius: 999px; display: inline-block;">Enter PIN Code to calculate</span>
+                </div>
               </div>
             </div>
 
