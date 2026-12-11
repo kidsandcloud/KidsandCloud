@@ -7805,23 +7805,23 @@ html, body, main, .main-content, .page-wrapper, .site-main,
 }
 
 /* Editorial Clothing-Brand Review Cards ("What Loving Parents Say") */
-.inaiyan-reviews-block .inaiyan-review-card {
+.inaiyan-reviews-block .review-carousel-card {
   background: #fafafa !important;
   border: 1px solid #e5e7eb !important;
   border-radius: 12px !important;
   box-shadow: none !important;
   padding: 22px !important;
-  transition: border-color 0.2s ease, background 0.2s ease !important;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease !important;
 }
 
-.inaiyan-reviews-block .inaiyan-review-card:hover {
+.inaiyan-reviews-block .review-carousel-card:hover {
   background: #ffffff !important;
   border-color: #cbd5e1 !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05) !important;
 }
 
-.inaiyan-reviews-block .inaiyan-avatar-circle {
+.inaiyan-reviews-block .review-card-avatar {
   background: #0f172a !important;
   color: #ffffff !important;
   font-family: 'Outfit', sans-serif !important;
@@ -7831,14 +7831,14 @@ html, body, main, .main-content, .page-wrapper, .site-main,
   height: 36px !important;
 }
 
-.inaiyan-reviews-block .inaiyan-reviewer-name {
+.inaiyan-reviews-block .review-card-author-name {
   font-family: 'Outfit', sans-serif !important;
   font-weight: 600 !important;
   color: #0f172a !important;
   font-size: 14px !important;
 }
 
-.inaiyan-reviews-block .inaiyan-verified-badge {
+.inaiyan-reviews-block .review-card-verified-tag {
   color: #64748b !important;
   font-size: 10.5px !important;
   font-weight: 600 !important;
@@ -7846,20 +7846,26 @@ html, body, main, .main-content, .page-wrapper, .site-main,
   text-transform: uppercase !important;
 }
 
-.inaiyan-reviews-block .inaiyan-review-title {
+.inaiyan-reviews-block .review-card-stars-row {
+  color: #0f172a !important;
+  font-size: 13px !important;
+  letter-spacing: 2px !important;
+}
+
+.inaiyan-reviews-block .review-card-text {
+  color: #475569 !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+}
+
+.inaiyan-reviews-block .review-card-text strong {
   font-family: 'Outfit', sans-serif !important;
   font-weight: 600 !important;
   color: #111827 !important;
   font-size: 15px !important;
 }
 
-.inaiyan-reviews-block .inaiyan-review-body {
-  color: #475569 !important;
-  font-size: 13.5px !important;
-  line-height: 1.6 !important;
-}
-
-.inaiyan-reviews-block .inaiyan-review-product-pill {
+.inaiyan-reviews-block .review-card-product-pill {
   background: transparent !important;
   border: none !important;
   border-top: 1px solid #e5e7eb !important;
