@@ -7550,29 +7550,37 @@ html, body, main, .main-content, .page-wrapper, .site-main,
     transform: translateY(0);
   }
 }
-/* Product Card Action Buttons (Add vs View) — Mom & Baby Boutique Styling */
+/* Product Card Action Buttons (Add vs View) — Dark Sky Blue Full-Width Add */
+.product-card-footer {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+
 .product-card-footer .btn-card-add,
 .product-card-footer button.btn {
-  background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%) !important;
+  width: 100% !important;
+  justify-content: center !important;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
   color: #ffffff !important;
   border: none !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   font-weight: 700 !important;
-  font-size: 13px !important;
-  padding: 6px 14px !important;
-  box-shadow: 0 3px 10px rgba(244, 63, 94, 0.28) !important;
+  font-size: 13.5px !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28) !important;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  display: inline-flex !important;
+  display: flex !important;
   align-items: center !important;
-  gap: 4px !important;
+  gap: 6px !important;
   cursor: pointer !important;
 }
 
 .product-card-footer .btn-card-add:hover,
 .product-card-footer button.btn:hover {
-  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%) !important;
+  background: linear-gradient(135deg, #0369a1 0%, #075985 100%) !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 5px 14px rgba(244, 63, 94, 0.4) !important;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4) !important;
 }
 
 .product-card-footer .btn-card-view,
