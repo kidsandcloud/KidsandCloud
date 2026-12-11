@@ -7807,14 +7807,16 @@ html, body, main, .main-content, .page-wrapper, .site-main,
 /* Editorial Testimonial Section ("What Loving Parents Say") */
 .inaiyan-reviews-block {
   background: #f3f6fb !important;
-  padding: 48px 16px 56px !important;
+  padding: 0 !important;
 }
 
 .inaiyan-reviews-block .container {
+  max-width: 100% !important;
+  width: 100% !important;
   background: #ffffff !important;
-  border-radius: 20px !important;
-  padding: 40px 28px 36px !important;
-  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.04) !important;
+  border-radius: 0 !important;
+  padding: 40px 24px 36px !important;
+  box-shadow: none !important;
   position: relative !important;
 }
 
