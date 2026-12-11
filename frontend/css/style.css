@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    KidsandCloud — BABY & MOTHER CLOTHING E-COMMERCE DESIGN SYSTEM
    Pure Organic Cotton Newborn Wear, Baby Dresses & Maternity Nursing Essentials
@@ -220,6 +222,8 @@ body {
   background: #dcfce7;
   color: #15803d;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    TOP BAR & NAVIGATION
@@ -1420,6 +1424,8 @@ body {
   color: var(--text-main);
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    HERO SECTION
    ========================================================================== */
@@ -1578,6 +1584,8 @@ body {
   margin-bottom: 16px;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    CATEGORIES SECTION
    ========================================================================== */
@@ -1718,6 +1726,8 @@ h2.section-title {
 .category-count {
   display: none !important;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    PRODUCT CARDS GRID & FILTERS
@@ -2012,6 +2022,8 @@ h2.section-title {
   text-decoration: line-through;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    PRODUCT DETAIL VIEW (MODAL / PAGE)
    ========================================================================== */
@@ -2151,6 +2163,8 @@ h2.section-title {
   font-weight: 700;
   font-family: var(--font-main);
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    CART PAGE / DRAWER
@@ -2403,6 +2417,8 @@ h2.section-title {
   border-color: var(--primary);
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    CHECKOUT & PAYMENT PAGE
    ========================================================================== */
@@ -2553,6 +2569,8 @@ h2.section-title {
   color: var(--primary);
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    ORDER CONFIRMATION MODAL & RECEIPT
    ========================================================================== */
@@ -2690,6 +2708,8 @@ h2.section-title {
   color: var(--text-muted);
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    TOAST NOTIFICATION
    ========================================================================== */
@@ -2739,6 +2759,8 @@ h2.section-title {
     opacity: 1;
   }
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    FOOTER (INAIYAN-STYLE DEEP HERITAGE GREEN WITH ORGANIC WAVE DIVIDER)
@@ -2822,6 +2844,8 @@ h2.section-title {
   max-width: 320px;
   line-height: 1.6;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    FSSAI COMPLIANCE BADGE (FOOTER)
@@ -2984,6 +3008,8 @@ h2.section-title {
   color: #799484;
   font-size: 13px;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    MOBILE LEFT DRAWER NAVIGATION
@@ -3178,6 +3204,8 @@ h2.section-title {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    DESKTOP & MOBILE MENU LOGIN BUTTON (WITH UPLOADED ICON)
@@ -3438,6 +3466,8 @@ h2.section-title {
   object-fit: cover;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    MOBILE CATALOG CATEGORY / SUBCATEGORY CHIP BAR
    ========================================================================== */
@@ -3447,6 +3477,8 @@ h2.section-title {
 .mobile-cat-bar {
   display: none;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    RESPONSIVE DESIGN SYSTEM
@@ -6402,6 +6434,8 @@ a.footer-contact-item .contact-text {
   color: #ffffff;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    CATALOG PAGINATION (Mobile & Desktop Responsive)
    ========================================================================== */
@@ -6537,6 +6571,8 @@ a.footer-contact-item .contact-text {
   }
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    PRODUCT INGREDIENTS & AROMA PROFILE ACCORDION (DESKTOP & MOBILE)
    ========================================================================== */
@@ -6663,6 +6699,8 @@ a.footer-contact-item .contact-text {
     font-size: 12.5px;
   }
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    CUSTOMER COMBO SELECTION BOX (COMPACT, SIMPLE & NEAT)
@@ -6862,6 +6900,8 @@ a.footer-contact-item .contact-text {
 }
 
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    WISHLIST REMOVAL OVERRIDE (USER REQUIREMENT)
    ========================================================================== */
@@ -6872,6 +6912,8 @@ a.footer-contact-item .contact-text {
 #mobileDrawerWishlistBadge {
   display: none !important;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    UNIFIED HEADER ACTION ICONS (SEARCH, SIGN IN, CART ON DESKTOP & MOBILE)
@@ -6970,6 +7012,8 @@ a.footer-contact-item .contact-text {
 }
 
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    PROFESSIONAL VECTOR ICONS FOR MOBILE MENU DRAWER (NO CARTOON EMOJIS)
    ========================================================================== */
@@ -6990,6 +7034,8 @@ a.footer-contact-item .contact-text {
   transform: scale(1.08);
 }
 
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 /* ==========================================================================
    INAIYAN STYLED CUSTOMER REVIEWS SECTION & CATEGORY PROPORTIONS
@@ -7334,6 +7380,8 @@ a.footer-contact-item .contact-text {
   letter-spacing: 0.3px;
   text-transform: uppercase;
 }
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 /* ==========================================================================
    FULLY WHITE STOREFRONT THEME (KidsandCloud Baby & Mother Clothing)
    All pages, sections, and footer set to pure white (#ffffff)
@@ -7933,7 +7981,6 @@ html, body, main, .main-content, .page-wrapper, .site-main,
 }
 
 /* Global Editorial Serif Headings & Subheadings (All Pages Except Checkout) */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
 body:not(.checkout-page) h1:not(.checkout-header *),
 body:not(.checkout-page) h2:not(.checkout-header *),
