@@ -27,8 +27,30 @@ document.addEventListener('DOMContentLoaded', async () => {
 /* --------------------------------------------------------------------------
    DASHBOARD TAB NAVIGATION
    -------------------------------------------------------------------------- */
+function syncDashboardAccordionLayout() {
+  const isMobile = window.innerWidth <= 900;
+  const mainContent = document.querySelector('.dash-main-content');
+  const tabs = ['profile', 'orders', 'addresses', 'security'];
+  tabs.forEach(t => {
+    const panel = document.getElementById('panel' + capitalize(t));
+    const slot = document.getElementById('mobileSlot' + capitalize(t));
+    if (!panel) return;
+    if (isMobile && slot) {
+      if (panel.parentElement !== slot) slot.appendChild(panel);
+    } else if (!isMobile && mainContent) {
+      if (panel.parentElement !== mainContent) mainContent.appendChild(panel);
+    }
+  });
+}
+
 function switchDashboardTab(tabName) {
-  const tabs = ['orders', 'profile', 'addresses', 'security'];
+  syncDashboardAccordionLayout();
+  const isMobile = window.innerWidth <= 900;
+  const activeBtn = document.getElementById('tabNav' + capitalize(tabName));
+  const activePanel = document.getElementById('panel' + capitalize(tabName));
+  const wasActive = isMobile && activeBtn && activeBtn.classList.contains('active');
+
+  const tabs = ['profile', 'orders', 'addresses', 'security'];
   tabs.forEach(t => {
     const navBtn = document.getElementById('tabNav' + capitalize(t));
     const panel = document.getElementById('panel' + capitalize(t));
@@ -36,13 +58,28 @@ function switchDashboardTab(tabName) {
     if (panel) panel.classList.remove('active');
   });
 
-  const activeBtn = document.getElementById('tabNav' + capitalize(tabName));
-  const activePanel = document.getElementById('panel' + capitalize(tabName));
-  if (activeBtn) activeBtn.classList.add('active');
-  if (activePanel) activePanel.classList.add('active');
-
-  window.location.hash = tabName;
+  if (!wasActive) {
+    if (activeBtn) activeBtn.classList.add('active');
+    if (activePanel) activePanel.classList.add('active');
+    window.location.hash = tabName;
+  }
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+  syncDashboardAccordionLayout();
+  if (window.innerWidth <= 900) {
+    // Start collapsed on mobile so tapping any section expands it cleanly
+    ['profile', 'orders', 'addresses', 'security'].forEach(t => {
+      const b = document.getElementById('tabNav' + capitalize(t));
+      const p = document.getElementById('panel' + capitalize(t));
+      if (b) b.classList.remove('active');
+      if (p) p.classList.remove('active');
+    });
+  } else if (!window.location.hash) {
+    switchDashboardTab('profile');
+  }
+});
+window.addEventListener('resize', syncDashboardAccordionLayout);
 
 function capitalize(s) {
   return s.charAt(0).toUpperCase() + s.slice(1);

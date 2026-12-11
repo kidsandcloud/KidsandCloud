@@ -361,10 +361,22 @@
   padding: 30px 0 60px;
 }
 
+.dash-acc-arrow {
+  display: none;
+  margin-left: auto;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.dash-mobile-slot {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .dashboard-layout {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
   }
   .dash-sidebar {
     position: static !important;
@@ -372,7 +384,17 @@
     width: 100%;
   }
   .dash-main-content {
-    min-width: 0;
+    display: none;
+  }
+  .dash-acc-arrow {
+    display: inline-block;
+  }
+  .dash-nav-item.active .dash-acc-arrow {
+    transform: rotate(90deg);
+  }
+  .dash-nav-item.active + .dash-mobile-slot {
+    display: block;
+    padding: 8px 4px 12px;
   }
 }
 
