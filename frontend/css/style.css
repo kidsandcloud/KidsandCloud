@@ -8002,3 +8002,81 @@ body:not(.checkout-page) .hero-subtitle {
   color: #475569 !important;
   letter-spacing: 0.01em !important;
 }
+
+/* Clean Shopping Bag (Cart Drawer) & Checkout UI */
+.cart-drawer {
+  background: #ffffff !important;
+  box-shadow: -8px 0 32px rgba(15, 23, 42, 0.12) !important;
+}
+
+.cart-drawer-header {
+  border-bottom: 1px solid #f1f5f9 !important;
+  padding: 18px 20px !important;
+}
+
+.cart-drawer-items .cart-item-row,
+.cart-item {
+  border-bottom: 1px solid #f1f5f9 !important;
+  padding: 16px 0 !important;
+}
+
+.cart-drawer-items img,
+.cart-item img {
+  border-radius: 10px !important;
+  border: 1px solid #f1f5f9 !important;
+}
+
+.checkout-page {
+  background: #ffffff !important;
+}
+
+.checkout-page input[type="text"],
+.checkout-page input[type="email"],
+.checkout-page input[type="tel"],
+.checkout-page select {
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  padding: 11px 14px !important;
+  background: #ffffff !important;
+  font-size: 14px !important;
+}
+
+.checkout-page input:focus,
+.checkout-page select:focus {
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12) !important;
+  outline: none !important;
+}
+
+.checkout-page .order-summary-card,
+.checkout-page .checkout-summary {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+}
+
+.checkout-page #applyCouponBtn,
+.checkout-page .coupon-apply-btn {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+
+.checkout-page .razorpay-box,
+.checkout-page .payment-method-card {
+  border: 1.5px solid #93c5fd !important;
+  background: #f8fbff !important;
+  border-radius: 12px !important;
+}
+
+.checkout-page #placeOrderBtn,
+.checkout-page .btn-pay-razorpay {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28) !important;
+}
