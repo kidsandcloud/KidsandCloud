@@ -7767,30 +7767,34 @@ html, body, main, .main-content, .page-wrapper, .site-main,
   transition: all 0.2s ease !important;
 }
 
-.btn-detail-cart {
-  background: #eff6ff !important;
-  color: #0369a1 !important;
-  border: 1.5px solid #0284c7 !important;
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12) !important;
-}
-
-.btn-detail-cart:hover {
-  background: #e0f2fe !important;
-  color: #075985 !important;
-  transform: translateY(-1px) !important;
-}
-
-.btn-detail-buy {
-  background: linear-gradient(90deg, #0284c7 0%, #0b2545 100%) !important;
+.btn.btn-detail-cart,
+.btn.btn-detail-cart.btn-primary {
+  background: #0f172a !important;
   color: #ffffff !important;
   border: none !important;
-  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25) !important;
 }
 
-.btn-detail-buy:hover {
-  background: linear-gradient(90deg, #0369a1 0%, #091d38 100%) !important;
+.btn.btn-detail-cart:hover,
+.btn.btn-detail-cart.btn-primary:hover {
+  background: #1e293b !important;
+  color: #ffffff !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.4) !important;
+}
+
+.btn.btn-detail-buy,
+.btn.btn-detail-buy.btn-accent {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.32) !important;
+}
+
+.btn.btn-detail-buy:hover,
+.btn.btn-detail-buy.btn-accent:hover {
+  background: linear-gradient(135deg, #0369a1 0%, #075985 100%) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.42) !important;
 }
 
 .detail-weight-pill.active,
