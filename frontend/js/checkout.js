@@ -901,7 +901,12 @@ function renderCheckoutSummary() {
 
   // Update Pay Button
   if (payBtn) {
-    if (!zone.isConfigured && CheckoutState.cart.length > 0) {
+    if (!CheckoutState.selectedState && CheckoutState.cart.length > 0) {
+      payBtn.textContent = `Select State to Continue`;
+      payBtn.disabled = true;
+      payBtn.style.opacity = '0.75';
+      payBtn.style.cursor = 'not-allowed';
+    } else if (!zone.isConfigured && CheckoutState.cart.length > 0) {
       payBtn.textContent = `Shipping Unconfigured for ${CheckoutState.selectedState}`;
       payBtn.disabled = true;
       payBtn.style.opacity = '0.6';
