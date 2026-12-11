@@ -150,13 +150,16 @@ async function loadCustomerOrders() {
     if (!orders || orders.length === 0) {
       container.innerHTML = `
         <div style="text-align: center; padding: 48px 20px; background: #f8fafc; border-radius: 14px; border: 1.5px dashed #cbd5e1;">
-          <div style="font-size: 40px; margin-bottom: 12px;">🌸</div>
+          <div style="width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: #eff6ff; color: #1d4ed8; display: flex; align-items: center; justify-content: center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
           <h3 style="font-size: 18px; color: #1e293b; margin-bottom: 6px;">No Orders Placed Yet</h3>
           <p style="font-size: 13px; color: #64748b; margin-bottom: 20px; max-width: 400px; margin-left: auto; margin-right: auto;">
             Explore our pure organic cotton baby clothing, newborn essentials, and mother nursing wear to place your first order.
           </p>
-          <a href="/catalog.html" class="btn-auth-primary" style="display: inline-flex; width: auto; padding: 12px 28px; text-decoration: none;">
-            Start Shopping Now 🛍️
+          <a href="/catalog.html" class="btn-auth-primary" style="display: inline-flex; width: auto; padding: 12px 28px; text-decoration: none; gap: 8px; align-items: center;">
+            <span>Start Shopping Now</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       `;
