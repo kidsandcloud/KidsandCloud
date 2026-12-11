@@ -278,15 +278,18 @@
 
               <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 12px;">Shipping Method</h3>
               <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; background: #ffffff; margin-bottom: 8px;">
-                <div style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #0f172a; font-size: 14px;">
-                  <input type="radio" checked readonly style="accent-color: #0284c7; width: 16px; height: 16px;">
-                  <span>🚚 Standard Shipping</span>
+                <div style="display: flex; align-items: center; justify-content: space-between; font-weight: 600; color: #0f172a; font-size: 14px;">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="radio" checked readonly style="accent-color: #0284c7; width: 16px; height: 16px;">
+                    <span>🚚 Standard Shipping <span id="shippingMethodPriceTag" style="color:#475569; font-weight:600;"></span></span>
+                  </div>
+                  <span id="shippingOfferBadge" style="display:none; color:#16a34a; font-size:12px; font-weight:700;">(Offer Applied)</span>
                 </div>
                 <div style="margin-top: 6px; padding-left: 26px; font-size: 12px; color: #64748b;">
-                  <span id="shippingMethodStatus" style="background: #f1f5f9; padding: 3px 10px; border-radius: 999px; display: inline-block;">Enter PIN Code to calculate</span>
+                  <span id="shippingMethodStatus" style="background: #f1f5f9; padding: 3px 10px; border-radius: 999px; display: inline-block;">Select State to calculate</span>
                 </div>
                 <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e5e7eb; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #475569;">
-                  <span>Product: <strong id="shippingMethodProduct" style="color:#0f172a;">₹0</strong> + Shipping: <strong id="shippingMethodShipping" style="color:#0f172a;">₹0</strong></span>
+                  <span>Product: <strong id="shippingMethodProduct" style="color:#0f172a;">₹0</strong> + Shipping: <strong id="shippingMethodShipping" style="color:#0f172a;">Select State</strong></span>
                   <span style="font-weight: 700; color: #0f172a; font-size: 13.5px;">Total: <span id="shippingMethodTotal">₹0</span></span>
                 </div>
               </div>
@@ -300,14 +303,52 @@
                     var s = document.getElementById('shippingMethodShipping');
                     var t = document.getElementById('shippingMethodTotal');
                     var st = document.getElementById('shippingMethodStatus');
+                    var priceTag = document.getElementById('shippingMethodPriceTag');
+                    var offerBadge = document.getElementById('shippingOfferBadge');
                     var hdrTot = document.getElementById('checkoutSummaryHeaderTotal');
                     var stateEl = document.getElementById('custState');
+                    var hasState = !!(stateEl && stateEl.value);
+                    var delText = del ? (del.textContent || '').trim() : '';
+                    var isUnconfigured = !hasState || delText.toLowerCase().indexOf('not configured') !== -1;
+                    var isFree = hasState && (delText.toUpperCase().indexOf('FREE') !== -1 || delText === '₹0');
+
                     if (sub && p) p.textContent = sub.textContent || '₹0';
-                    if (del && s) s.textContent = del.textContent || '₹0';
                     if (tot && t) t.textContent = tot.textContent || '₹0';
                     if (tot && hdrTot) hdrTot.textContent = tot.textContent || '₹0';
-                    if (st && stateEl && stateEl.value) {
-                      st.textContent = del && del.textContent ? ('Shipping: ' + del.textContent) : 'Calculated';
+
+                    if (s) {
+                      if (isUnconfigured) {
+                        s.textContent = 'Select State';
+                        s.style.color = '#64748b';
+                      } else if (isFree) {
+                        s.textContent = 'FREE';
+                        s.style.color = '#16a34a';
+                      } else {
+                        s.textContent = delText || '₹0';
+                        s.style.color = '#0f172a';
+                      }
+                    }
+                    if (priceTag) {
+                      priceTag.textContent = isUnconfigured ? '' : (isFree ? '— FREE' : '— ' + delText);
+                      priceTag.style.color = isFree ? '#16a34a' : '#0f172a';
+                    }
+                    if (offerBadge) {
+                      offerBadge.style.display = isFree ? 'inline-block' : 'none';
+                    }
+                    if (st) {
+                      if (isUnconfigured) {
+                        st.textContent = 'Select State to calculate';
+                        st.style.color = '#64748b';
+                        st.style.background = '#f1f5f9';
+                      } else if (isFree) {
+                        st.textContent = 'Free Shipping Unlocked';
+                        st.style.color = '#16a34a';
+                        st.style.background = '#dcfce7';
+                      } else {
+                        st.textContent = 'State: ' + stateEl.value;
+                        st.style.color = '#0369a1';
+                        st.style.background = '#e0f2fe';
+                      }
                     }
                   }
                   setInterval(syncShippingMethodBox, 350);
