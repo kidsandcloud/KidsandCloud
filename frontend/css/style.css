@@ -7804,21 +7804,65 @@ html, body, main, .main-content, .page-wrapper, .site-main,
   color: #0369a1 !important;
 }
 
-/* Editorial Clothing-Brand Review Cards ("What Loving Parents Say") */
+/* Editorial Testimonial Section ("What Loving Parents Say") */
+.inaiyan-reviews-block {
+  background: #f3f6fb !important;
+  padding: 48px 16px 56px !important;
+}
+
+.inaiyan-reviews-block .container {
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  padding: 40px 28px 36px !important;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.04) !important;
+  position: relative !important;
+}
+
+.inaiyan-reviews-block .inaiyan-reviews-header {
+  justify-content: center !important;
+  text-align: center !important;
+  position: relative !important;
+  margin-bottom: 28px !important;
+}
+
+.inaiyan-reviews-block .inaiyan-reviews-heading::after {
+  content: "" !important;
+  display: block !important;
+  width: 64px !important;
+  height: 3px !important;
+  background: #0284c7 !important;
+  border-radius: 99px !important;
+  margin: 10px auto 0 !important;
+}
+
+.inaiyan-reviews-block .reviews-carousel-nav {
+  position: absolute !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
 .inaiyan-reviews-block .review-carousel-card {
-  background: #fafafa !important;
-  border: 1px solid #e5e7eb !important;
-  border-radius: 12px !important;
-  box-shadow: none !important;
-  padding: 22px !important;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease !important;
+  background: #ffffff !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06) !important;
+  padding: 24px 20px 20px !important;
+  text-align: center !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .inaiyan-reviews-block .review-carousel-card:hover {
-  background: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1) !important;
+}
+
+.inaiyan-reviews-block .review-card-top-row {
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
 }
 
 .inaiyan-reviews-block .review-card-avatar {
@@ -7826,16 +7870,21 @@ html, body, main, .main-content, .page-wrapper, .site-main,
   color: #ffffff !important;
   font-family: 'Outfit', sans-serif !important;
   font-weight: 600 !important;
-  font-size: 14px !important;
-  width: 36px !important;
-  height: 36px !important;
+  font-size: 16px !important;
+  width: 44px !important;
+  height: 44px !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
+}
+
+.inaiyan-reviews-block .review-card-user-meta {
+  align-items: center !important;
 }
 
 .inaiyan-reviews-block .review-card-author-name {
   font-family: 'Outfit', sans-serif !important;
   font-weight: 600 !important;
   color: #0f172a !important;
-  font-size: 14px !important;
+  font-size: 14.5px !important;
 }
 
 .inaiyan-reviews-block .review-card-verified-tag {
@@ -7844,37 +7893,39 @@ html, body, main, .main-content, .page-wrapper, .site-main,
   font-weight: 600 !important;
   letter-spacing: 0.05em !important;
   text-transform: uppercase !important;
+  justify-content: center !important;
 }
 
 .inaiyan-reviews-block .review-card-stars-row {
-  color: #0f172a !important;
+  color: #f59e0b !important;
   font-size: 13px !important;
   letter-spacing: 2px !important;
+  justify-content: center !important;
+  margin-bottom: 10px !important;
 }
 
 .inaiyan-reviews-block .review-card-text {
   color: #475569 !important;
   font-size: 13.5px !important;
   line-height: 1.6 !important;
+  text-align: center !important;
 }
 
 .inaiyan-reviews-block .review-card-text strong {
   font-family: 'Outfit', sans-serif !important;
   font-weight: 600 !important;
   color: #111827 !important;
-  font-size: 15px !important;
+  font-size: 14.5px !important;
 }
 
 .inaiyan-reviews-block .review-card-product-pill {
-  background: transparent !important;
-  border: none !important;
-  border-top: 1px solid #e5e7eb !important;
-  border-radius: 0 !important;
-  padding: 10px 0 0 !important;
-  margin-top: 12px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+  margin-top: 14px !important;
   color: #334155 !important;
-  font-size: 12px !important;
+  font-size: 11.5px !important;
   font-weight: 600 !important;
-  width: 100% !important;
-  justify-content: flex-start !important;
+  justify-content: center !important;
 }
