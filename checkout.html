@@ -190,14 +190,14 @@
             <!-- Shipping Address -->
             <div class="checkout-step-card" id="checkoutStepAddress" style="box-shadow: none; border: none; padding: 0; background: transparent; margin-bottom: 20px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
               <style>
-                .kc-float-field { position: relative; margin-bottom: 14px; }
+                .kc-float-field { position: relative; margin-bottom: 10px; }
                 .kc-float-label {
                   position: absolute;
-                  top: 14px;
-                  left: 14px;
+                  top: 12px;
+                  left: 12px;
                   background: transparent;
                   padding: 0 4px;
-                  font-size: 14.5px;
+                  font-size: 13.5px;
                   font-weight: 400;
                   color: #64748b;
                   z-index: 2;
@@ -208,20 +208,20 @@
                 .kc-float-field .form-control:focus ~ .kc-float-label,
                 .kc-float-field .form-control:not(:placeholder-shown) ~ .kc-float-label,
                 .kc-float-field select.form-control ~ .kc-float-label {
-                  top: -8px;
-                  left: 12px;
+                  top: -7px;
+                  left: 10px;
                   background: #ffffff;
                   padding: 0 5px;
-                  font-size: 11.5px;
+                  font-size: 11px;
                   font-weight: 500;
                   color: #475569;
                 }
                 .kc-float-field .form-control {
-                  height: 48px !important;
+                  height: 44px !important;
                   border: 1px solid #d1d5db !important;
-                  border-radius: 10px !important;
-                  padding: 12px 14px !important;
-                  font-size: 14.5px !important;
+                  border-radius: 8px !important;
+                  padding: 10px 12px !important;
+                  font-size: 14px !important;
                   color: #111827 !important;
                   background: #ffffff !important;
                   width: 100% !important;
@@ -254,9 +254,9 @@
                 </div>
               </div>
 
-              <div class="kc-float-field" style="margin-bottom: 22px;">
+              <div class="kc-float-field" style="margin-bottom: 18px;">
                 <input type="text" id="custAddress" class="form-control" placeholder=" " required value="">
-                <label class="kc-float-label" for="custAddress">Flat, House no. *</label>
+                <label class="kc-float-label" for="custAddress">Flat, House no., Street, Landmark *</label>
               </div>
 
               <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 14px;">Customer Information</h3>
@@ -271,9 +271,9 @@
                 <label class="kc-float-label" for="custPhone">Phone *</label>
               </div>
 
-              <div class="kc-float-field" style="margin-bottom: 22px;">
+              <div class="kc-float-field" style="margin-bottom: 18px;">
                 <input type="email" id="custEmail" class="form-control" placeholder=" " value="">
-                <label class="kc-float-label" for="custEmail">Email Address *</label>
+                <label class="kc-float-label" for="custEmail">Email Address (for invoice receipt)</label>
               </div>
 
               <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 12px;">Shipping Method</h3>
@@ -464,7 +464,8 @@
         <div class="checkout-summary-col" id="checkoutSummaryCol">
           <style>
             @media (max-width: 900px) {
-              #checkoutSummaryCol { order: -1; margin-bottom: 16px; }
+              .checkout-layout { display: flex !important; flex-direction: column !important; }
+              #checkoutSummaryCol { order: -1 !important; margin-bottom: 14px !important; width: 100% !important; }
               #checkoutSummaryBody { display: none; padding-top: 14px; }
               #checkoutSummaryBody.open { display: block; }
             }
