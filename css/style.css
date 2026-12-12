@@ -8413,10 +8413,13 @@ section,
 
 .product-card .product-price {
   font-size: 20px !important;
+  color: #111827 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
 
 .product-card .product-mrp {
   font-size: 14px !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
 
 /* Slightly Larger Footer Text */
