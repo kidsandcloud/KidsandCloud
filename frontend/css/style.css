@@ -8114,3 +8114,9 @@ body:not(.checkout-page) textarea,
 body:not(.checkout-page) span:not(.star):not(.stars) {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
 }
+
+.site-navbar .nav-links a,
+#mainHeaderNavLinks a {
+  font-weight: 700 !important;
+  font-size: 17px !important;
+}
