@@ -315,6 +315,12 @@
                     if (sub && p) p.textContent = sub.textContent || '₹0';
                     if (tot && t) t.textContent = tot.textContent || '₹0';
                     if (tot && hdrTot) hdrTot.textContent = tot.textContent || '₹0';
+                    var navCnt = document.getElementById('navCartCount');
+                    var itemCntEl = document.getElementById('checkoutSummaryItemCount');
+                    if (navCnt && itemCntEl) {
+                      var n = parseInt(navCnt.textContent || '0', 10) || 0;
+                      itemCntEl.textContent = n === 1 ? '1 item' : (n + ' items');
+                    }
 
                     if (s) {
                       if (isUnconfigured) {
