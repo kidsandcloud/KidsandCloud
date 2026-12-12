@@ -8216,7 +8216,7 @@ html body:has(.admin-header),
 html body:has(.admin-header) *,
 html body:has(.admin-sidebar),
 html body:has(.admin-sidebar) * {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
 
 .checkout-page #placeOrderBtn,
