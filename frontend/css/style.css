@@ -8286,9 +8286,11 @@ section,
   font-weight: 600 !important;
 }
 
-.reviews-accordion-title,
-.reviews-section h2,
-#reviewsAccordionHeader h2,
-.product-reviews-header h2 {
-  font-size: 15px !important;
+body:not(.checkout-page) .reviews-accordion-title,
+body:not(.checkout-page) .reviews-section h2,
+body:not(.checkout-page) .reviews-section h3,
+body:not(.checkout-page) #reviewsAccordionHeader h2,
+body:not(.checkout-page) .product-reviews-header h2,
+body:not(.checkout-page) .product-reviews-header h3 {
+  font-size: 16px !important;
 }
