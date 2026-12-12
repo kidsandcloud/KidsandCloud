@@ -8172,8 +8172,17 @@ body:not(.checkout-page) .product-price-wrap span,
 }
 
 @media (max-width: 768px) {
-  #productDetailContent {
+  #productDetailContent,
+  .product-detail-info {
     padding: 0 16px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+  #topProductRatingRow {
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    gap: 8px !important;
   }
   .product-detail-info,
   .product-detail-info p,
