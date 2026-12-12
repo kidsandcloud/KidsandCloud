@@ -8171,6 +8171,17 @@ body:not(.checkout-page) .product-price-wrap span,
   padding: 0 !important;
 }
 
+@media (max-width: 768px) {
+  #productDetailContent {
+    padding: 0 16px !important;
+  }
+  .product-detail-info,
+  .product-detail-info p,
+  .product-detail-info div {
+    font-size: 16px !important;
+  }
+}
+
 .detail-image-box,
 .detail-gallery-main {
   border-radius: 8px !important;
