@@ -8236,3 +8236,12 @@ html {
 .site-footer span {
   font-size: 16px !important;
 }
+
+/* Consistent 16px Text Size on Product Detail */
+#topProductRatingRow,
+#topRatingCount,
+.detail-stock-indicator,
+.product-detail-info label {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
