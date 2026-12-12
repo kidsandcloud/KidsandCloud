@@ -222,6 +222,10 @@ function renderProductDetail(prod) {
 
         <p class="detail-desc">${prod.description}</p>
 
+        <div style="margin: 10px 0 18px; font-size: 14px; line-height: 1.65; color: #334155;">
+          ${(escapeHtml(prod.ingredients || '100% Pure organic cotton and skin-friendly baby-safe fabric with zero harmful chemicals.')).replace(/\n/g, '<br>')}
+        </div>
+
         <!-- Size Selection -->
         <div style="margin-bottom: 24px;">
           <label style="font-size: 14px; font-weight: 700; display: block; margin-bottom: 8px;">
@@ -273,19 +277,6 @@ function renderProductDetail(prod) {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <span>Buy Now</span>
           </button>
-        </div>
-
-        <!-- Ingredients & Details Accordion Box -->
-        <div class="product-ingredients-profile-box ingredients-accordion" id="ingredientsAccordion">
-          <button type="button" class="ingredients-accordion-header" id="ingredientsAccordionHeader" onclick="toggleIngredientsAccordion()" aria-expanded="false" aria-controls="ingredientsAccordionContent">
-            <span class="ingredients-header-title">🧵 Fabric, Material &amp; Care Details:</span>
-            <span class="ingredients-accordion-toggle-btn" id="ingredientsAccordionIcon" aria-hidden="true">+</span>
-          </button>
-          <div class="ingredients-accordion-content" id="ingredientsAccordionContent">
-            <div class="ingredients-content-inner">
-              <p class="ingredients-text">${(escapeHtml(prod.ingredients || '100% Pure organic cotton and skin-friendly baby-safe fabric with zero harmful chemicals.')).replace(/\n/g, '<br>')}</p>
-            </div>
-          </div>
         </div>
       </div>
     </div>
