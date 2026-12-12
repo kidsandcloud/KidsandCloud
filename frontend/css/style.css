@@ -8131,16 +8131,19 @@ body:not(.checkout-page) span:not(.star):not(.stars) {
 }
 
 /* Keep All Prices in Clean Sans-Serif Font */
-.product-price,
-.product-mrp,
-.price,
-.mrp,
-.detail-price,
-.detail-mrp,
-.cart-item-price,
-.price-row,
-.price-row *,
-.product-price-wrap,
-.product-price-wrap * {
+body:not(.checkout-page) .product-price,
+body:not(.checkout-page) .product-price span,
+body:not(.checkout-page) .product-mrp,
+body:not(.checkout-page) .product-mrp span,
+body:not(.checkout-page) .price,
+body:not(.checkout-page) .price span,
+body:not(.checkout-page) .mrp,
+body:not(.checkout-page) .detail-price,
+body:not(.checkout-page) .detail-mrp,
+body:not(.checkout-page) .cart-item-price,
+body:not(.checkout-page) .price-row,
+body:not(.checkout-page) .price-row span,
+body:not(.checkout-page) .product-price-wrap,
+body:not(.checkout-page) .product-price-wrap span {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
