@@ -8275,6 +8275,10 @@ body:not(.checkout-page) span:not(.star):not(.stars) {
   font-weight: 600 !important;
 }
 
+.home-shopify-trust-section {
+  border-top: 1px solid #e5e7eb !important;
+}
+
 /* Keep All Prices in Clean Sans-Serif Font */
 body:not(.checkout-page) .product-price,
 body:not(.checkout-page) .product-price span,
