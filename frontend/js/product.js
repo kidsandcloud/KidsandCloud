@@ -280,12 +280,22 @@ function renderProductDetail(prod) {
 
         <div style="border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: -12px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <span style="font-size: 14px; font-weight: 600; color: #111827;">Guaranteed safe checkout:</span>
-          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #1a1f71; background: #fff; font-family: 'Inter', sans-serif !important;">VISA</span>
-            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #eb001b; background: #fff; font-family: 'Inter', sans-serif !important;">Mastercard</span>
-            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #fff; background: #006fcf; font-family: 'Inter', sans-serif !important;">AMEX</span>
-            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #0f172a; background: #fff; font-family: 'Inter', sans-serif !important;">UPI</span>
-            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #003087; background: #fff; font-family: 'Inter', sans-serif !important;">RuPay</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 4px 8px; background: #fff; display: inline-flex; align-items: center; height: 28px;" title="Visa">
+              <svg width="34" height="12" viewBox="0 0 48 16" fill="none"><text x="2" y="13" fill="#1A1F71" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="14" letter-spacing="0.5">VISA</text></svg>
+            </span>
+            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 4px 8px; background: #fff; display: inline-flex; align-items: center; height: 28px;" title="Mastercard">
+              <svg width="28" height="18" viewBox="0 0 36 22"><circle cx="13" cy="11" r="9" fill="#EB001B"/><circle cx="23" cy="11" r="9" fill="#F79E1B" fill-opacity="0.88"/></svg>
+            </span>
+            <span style="border: 1px solid #006fcf; border-radius: 5px; padding: 4px 8px; background: #006fcf; display: inline-flex; align-items: center; height: 28px;" title="American Express">
+              <svg width="34" height="12" viewBox="0 0 48 16"><text x="3" y="12.5" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="900" font-size="11.5" letter-spacing="0.4">AMEX</text></svg>
+            </span>
+            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 4px 8px; background: #fff; display: inline-flex; align-items: center; height: 28px;" title="PayPal">
+              <svg width="16" height="18" viewBox="0 0 24 24"><path d="M7.5 21H4.2a.7.7 0 0 1-.7-.8L6.2 3.8A1 1 0 0 1 7.2 3h6.4c3 0 5 1.5 4.5 4.4-.5 2.9-2.6 4.4-5.6 4.4H9.9L8.5 20.2a.7.7 0 0 1-.7.8z" fill="#003087"/><path d="M10.5 21H7.6a.6.6 0 0 1-.6-.7l1.8-11.2h4.2c2.5 0 4.2 1.2 3.8 3.6-.4 2.4-2.1 3.7-4.5 3.7h-1.8L9.8 20.4a.6.6 0 0 1-.6.6z" fill="#0079C1"/></svg>
+            </span>
+            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 4px 8px; background: #fff; display: inline-flex; align-items: center; height: 28px;" title="Discover">
+              <svg width="42" height="14" viewBox="0 0 60 18"><text x="1" y="13" fill="#111827" font-family="Arial,sans-serif" font-weight="800" font-size="10">DISC</text><circle cx="33" cy="9.5" r="4" fill="#F97316"/><text x="38" y="13" fill="#111827" font-family="Arial,sans-serif" font-weight="800" font-size="10">VER</text></svg>
+            </span>
           </div>
         </div>
       </div>
