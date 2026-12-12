@@ -8332,6 +8332,11 @@ section,
   border-bottom: none !important;
 }
 
+.reviews-section,
+.product-reviews-section {
+  padding: 16px 0 !important;
+}
+
 /* Slightly Larger Product Card Text */
 .product-card .product-category,
 .product-card .product-cat {
