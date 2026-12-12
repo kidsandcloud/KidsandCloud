@@ -1625,7 +1625,7 @@ async function handleModalStatusUpdate(newStatus) {
 // Downscales high-resolution camera photos (2MB-10MB) to ~80KB-120KB JPEG
 // Prevents Nginx 413 "Request Entity Too Large" and upload timeouts
 // ==========================================================================
-function compressImageFile(file, maxWidth = 1200, maxHeight = 1200, quality = 0.90) {
+function compressImageFile(file, maxWidth = 800, maxHeight = 800, quality = 0.80) {
   return new Promise((resolve) => {
     if (!file) return resolve('');
     if (!file.type || !file.type.startsWith('image/') || file.type === 'image/svg+xml') {
@@ -1676,7 +1676,7 @@ function compressImageFile(file, maxWidth = 1200, maxHeight = 1200, quality = 0.
   });
 }
 
-function compressBase64Image(base64Str, maxWidth = 1200, maxHeight = 1200, quality = 0.90) {
+function compressBase64Image(base64Str, maxWidth = 800, maxHeight = 800, quality = 0.80) {
   return new Promise((resolve) => {
     if (!base64Str || typeof base64Str !== 'string' || !base64Str.startsWith('data:image/')) {
       return resolve(base64Str || '');
