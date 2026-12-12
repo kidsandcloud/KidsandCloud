@@ -8192,6 +8192,18 @@ body:not(.checkout-page) .hero-subtitle {
   border-radius: 12px !important;
 }
 
+#checkoutStepPayment,
+#checkoutStepPayment * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+#pane-prepaid {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
 .checkout-page #placeOrderBtn,
 .checkout-page .btn-pay-razorpay {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
