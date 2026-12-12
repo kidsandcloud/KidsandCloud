@@ -8099,9 +8099,35 @@ body:not(.checkout-page) .hero-subtitle {
 }
 
 /* Clean Shopping Bag (Cart Drawer) & Checkout UI */
+.cart-drawer,
+.cart-drawer * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
 .cart-drawer {
   background: #ffffff !important;
   box-shadow: -8px 0 32px rgba(15, 23, 42, 0.12) !important;
+}
+
+.cart-drawer .cart-item-price,
+.cart-drawer .cart-price {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.cart-drawer .qty-stepper,
+.cart-drawer .cart-qty-box {
+  background: #f1f5f9 !important;
+  border-radius: 8px !important;
+  border: none !important;
+}
+
+.cart-drawer .qty-stepper button,
+.cart-drawer .cart-qty-box button {
+  background: transparent !important;
+  border: none !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
 }
 
 .cart-drawer-header {
