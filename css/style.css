@@ -8080,3 +8080,19 @@ body:not(.checkout-page) .hero-subtitle {
   font-weight: 700 !important;
   box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28) !important;
 }
+
+/* Compact Footer */
+.site-footer {
+  padding: 28px 0 16px !important;
+}
+
+.site-footer .footer-grid,
+.site-footer .footer-main {
+  gap: 20px !important;
+  padding-bottom: 16px !important;
+}
+
+.site-footer .footer-bottom {
+  padding-top: 12px !important;
+  margin-top: 8px !important;
+}
