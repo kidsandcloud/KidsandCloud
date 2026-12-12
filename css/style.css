@@ -8204,6 +8204,12 @@ html {
   font-size: 17px !important;
 }
 
+section,
+.section {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
 /* Slightly Larger Product Card Text */
 .product-card .product-category,
 .product-card .product-cat {
