@@ -3243,15 +3243,15 @@
     });
   </script>
   <style>
-    html body,
-    html body *,
-    html body h1,
-    html body h2,
-    html body h3,
-    html body p,
-    html body a,
-    html body button,
-    html body span {
+    html body:not(.checkout-page),
+    html body:not(.checkout-page) *,
+    html body:not(.checkout-page) h1,
+    html body:not(.checkout-page) h2,
+    html body:not(.checkout-page) h3,
+    html body:not(.checkout-page) p,
+    html body:not(.checkout-page) a,
+    html body:not(.checkout-page) button,
+    html body:not(.checkout-page) span:not(.star):not(.stars) {
       font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
     }
   </style>
