@@ -8153,3 +8153,36 @@ body:not(.checkout-page) .product-price-wrap span,
 #checkoutSummaryItems * {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
+
+/* Editorial Clothing-Brand Product Detail Page */
+.product-detail-card,
+.detail-layout-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.detail-image-box,
+.detail-gallery-main {
+  border-radius: 8px !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.detail-weight-pill,
+.weight-option-btn {
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+}
+
+.detail-actions .btn-detail-cart,
+.detail-actions .btn-detail-buy {
+  border-radius: 999px !important;
+  height: 46px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
