@@ -8159,9 +8159,10 @@ body:not(.checkout-page) .product-price-wrap span,
 }
 
 /* Editorial Clothing-Brand Product Detail Page */
+#productDetailContent,
+#productDetailContent > div,
 .product-detail-card,
 .detail-layout-card,
-#productDetailContainer > div,
 .product-detail-wrap,
 .product-detail-grid {
   background: transparent !important;
