@@ -8285,3 +8285,10 @@ section,
   font-size: 19px !important;
   font-weight: 600 !important;
 }
+
+.reviews-accordion-title,
+.reviews-section h2,
+#reviewsAccordionHeader h2,
+.product-reviews-header h2 {
+  font-size: 18px !important;
+}
