@@ -8264,7 +8264,11 @@ section,
 
 /* Consistent 16px Text Size on Product Detail */
 #topProductRatingRow,
-#topRatingCount,
+#topRatingCount {
+  font-size: 14px !important;
+  white-space: nowrap !important;
+}
+
 .detail-stock-indicator,
 .product-detail-info label,
 .product-detail-info p,
