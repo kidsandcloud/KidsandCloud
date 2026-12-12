@@ -8210,7 +8210,7 @@ body:not(.checkout-page) .product-price-wrap span,
 .breadcrumb a,
 .breadcrumb span {
   font-weight: 700 !important;
-  font-size: 16px !important;
+  font-size: 17px !important;
   color: #0f172a !important;
 }
 
@@ -8266,7 +8266,9 @@ section,
 #topProductRatingRow,
 #topRatingCount,
 .detail-stock-indicator,
-.product-detail-info label {
-  font-size: 16px !important;
+.product-detail-info label,
+.product-detail-info p,
+.product-detail-info > div {
+  font-size: 17px !important;
   font-weight: 600 !important;
 }
