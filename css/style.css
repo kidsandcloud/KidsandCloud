@@ -8199,3 +8199,32 @@ body:not(.checkout-page) .product-price-wrap span,
 html {
   font-size: 17px !important;
 }
+
+/* Slightly Larger Product Card Text */
+.product-card .product-category,
+.product-card .product-cat {
+  font-size: 12.5px !important;
+}
+
+.product-card .product-title,
+.product-card h3 {
+  font-size: 18px !important;
+}
+
+.product-card .review-count,
+.product-card .product-rating {
+  font-size: 13.5px !important;
+}
+
+.product-card .weight-pill,
+.product-card .size-pill {
+  font-size: 13px !important;
+}
+
+.product-card .product-price {
+  font-size: 20px !important;
+}
+
+.product-card .product-mrp {
+  font-size: 14px !important;
+}
