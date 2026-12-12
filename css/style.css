@@ -8204,6 +8204,11 @@ body:not(.checkout-page) .hero-subtitle {
   box-shadow: none !important;
 }
 
+#pane-prepaid > div,
+.checkout-page .razorpay-box {
+  padding: 12px 14px !important;
+}
+
 .checkout-page #placeOrderBtn,
 .checkout-page .btn-pay-razorpay {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
