@@ -277,6 +277,17 @@ function renderProductDetail(prod) {
             <span>Buy Now</span>
           </button>
         </div>
+
+        <div style="border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: -12px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 14px; font-weight: 600; color: #111827;">Guaranteed safe checkout:</span>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #1a1f71; background: #fff; font-family: 'Inter', sans-serif !important;">VISA</span>
+            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #eb001b; background: #fff; font-family: 'Inter', sans-serif !important;">Mastercard</span>
+            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #fff; background: #006fcf; font-family: 'Inter', sans-serif !important;">AMEX</span>
+            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #0f172a; background: #fff; font-family: 'Inter', sans-serif !important;">UPI</span>
+            <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #003087; background: #fff; font-family: 'Inter', sans-serif !important;">RuPay</span>
+          </div>
+        </div>
       </div>
     </div>
   `;
