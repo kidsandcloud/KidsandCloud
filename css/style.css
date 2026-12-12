@@ -8228,3 +8228,11 @@ html {
 .product-card .product-mrp {
   font-size: 14px !important;
 }
+
+/* Slightly Larger Footer Text */
+.site-footer p,
+.site-footer a,
+.site-footer li,
+.site-footer span {
+  font-size: 16px !important;
+}
