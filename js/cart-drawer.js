@@ -247,22 +247,22 @@
         : '';
 
       return `
-        <div class="cart-drawer-item">
-          <img src="${imgSrc}" alt="${item.name || 'Product'}" class="cart-drawer-item-img" onerror="this.onerror=null; this.src='/assets/images/kidsandcloud-logo.png';">
-          <div class="cart-drawer-item-info">
-            <h4 class="cart-drawer-item-title">${item.name || 'Baby & Mother Wear'}</h4>
-            ${weightLabel ? `<span class="cart-drawer-item-variant">${weightLabel}</span>` : ''}
+        <div class="cart-drawer-item" style="align-items: flex-start; gap: 14px; padding: 16px 0; border-bottom: 1px solid #f1f5f9; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+          <img src="${imgSrc}" alt="${item.name || 'Product'}" class="cart-drawer-item-img" style="width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid #f1f5f9;" onerror="this.onerror=null; this.src='/assets/images/kidsandcloud-logo.png';">
+          <div class="cart-drawer-item-info" style="flex: 1; min-width: 0;">
+            <h4 class="cart-drawer-item-title" style="font-family: 'Inter', sans-serif !important; font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0 0 3px;">${item.name || 'Baby & Mother Wear'}</h4>
+            ${weightLabel ? `<span class="cart-drawer-item-variant" style="font-family: 'Inter', sans-serif !important; font-size: 13px; color: #64748b; display: block; margin-bottom: 4px; background: none; border: none; padding: 0;">${weightLabel}</span>` : ''}
             ${comboVarieties}
-            <div class="cart-drawer-item-price">₹${itemTotal}</div>
-            <div class="cart-drawer-qty-row">
-              <button type="button" class="cart-drawer-qty-btn" onclick="updateDrawerItemQty(${idx}, -1)" aria-label="Decrease quantity">−</button>
-              <span class="cart-drawer-qty-val">${itemQty}</span>
-              <button type="button" class="cart-drawer-qty-btn" onclick="updateDrawerItemQty(${idx}, 1)" aria-label="Increase quantity">+</button>
+            <div class="cart-drawer-item-price" style="font-family: 'Inter', sans-serif !important; font-size: 15px; font-weight: 700; color: #111827; margin-bottom: 10px;">₹${itemTotal}</div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div class="cart-drawer-qty-row" style="display: inline-flex; align-items: center; background: #f1f5f9; border-radius: 8px; padding: 3px 6px; gap: 10px; border: none;">
+                <button type="button" class="cart-drawer-qty-btn" onclick="updateDrawerItemQty(${idx}, -1)" aria-label="Decrease quantity" style="border: none; background: transparent; font-size: 16px; font-weight: 700; color: #0f172a; cursor: pointer; padding: 2px 6px;">−</button>
+                <span class="cart-drawer-qty-val" style="font-family: 'Inter', sans-serif !important; font-size: 13.5px; font-weight: 700; color: #0f172a; min-width: 14px; text-align: center;">${itemQty}</span>
+                <button type="button" class="cart-drawer-qty-btn" onclick="updateDrawerItemQty(${idx}, 1)" aria-label="Increase quantity" style="border: none; background: transparent; font-size: 16px; font-weight: 700; color: #0f172a; cursor: pointer; padding: 2px 6px;">+</button>
+              </div>
+              <button type="button" onclick="removeDrawerItem(${idx})" style="border: none; background: transparent; color: #475569; font-family: 'Inter', sans-serif !important; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 0;">Remove</button>
             </div>
           </div>
-          <button type="button" class="cart-drawer-item-remove" onclick="removeDrawerItem(${idx})" title="Remove item" aria-label="Remove item">
-            ✕
-          </button>
         </div>
       `;
     }).join('');
