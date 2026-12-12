@@ -8096,3 +8096,21 @@ body:not(.checkout-page) .hero-subtitle {
   padding-top: 12px !important;
   margin-top: 8px !important;
 }
+
+/* Global Cormorant Garamond Font Across Website (Excluding Checkout) */
+body:not(.checkout-page),
+body:not(.checkout-page) h1,
+body:not(.checkout-page) h2,
+body:not(.checkout-page) h3,
+body:not(.checkout-page) h4,
+body:not(.checkout-page) h5,
+body:not(.checkout-page) h6,
+body:not(.checkout-page) p,
+body:not(.checkout-page) a,
+body:not(.checkout-page) button,
+body:not(.checkout-page) input,
+body:not(.checkout-page) select,
+body:not(.checkout-page) textarea,
+body:not(.checkout-page) span:not(.star):not(.stars) {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+}
