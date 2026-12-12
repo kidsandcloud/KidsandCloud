@@ -8129,3 +8129,18 @@ body:not(.checkout-page) span:not(.star):not(.stars) {
 .home-shopify-trust-section p {
   font-weight: 600 !important;
 }
+
+/* Keep All Prices in Clean Sans-Serif Font */
+.product-price,
+.product-mrp,
+.price,
+.mrp,
+.detail-price,
+.detail-mrp,
+.cart-item-price,
+.price-row,
+.price-row *,
+.product-price-wrap,
+.product-price-wrap * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
