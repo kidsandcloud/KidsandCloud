@@ -8160,7 +8160,10 @@ body:not(.checkout-page) .product-price-wrap span,
 
 /* Editorial Clothing-Brand Product Detail Page */
 .product-detail-card,
-.detail-layout-card {
+.detail-layout-card,
+#productDetailContainer > div,
+.product-detail-wrap,
+.product-detail-grid {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
