@@ -8209,6 +8209,14 @@ body:not(.checkout-page) .hero-subtitle {
   padding: 12px 14px !important;
 }
 
+/* Force Normal Sans-Serif Font on Admin Page */
+html body.admin-page,
+html body.admin-page *,
+html body:has(.admin-header),
+html body:has(.admin-header) * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
 .checkout-page #placeOrderBtn,
 .checkout-page .btn-pay-razorpay {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
