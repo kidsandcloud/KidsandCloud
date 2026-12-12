@@ -8120,3 +8120,12 @@ body:not(.checkout-page) span:not(.star):not(.stars) {
   font-weight: 700 !important;
   font-size: 17px !important;
 }
+
+.site-footer,
+.site-footer p,
+.site-footer a,
+.site-footer span,
+.home-shopify-trust-section,
+.home-shopify-trust-section p {
+  font-weight: 600 !important;
+}
