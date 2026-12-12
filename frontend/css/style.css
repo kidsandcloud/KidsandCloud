@@ -8108,9 +8108,6 @@ body:not(.checkout-page) h6,
 body:not(.checkout-page) p,
 body:not(.checkout-page) a,
 body:not(.checkout-page) button,
-body:not(.checkout-page) input,
-body:not(.checkout-page) select,
-body:not(.checkout-page) textarea,
 body:not(.checkout-page) span:not(.star):not(.stars) {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
 }
@@ -8144,6 +8141,15 @@ body:not(.checkout-page) .cart-item-price,
 body:not(.checkout-page) .price-row,
 body:not(.checkout-page) .price-row span,
 body:not(.checkout-page) .product-price-wrap,
-body:not(.checkout-page) .product-price-wrap span {
+body:not(.checkout-page) .product-price-wrap span,
+#checkoutSummaryHeaderTotal,
+#shippingMethodProduct,
+#shippingMethodShipping,
+#shippingMethodTotal,
+#checkoutSubtotal,
+#checkoutDelivery,
+#checkoutGrandTotal,
+#checkoutSummaryItems,
+#checkoutSummaryItems * {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
