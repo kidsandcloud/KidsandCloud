@@ -8194,3 +8194,8 @@ body:not(.checkout-page) .product-price-wrap span,
   font-size: 16px !important;
   color: #0f172a !important;
 }
+
+/* Global +1px base text size */
+html {
+  font-size: 17px !important;
+}
