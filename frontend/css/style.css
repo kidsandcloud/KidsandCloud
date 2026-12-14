@@ -8501,8 +8501,8 @@ html body .site-footer h3, html body .site-footer h4 { font-size: 12.5px !import
 .product-detail-info label,
 .product-detail-info p,
 .product-detail-info > div {
-  font-size: 13.5px !important;
-  font-weight: 500 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
 }
 .btn, button { font-weight: 600 !important; }
 .price-current, .product-price, #detailPriceDisplay, #checkoutGrandTotal { font-weight: 700 !important; }

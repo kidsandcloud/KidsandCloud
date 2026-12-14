@@ -222,7 +222,7 @@ function renderProductDetail(prod) {
 
         ${prod.description ? `<p class="detail-desc" style="margin: 6px 0 8px;">${prod.description}</p>` : ''}
 
-        <div style="margin: 4px 0 18px; font-size: 17px; font-weight: 600; line-height: 1.65; color: #0f172a;">
+        <div style="margin: 4px 0 18px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #334155;">
           ${(escapeHtml(prod.ingredients || '100% Pure organic cotton and skin-friendly baby-safe fabric with zero harmful chemicals.')).replace(/\n/g, '<br>')}
         </div>
 
