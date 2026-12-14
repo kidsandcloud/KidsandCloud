@@ -192,7 +192,7 @@ function renderProductDetail(prod) {
   } catch (e) {}
   const allGalleryImgs = (prodImg ? [prodImg] : []).concat(extraGallery.filter(u => u && u !== prodImg));
   const galleryThumbsHtml = allGalleryImgs.length > 1
-    ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">${allGalleryImgs.map((u, idx) => `<img src="${u}" onclick="var m=document.getElementById('detailMainImg');if(m)m.src='${u}';" style="width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid ${idx===0?'#0f172a':'#e5e7eb'};cursor:pointer;" alt="Thumbnail">`).join('')}</div>`
+    ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">${allGalleryImgs.map((u, idx) => `<img class="kc-gallery-thumb" src="${u}" onclick="var m=document.getElementById('detailMainImg');if(m)m.src='${u}';" style="width:60px !important;height:60px !important;min-width:60px;max-width:60px;object-fit:cover;border-radius:8px;border:2px solid ${idx===0?'#0f172a':'#e5e7eb'};cursor:pointer;display:inline-block;" alt="Thumbnail">`).join('')}</div>`
     : '';
   const detailMediaHtml = prodImg
     ? `<div style="display:flex;flex-direction:column;width:100%;"><img id="detailMainImg" src="${prodImg}" alt="${prod.name}" class="detail-product-img" decoding="async" fetchpriority="high" style="width:100%;display:block;" onerror="this.onerror=null; this.src='assets/images/placeholder-baby.svg';">${galleryThumbsHtml}</div>`
