@@ -1966,8 +1966,9 @@ async function editProduct(productId) {
   }
 
   // Fill in Image & Extra Gallery Images
-  let existingGallery = Array.isArray(prod.images) ? prod.images.slice() : [];
-  if (!existingGallery.length) {
+  let existingGallery = Array.isArray(prod.images) ? prod.images.slice() : null;
+  if (!existingGallery) {
+    existingGallery = [];
     try {
       const savedGal = JSON.parse(localStorage.getItem('kc_product_gallery_' + prod.id) || '[]');
       if (Array.isArray(savedGal) && savedGal.length) existingGallery = savedGal;

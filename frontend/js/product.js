@@ -185,14 +185,17 @@ function renderProductDetail(prod) {
   if (!container) return;
 
   const prodImg = prod.image || prod.imageUrl;
-  let extraGallery = Array.isArray(prod.images) ? prod.images.slice() : [];
-  try {
-    const savedGal = JSON.parse(localStorage.getItem('kc_product_gallery_' + prod.id) || '[]');
-    if (Array.isArray(savedGal) && savedGal.length) extraGallery = savedGal;
-  } catch (e) {}
+  let extraGallery = Array.isArray(prod.images) ? prod.images.slice() : null;
+  if (!extraGallery) {
+    extraGallery = [];
+    try {
+      const savedGal = JSON.parse(localStorage.getItem('kc_product_gallery_' + prod.id) || '[]');
+      if (Array.isArray(savedGal) && savedGal.length) extraGallery = savedGal;
+    } catch (e) {}
+  }
   const allGalleryImgs = (prodImg ? [prodImg] : []).concat(extraGallery.filter(u => u && u !== prodImg));
   const galleryThumbsHtml = allGalleryImgs.length > 1
-    ? `<div class="kc-gallery-thumbs" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;width:100%;max-width:450px;">${allGalleryImgs.map((u, idx) => `<img class="kc-gallery-thumb" src="${u}" onclick="var m=document.getElementById('detailMainImg');if(m)m.src='${u}';document.querySelectorAll('.kc-gallery-thumb').forEach(function(t){t.style.borderColor='#e5e7eb';});this.style.borderColor='#0f172a';" style="width:64px !important;height:80px !important;min-width:64px;max-width:64px;object-fit:cover;object-position:center top;border-radius:8px;border:2px solid ${idx===0?'#0f172a':'#e5e7eb'};cursor:pointer;display:inline-block;" alt="Thumbnail ${idx+1}">`).join('')}</div>`
+    ? `<div class="kc-gallery-thumbs" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;width:100%;max-width:450px;">${allGalleryImgs.map((u, idx) => `<img class="kc-gallery-thumb" src="${u}" onclick="var m=document.getElementById('detailMainImg');if(m)m.src=this.src;document.querySelectorAll('.kc-gallery-thumb').forEach(function(t){t.style.borderColor='#e5e7eb';});this.style.borderColor='#0f172a';" style="width:64px !important;height:80px !important;min-width:64px;max-width:64px;object-fit:cover;object-position:center top;border-radius:8px;border:2px solid ${idx===0?'#0f172a':'#e5e7eb'};cursor:pointer;display:inline-block;" alt="Thumbnail ${idx+1}">`).join('')}</div>`
     : '';
   const detailMediaHtml = prodImg
     ? `<img id="detailMainImg" src="${prodImg}" alt="${prod.name}" class="detail-product-img" decoding="async" fetchpriority="high" style="width:100%;display:block;" onerror="this.onerror=null; this.src='assets/images/placeholder-baby.svg';">`
