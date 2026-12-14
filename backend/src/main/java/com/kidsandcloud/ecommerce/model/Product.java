@@ -20,6 +20,7 @@ public class Product {
     private String badge;
     private String emoji;
     private String image;
+    private List<String> images;
     private String description;
     private String ingredients;
     private int stock;
@@ -92,6 +93,9 @@ public class Product {
 
     public String getImage() { return image; }
     public void setImage(String image) { this.image = image; }
+
+    public List<String> getImages() { return images; }
+    public void setImages(List<String> images) { this.images = images; }
 
     @JsonIgnore
     public String getImageUrl() { return image; }
