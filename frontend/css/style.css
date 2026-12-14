@@ -8225,6 +8225,16 @@ html, body, body * {
   font-variant-numeric: lining-nums tabular-nums !important;
 }
 
+/* Slightly Larger Category Cards */
+#homeCategoriesGrid .category-card {
+  min-width: 155px !important;
+}
+
+#homeCategoriesGrid .category-card img,
+#homeCategoriesGrid .category-img-wrap {
+  height: 195px !important;
+}
+
 .checkout-page #placeOrderBtn,
 .checkout-page .btn-pay-razorpay {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
