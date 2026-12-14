@@ -854,7 +854,7 @@
                     reader.onload = function(e) {
                       var imgEl = new Image();
                       imgEl.onload = function() {
-                        var maxDim = 1000;
+                        var maxDim = 800;
                         var w = imgEl.width, h = imgEl.height;
                         if (w > maxDim || h > maxDim) {
                           if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
@@ -863,7 +863,18 @@
                         var canvas = document.createElement('canvas');
                         canvas.width = w; canvas.height = h;
                         canvas.getContext('2d').drawImage(imgEl, 0, 0, w, h);
-                        var compressed = canvas.toDataURL('image/jpeg', 0.82);
+                        var quality = 0.78;
+                        var compressed = canvas.toDataURL('image/jpeg', quality);
+                        while (compressed.length > 100 * 1024 && quality > 0.25) {
+                          quality -= 0.1;
+                          compressed = canvas.toDataURL('image/jpeg', quality);
+                        }
+                        if (compressed.length > 100 * 1024) {
+                          canvas.width = Math.round(w * 0.6);
+                          canvas.height = Math.round(h * 0.6);
+                          canvas.getContext('2d').drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+                          compressed = canvas.toDataURL('image/jpeg', 0.6);
+                        }
                         window._kcPendingGallery.push(compressed);
                         if (row) {
                           var thumb = document.createElement('img');
