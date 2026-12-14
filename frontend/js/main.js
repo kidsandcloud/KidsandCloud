@@ -1204,7 +1204,7 @@ window.renderShoppableReels = function () {
       var cleanIg = url.split('?')[0].replace(/\/$/, '') + '/embed';
       mediaHtml = '<iframe loading="lazy" src="' + cleanIg + '" allowtransparency="true" allowfullscreen></iframe>';
     } else {
-      mediaHtml = '<video id="kcReelVid_' + idx + '" src="' + url + '" preload="metadata" autoplay muted loop playsinline></video>' +
+      mediaHtml = '<video id="kcReelVid_' + idx + '" src="' + url + '" preload="metadata" autoplay muted loop playsinline onclick="this.muted=!this.muted; var b=this.nextElementSibling; if(b)b.textContent=this.muted?\'🔇\':\'🔊\';" style="cursor:pointer;"></video>' +
         '<button type="button" class="kc-reel-mute-btn" onclick="var v=document.getElementById(\'kcReelVid_' + idx + '\'); if(v){v.muted=!v.muted; this.textContent=v.muted?\'🔇\':\'🔊\';}" aria-label="Toggle sound">🔇</button>';
     }
     var allProds = (window.AppState && window.AppState.products) || window.allProducts || [];
@@ -1227,6 +1227,22 @@ window.renderShoppableReels = function () {
     ) : '';
     return '<div class="kc-reel-card"><div class="kc-reel-media-wrap">' + mediaHtml + prodBar + '</div></div>';
     }).join('');
+    if (reels.length > 3) {
+      if (window._kcReelsAutoTimer) clearInterval(window._kcReelsAutoTimer);
+      var paused = false;
+      track.onmouseenter = function () { paused = true; };
+      track.onmouseleave = function () { paused = false; };
+      track.ontouchstart = function () { paused = true; };
+      track.ontouchend = function () { setTimeout(function () { paused = false; }, 3000); };
+      window._kcReelsAutoTimer = setInterval(function () {
+        if (paused) return;
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: 276, behavior: 'smooth' });
+        }
+      }, 4000);
+    }
   }
   fetch('/api/reels').then(function (r) { return r.json(); }).then(drawReels).catch(function () {
     try { drawReels(JSON.parse(localStorage.getItem('kc_shoppable_reels') || '[]')); } catch (e) {}
