@@ -303,6 +303,15 @@ function renderProductDetail(prod) {
   `;
 
   // Combo selection is already triggered in renderProductDetail(prod)
+  try {
+    if (window.innerWidth <= 768) {
+      var bc = container.querySelector('.breadcrumb');
+      if (bc && container.firstElementChild) {
+        bc.style.marginBottom = '10px';
+        container.insertBefore(bc, container.firstElementChild);
+      }
+    }
+  } catch (e) {}
 }
 
 function toggleIngredientsAccordion() {
@@ -811,6 +820,15 @@ function renderReviewsSummaryCard(prod, reviews) {
   `;
 
   // Combo selection is already triggered in renderProductDetail(prod)
+  try {
+    if (window.innerWidth <= 768) {
+      var bc = container.querySelector('.breadcrumb');
+      if (bc && container.firstElementChild) {
+        bc.style.marginBottom = '10px';
+        container.insertBefore(bc, container.firstElementChild);
+      }
+    }
+  } catch (e) {}
 }
 
 function renderWriteReviewContainer(prod) {
