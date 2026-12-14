@@ -8230,9 +8230,17 @@ html, body, body * {
   min-width: 155px !important;
 }
 
-#homeCategoriesGrid .category-card img,
 #homeCategoriesGrid .category-img-wrap {
   height: 195px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+#homeCategoriesGrid .category-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
 }
 
 .checkout-page #placeOrderBtn,
