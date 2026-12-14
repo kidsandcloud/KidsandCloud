@@ -303,15 +303,20 @@ function renderProductDetail(prod) {
   `;
 
   // Combo selection is already triggered in renderProductDetail(prod)
-  try {
-    if (window.innerWidth <= 768) {
-      var bc = container.querySelector('.breadcrumb');
-      if (bc && container.firstElementChild) {
-        bc.style.marginBottom = '10px';
-        container.insertBefore(bc, container.firstElementChild);
+  function syncMobileBreadcrumb() {
+    try {
+      var bc = document.querySelector('#productDetailContent .breadcrumb');
+      if (!bc || !container) return;
+      if (window.innerWidth <= 768) {
+        if (bc.parentElement !== container) {
+          bc.style.marginBottom = '10px';
+          container.insertBefore(bc, container.firstElementChild);
+        }
       }
-    }
-  } catch (e) {}
+    } catch (e) {}
+  }
+  syncMobileBreadcrumb();
+  window.addEventListener('resize', syncMobileBreadcrumb);
 }
 
 function toggleIngredientsAccordion() {
@@ -820,15 +825,20 @@ function renderReviewsSummaryCard(prod, reviews) {
   `;
 
   // Combo selection is already triggered in renderProductDetail(prod)
-  try {
-    if (window.innerWidth <= 768) {
-      var bc = container.querySelector('.breadcrumb');
-      if (bc && container.firstElementChild) {
-        bc.style.marginBottom = '10px';
-        container.insertBefore(bc, container.firstElementChild);
+  function syncMobileBreadcrumb() {
+    try {
+      var bc = document.querySelector('#productDetailContent .breadcrumb');
+      if (!bc || !container) return;
+      if (window.innerWidth <= 768) {
+        if (bc.parentElement !== container) {
+          bc.style.marginBottom = '10px';
+          container.insertBefore(bc, container.firstElementChild);
+        }
       }
-    }
-  } catch (e) {}
+    } catch (e) {}
+  }
+  syncMobileBreadcrumb();
+  window.addEventListener('resize', syncMobileBreadcrumb);
 }
 
 function renderWriteReviewContainer(prod) {
