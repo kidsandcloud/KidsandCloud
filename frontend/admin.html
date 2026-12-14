@@ -852,17 +852,31 @@
                   files.forEach(function(file) {
                     var reader = new FileReader();
                     reader.onload = function(e) {
-                      window._kcPendingGallery.push(e.target.result);
-                      if (row) {
-                        var img = document.createElement('img');
-                        img.src = e.target.result;
-                        img.style.cssText = 'width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;';
-                        row.appendChild(img);
-                      }
-                      var editId = (document.getElementById('editingProductId') && document.getElementById('editingProductId').value) || '';
-                      if (editId) {
-                        try { localStorage.setItem('kc_product_gallery_' + editId, JSON.stringify(window._kcPendingGallery)); } catch(err) {}
-                      }
+                      var imgEl = new Image();
+                      imgEl.onload = function() {
+                        var maxDim = 1000;
+                        var w = imgEl.width, h = imgEl.height;
+                        if (w > maxDim || h > maxDim) {
+                          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                          else { w = Math.round(w * maxDim / h); h = maxDim; }
+                        }
+                        var canvas = document.createElement('canvas');
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(imgEl, 0, 0, w, h);
+                        var compressed = canvas.toDataURL('image/jpeg', 0.82);
+                        window._kcPendingGallery.push(compressed);
+                        if (row) {
+                          var thumb = document.createElement('img');
+                          thumb.src = compressed;
+                          thumb.style.cssText = 'width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;';
+                          row.appendChild(thumb);
+                        }
+                        var editId = (document.getElementById('editingProductId') && document.getElementById('editingProductId').value) || '';
+                        if (editId) {
+                          try { localStorage.setItem('kc_product_gallery_' + editId, JSON.stringify(window._kcPendingGallery)); } catch(err) {}
+                        }
+                      };
+                      imgEl.src = e.target.result;
                     };
                     reader.readAsDataURL(file);
                   });
