@@ -1178,3 +1178,48 @@ function setupLazyImageObserver(container) {
     window.addEventListener('resize', updateOffset);
   }
 })();
+
+// Shoppable Video Reels Carousel (reads kc_shoppable_reels from localStorage)
+window.renderShoppableReels = function () {
+  var section = document.getElementById('kcReelsSection');
+  var track = document.getElementById('kcReelsTrack');
+  if (!section || !track) return;
+  var reels = [];
+  try { reels = JSON.parse(localStorage.getItem('kc_shoppable_reels') || '[]'); } catch (e) {}
+  if (!Array.isArray(reels) || reels.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = 'block';
+  track.innerHTML = reels.map(function (r, idx) {
+    var url = (r.videoUrl || '').trim();
+    var mediaHtml = '';
+    if (/youtube\.com|youtu\.be/i.test(url)) {
+      var ytId = '';
+      var m1 = url.match(/shorts\/([a-zA-Z0-9_-]+)/);
+      var m2 = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
+      var m3 = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+      ytId = (m1 && m1[1]) || (m2 && m2[1]) || (m3 && m3[1]) || '';
+      mediaHtml = '<iframe src="https://www.youtube.com/embed/' + ytId + '?autoplay=0&mute=1&loop=1&playlist=' + ytId + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    } else if (/instagram\.com\/(reel|p)\//i.test(url)) {
+      var cleanIg = url.split('?')[0].replace(/\/$/, '') + '/embed';
+      mediaHtml = '<iframe src="' + cleanIg + '" allowtransparency="true" allowfullscreen></iframe>';
+    } else {
+      mediaHtml = '<video id="kcReelVid_' + idx + '" src="' + url + '" autoplay muted loop playsinline></video>' +
+        '<button type="button" class="kc-reel-mute-btn" onclick="var v=document.getElementById(\'kcReelVid_' + idx + '\'); if(v){v.muted=!v.muted; this.textContent=v.muted?\'🔇\':\'🔊\';}" aria-label="Toggle sound">🔇</button>';
+    }
+    var prodBar = r.productId ? (
+      '<div class="kc-reel-product-bar">' +
+        '<div class="kc-reel-prod-info">' +
+          '<div class="kc-reel-prod-price">₹' + (r.productPrice || '0') + '</div>' +
+          '<div class="kc-reel-prod-name">' + (r.productName || 'Shop Now') + '</div>' +
+        '</div>' +
+        '<button type="button" class="kc-reel-add-btn" onclick="if(window.quickAddToCart){quickAddToCart(\'' + r.productId + '\', event);}">Add to Cart</button>' +
+      '</div>'
+    ) : '';
+    return '<div class="kc-reel-card"><div class="kc-reel-media-wrap">' + mediaHtml + '</div>' + prodBar + '</div>';
+  }).join('');
+};
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.renderShoppableReels) window.renderShoppableReels();
+});
