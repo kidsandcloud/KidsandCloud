@@ -8210,6 +8210,15 @@ body:not(.checkout-page) .hero-subtitle {
   padding: 12px 14px !important;
 }
 
+#checkoutSummaryCol,
+#checkoutSummaryCol * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+#checkoutShippingZoneBanner {
+  display: none !important;
+}
+
 /* Force Normal Sans-Serif Font on Admin Page */
 html body.admin-page,
 html body.admin-page *,
