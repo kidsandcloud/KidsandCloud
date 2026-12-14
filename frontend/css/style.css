@@ -8416,6 +8416,15 @@ body:not(.checkout-page) .product-price-wrap span,
   border-radius: 12px !important;
 }
 
+@media (min-width: 769px) {
+  .detail-product-img,
+  #detailMainImg {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
+
 .detail-weight-pill,
 .weight-option-btn {
   border-radius: 999px !important;
