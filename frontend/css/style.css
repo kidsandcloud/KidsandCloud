@@ -8219,6 +8219,11 @@ html body:has(.admin-sidebar) * {
   font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
 
+/* Uniform Lining Numerals (1234567890) Across Entire Website */
+html, body, body * {
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
 .checkout-page #placeOrderBtn,
 .checkout-page .btn-pay-razorpay {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
