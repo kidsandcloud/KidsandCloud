@@ -7958,7 +7958,7 @@ main,
   width: 100% !important;
   background: #ffffff !important;
   border-radius: 0 !important;
-  padding: 40px 24px 36px !important;
+  padding: 24px 16px 20px !important;
   box-shadow: none !important;
   position: relative !important;
 }
@@ -7967,7 +7967,7 @@ main,
   justify-content: center !important;
   text-align: center !important;
   position: relative !important;
-  margin-bottom: 28px !important;
+  margin-bottom: 16px !important;
 }
 
 .inaiyan-reviews-block .inaiyan-reviews-heading::after {
@@ -7990,9 +7990,9 @@ main,
 .inaiyan-reviews-block .review-carousel-card {
   background: #ffffff !important;
   border: 1px solid #eef2f6 !important;
-  border-radius: 14px !important;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06) !important;
-  padding: 24px 20px 20px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05) !important;
+  padding: 16px 14px !important;
   text-align: center !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
