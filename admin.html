@@ -3270,17 +3270,25 @@
         <button type="button" onclick="document.getElementById('kcAdminReelsModal').style.display='none';" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
       </div>
       <input type="text" id="kcReelUrlInput" placeholder="Video URL (.mp4, YouTube Shorts, or Instagram Reel)" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:8px; margin-bottom:10px; box-sizing:border-box;">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-        <input type="text" id="kcReelProdName" placeholder="Product Name (optional)" style="padding:10px; border:1px solid #d1d5db; border-radius:8px; box-sizing:border-box;">
-        <input type="number" id="kcReelProdPrice" placeholder="Price ₹ (optional)" style="padding:10px; border:1px solid #d1d5db; border-radius:8px; box-sizing:border-box;">
-      </div>
-      <input type="text" id="kcReelProdId" placeholder="Product ID (optional, for Add to Cart)" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:8px; margin-bottom:12px; box-sizing:border-box;">
+      <select id="kcReelProductSelect" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:8px; margin-bottom:12px; box-sizing:border-box; background:#fff;">
+        <option value="">-- Select Product (Auto-fills Name, Price &amp; Image) --</option>
+      </select>
       <button type="button" onclick="window.addAdminReel();" style="width:100%; background:#0f172a; color:#fff; border:none; border-radius:8px; padding:10px; font-weight:700; cursor:pointer; margin-bottom:16px;">+ Add Video Reel</button>
       <div id="kcAdminReelsList"></div>
     </div>
   </div>
   <script>
     window.renderAdminReelsList = function() {
+      var sel = document.getElementById('kcReelProductSelect');
+      if (sel) {
+        var prods = (window.AdminState && window.AdminState.products) || window.allProducts || [];
+        var opts = '<option value="">-- Select Product (Auto-fills Name, Price & Image) --</option>';
+        prods.forEach(function(p) {
+          var price = (p.sizes && p.sizes[0] && p.sizes[0].price) || (p.weights && p.weights[0] && p.weights[0].price) || p.price || 0;
+          opts += '<option value="' + p.id + '" data-name="' + (p.name || '').replace(/"/g, '&quot;') + '" data-price="' + price + '" data-img="' + (p.image || p.imageUrl || '') + '">' + (p.name || 'Product') + ' (₹' + price + ')</option>';
+        });
+        sel.innerHTML = opts;
+      }
       var list = document.getElementById('kcAdminReelsList');
       if (!list) return;
       var reels = [];
@@ -3295,16 +3303,20 @@
     window.addAdminReel = function() {
       var url = (document.getElementById('kcReelUrlInput').value || '').trim();
       if (!url) { alert('Please enter a Video URL'); return; }
+      var sel = document.getElementById('kcReelProductSelect');
+      var opt = sel && sel.options[sel.selectedIndex];
       var reels = [];
       try { reels = JSON.parse(localStorage.getItem('kc_shoppable_reels') || '[]'); } catch(e) {}
       reels.push({
         videoUrl: url,
-        productName: (document.getElementById('kcReelProdName').value || '').trim(),
-        productPrice: (document.getElementById('kcReelProdPrice').value || '').trim(),
-        productId: (document.getElementById('kcReelProdId').value || '').trim()
+        productId: (sel && sel.value) || '',
+        productName: (opt && opt.getAttribute('data-name')) || '',
+        productPrice: (opt && opt.getAttribute('data-price')) || '',
+        productImage: (opt && opt.getAttribute('data-img')) || ''
       });
       localStorage.setItem('kc_shoppable_reels', JSON.stringify(reels));
       document.getElementById('kcReelUrlInput').value = '';
+      if (sel) sel.value = '';
       window.renderAdminReelsList();
     };
     window.deleteAdminReel = function(idx) {

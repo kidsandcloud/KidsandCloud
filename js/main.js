@@ -1211,18 +1211,22 @@ window.renderShoppableReels = function () {
     var allProds = (window.AppState && window.AppState.products) || window.allProducts || [];
     var matchedProd = r.productId ? allProds.find(function (p) { return String(p.id) === String(r.productId); }) : null;
     var prodImg = (matchedProd && (matchedProd.image || matchedProd.imageUrl)) || r.productImage || '';
-    var thumbHtml = prodImg ? '<img src="' + prodImg + '" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;flex-shrink:0;">' : '';
+    var thumbHtml = prodImg ? '<img src="' + prodImg + '" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;background:#fff;flex-shrink:0;">' : '';
+    var prodName = r.productName || (matchedProd && matchedProd.name) || 'Shop Now';
+    var prodPrice = r.productPrice || (matchedProd && matchedProd.price) || '0';
     var prodBar = r.productId ? (
-      '<div class="kc-reel-product-bar">' +
-        thumbHtml +
-        '<div class="kc-reel-prod-info">' +
-          '<div class="kc-reel-prod-price">₹' + (r.productPrice || (matchedProd && matchedProd.price) || '0') + '</div>' +
-          '<div class="kc-reel-prod-name">' + (r.productName || (matchedProd && matchedProd.name) || 'Shop Now') + '</div>' +
+      '<div style="position:absolute;bottom:10px;left:10px;right:10px;background:rgba(15,23,42,0.75);backdrop-filter:blur(8px);border-radius:12px;padding:10px;color:#fff;z-index:4;">' +
+        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">' +
+          thumbHtml +
+          '<div style="min-width:0;flex:1;">' +
+            '<div style="font-family:\'Inter\',sans-serif !important;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + prodName + '</div>' +
+            '<div style="font-family:\'Inter\',sans-serif !important;font-size:13px;font-weight:600;color:#e2e8f0;margin-top:2px;">₹' + prodPrice + '</div>' +
+          '</div>' +
         '</div>' +
-        '<button type="button" class="kc-reel-add-btn" onclick="if(window.quickAddToCart){quickAddToCart(\'' + r.productId + '\', event);}">Add to Cart</button>' +
+        '<a href="/product.html?id=' + r.productId + '" style="display:block;width:100%;text-align:center;background:#ffffff;color:#0f172a;border-radius:8px;padding:7px 10px;font-family:\'Inter\',sans-serif !important;font-size:13px;font-weight:700;text-decoration:none;box-sizing:border-box;">Shop Now</a>' +
       '</div>'
     ) : '';
-    return '<div class="kc-reel-card"><div class="kc-reel-media-wrap">' + mediaHtml + '</div>' + prodBar + '</div>';
+    return '<div class="kc-reel-card"><div class="kc-reel-media-wrap">' + mediaHtml + prodBar + '</div></div>';
   }).join('');
 };
 document.addEventListener('DOMContentLoaded', function () {
