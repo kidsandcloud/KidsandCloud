@@ -862,6 +862,11 @@
                       var editId = (document.getElementById('editingProductId') && document.getElementById('editingProductId').value) || '';
                       if (editId) {
                         try { localStorage.setItem('kc_product_gallery_' + editId, JSON.stringify(window._kcPendingGallery)); } catch(err) {}
+                        fetch('/api/product-gallery/' + encodeURIComponent(editId), {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify(window._kcPendingGallery)
+                        }).catch(function(){});
                       }
                     };
                     reader.readAsDataURL(file);

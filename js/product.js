@@ -195,7 +195,7 @@ function renderProductDetail(prod) {
     ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">${allGalleryImgs.map((u, idx) => `<img class="kc-gallery-thumb" src="${u}" onclick="var m=document.getElementById('detailMainImg');if(m)m.src='${u}';" style="width:60px !important;height:60px !important;min-width:60px;max-width:60px;object-fit:cover;border-radius:8px;border:2px solid ${idx===0?'#0f172a':'#e5e7eb'};cursor:pointer;display:inline-block;" alt="Thumbnail">`).join('')}</div>`
     : '';
   const detailMediaHtml = prodImg
-    ? `<div style="display:flex;flex-direction:column;width:100%;"><img id="detailMainImg" src="${prodImg}" alt="${prod.name}" class="detail-product-img" decoding="async" fetchpriority="high" style="width:100%;display:block;" onerror="this.onerror=null; this.src='assets/images/placeholder-baby.svg';">${galleryThumbsHtml}</div>`
+    ? `<div style="display:flex;flex-direction:column;width:100%;"><img id="detailMainImg" src="${prodImg}" alt="${prod.name}" class="detail-product-img" decoding="async" fetchpriority="high" style="width:100%;display:block;" onerror="this.onerror=null; this.src='assets/images/placeholder-baby.svg';"><div id="kcGalleryThumbsStrip" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;"></div></div>`
     : `<span>${(prod.emoji && prod.emoji !== '🥘' ? prod.emoji : '👶')}</span>`;
 
   container.innerHTML = `
@@ -326,6 +326,21 @@ function renderProductDetail(prod) {
   }
   syncMobileBreadcrumb();
   window.addEventListener('resize', syncMobileBreadcrumb);
+  try {
+    function renderGalleryStrip(extraArr) {
+      var strip = document.getElementById('kcGalleryThumbsStrip');
+      if (!strip) return;
+      var combined = (prodImg ? [prodImg] : []).concat((extraArr || []).filter(function(u){ return u && u !== prodImg; }));
+      if (combined.length <= 1) { strip.innerHTML = ''; return; }
+      strip.innerHTML = combined.map(function(u, idx) {
+        return '<img class="kc-gallery-thumb" src="' + u + '" onclick="var m=document.getElementById(\'detailMainImg\');if(m)m.src=\'' + u + '\';" style="width:60px !important;height:60px !important;min-width:60px;max-width:60px;object-fit:cover;border-radius:8px;border:2px solid ' + (idx===0?'#0f172a':'#e5e7eb') + ';cursor:pointer;display:inline-block;" alt="Thumbnail">';
+      }).join('');
+    }
+    fetch('/api/product-gallery/' + encodeURIComponent(prod.id))
+      .then(function(r){ return r.json(); })
+      .then(function(arr){ if (Array.isArray(arr) && arr.length) renderGalleryStrip(arr); else renderGalleryStrip(extraGallery); })
+      .catch(function(){ renderGalleryStrip(extraGallery); });
+  } catch (e) {}
 }
 
 function toggleIngredientsAccordion() {
@@ -848,6 +863,21 @@ function renderReviewsSummaryCard(prod, reviews) {
   }
   syncMobileBreadcrumb();
   window.addEventListener('resize', syncMobileBreadcrumb);
+  try {
+    function renderGalleryStrip(extraArr) {
+      var strip = document.getElementById('kcGalleryThumbsStrip');
+      if (!strip) return;
+      var combined = (prodImg ? [prodImg] : []).concat((extraArr || []).filter(function(u){ return u && u !== prodImg; }));
+      if (combined.length <= 1) { strip.innerHTML = ''; return; }
+      strip.innerHTML = combined.map(function(u, idx) {
+        return '<img class="kc-gallery-thumb" src="' + u + '" onclick="var m=document.getElementById(\'detailMainImg\');if(m)m.src=\'' + u + '\';" style="width:60px !important;height:60px !important;min-width:60px;max-width:60px;object-fit:cover;border-radius:8px;border:2px solid ' + (idx===0?'#0f172a':'#e5e7eb') + ';cursor:pointer;display:inline-block;" alt="Thumbnail">';
+      }).join('');
+    }
+    fetch('/api/product-gallery/' + encodeURIComponent(prod.id))
+      .then(function(r){ return r.json(); })
+      .then(function(arr){ if (Array.isArray(arr) && arr.length) renderGalleryStrip(arr); else renderGalleryStrip(extraGallery); })
+      .catch(function(){ renderGalleryStrip(extraGallery); });
+  } catch (e) {}
 }
 
 function renderWriteReviewContainer(prod) {
