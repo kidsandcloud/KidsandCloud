@@ -8504,6 +8504,13 @@ html body .site-footer h3, html body .site-footer h4 { font-size: 12.5px !import
   font-size: 13px !important;
   font-weight: 400 !important;
 }
+
+.detail-stock-indicator,
+.detail-stock-indicator span,
+#topProductRatingRow,
+#topRatingCount {
+  font-size: 12.5px !important;
+}
 .btn, button { font-weight: 600 !important; }
 .price-current, .product-price, #detailPriceDisplay, #checkoutGrandTotal { font-weight: 700 !important; }
 
