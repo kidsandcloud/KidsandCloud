@@ -1895,6 +1895,26 @@ async function editProduct(productId) {
     document.getElementById('newProdIngredients').value = prod.ingredients || '';
   }
 
+  // Fill in Extra Gallery Images
+  let existingGallery = Array.isArray(prod.images) ? prod.images.slice() : [];
+  if (!existingGallery.length) {
+    try {
+      const savedGal = JSON.parse(localStorage.getItem('kc_product_gallery_' + prod.id) || '[]');
+      if (Array.isArray(savedGal) && savedGal.length) existingGallery = savedGal;
+    } catch (e) {}
+  }
+  window._kcPendingGallery = existingGallery.slice();
+  const galRow = document.getElementById('kcGalleryPreviewRow');
+  if (galRow) {
+    galRow.innerHTML = '';
+    existingGallery.forEach(src => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.style.cssText = 'width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;';
+      galRow.appendChild(img);
+    });
+  }
+
   // Fill in Image
   let curImg = prod.image || prod.imageUrl;
   if (!curImg && typeof IkDb !== 'undefined') {
