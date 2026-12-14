@@ -8420,13 +8420,14 @@ body:not(.checkout-page) .product-price-wrap span,
   .product-detail-media {
     height: auto !important;
     max-height: none !important;
-    max-width: 520px !important;
-    width: 100% !important;
+    max-width: 460px !important;
+    width: auto !important;
   }
   .detail-product-img,
   #detailMainImg {
     aspect-ratio: auto !important;
     height: auto !important;
+    width: 100% !important;
     max-height: none !important;
     object-fit: contain !important;
   }
