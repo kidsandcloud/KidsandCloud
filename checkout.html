@@ -389,8 +389,6 @@
                       .then(function(data) {
                         var po = data && data[0] && data[0].Status === 'Success' && data[0].PostOffice && data[0].PostOffice[0];
                         if (!po) return;
-                        var cityEl = document.getElementById('custCity');
-                        if (cityEl && po.District) cityEl.value = po.District;
                         if (po.State) selectStateByName(po.State);
                       })
                       .catch(function() {});
