@@ -8400,6 +8400,9 @@ body:not(.checkout-page) .product-price-wrap span,
   border: none !important;
   box-shadow: none !important;
   overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
 }
 
 .detail-weight-pill,
