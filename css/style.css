@@ -8114,6 +8114,17 @@ body:not(.checkout-page) .hero-subtitle {
   display: none !important;
 }
 
+.cart-drawer #cartDrawerSubtotal,
+.cart-drawer .cart-drawer-subtotal-val {
+  color: #111827 !important;
+}
+
+.cart-drawer .cart-drawer-checkout-btn,
+.cart-drawer .btn-checkout {
+  background: #111827 !important;
+  border-color: #111827 !important;
+}
+
 .cart-drawer .cart-item-price,
 .cart-drawer .cart-price {
   color: #111827 !important;
