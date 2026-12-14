@@ -8496,6 +8496,14 @@ html body footer p, html body footer a, html body footer li, html body footer sp
 html body .site-footer p, html body .site-footer a, html body .site-footer li, html body .site-footer span { font-size: 11px !important; font-weight: 400 !important; }
 html body footer h3, html body footer h4,
 html body .site-footer h3, html body .site-footer h4 { font-size: 12.5px !important; font-weight: 700 !important; }
+
+.detail-stock-indicator,
+.product-detail-info label,
+.product-detail-info p,
+.product-detail-info > div {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+}
 .btn, button { font-weight: 600 !important; }
 .price-current, .product-price, #detailPriceDisplay, #checkoutGrandTotal { font-weight: 700 !important; }
 
