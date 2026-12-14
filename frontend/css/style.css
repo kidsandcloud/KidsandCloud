@@ -2051,8 +2051,8 @@ h2.section-title {
 .detail-main-display {
   background: #fdfaf8;
   width: 100%;
+  max-width: 450px;
   aspect-ratio: 3 / 4 !important;
-  max-height: 540px;
   height: auto !important;
   border-radius: var(--radius-md);
   display: flex;
@@ -2072,8 +2072,8 @@ h2.section-title {
   height: 100% !important;
   max-width: 100% !important;
   max-height: 100% !important;
-  object-fit: cover !important;
-  object-position: center top !important;
+  object-fit: contain !important;
+  object-position: center !important;
   display: block !important;
   border-radius: var(--radius-md) !important;
   image-rendering: -webkit-optimize-contrast;
