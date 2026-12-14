@@ -3301,22 +3301,35 @@
       } catch(e) {}
       var list = document.getElementById('kcAdminReelsList');
       if (!list) return;
-      var reels = [];
-      try { reels = JSON.parse(localStorage.getItem('kc_shoppable_reels') || '[]'); } catch(e) {}
-      list.innerHTML = reels.length ? reels.map(function(r, i) {
-        return '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border:1px solid #e5e7eb; border-radius:8px; margin-bottom:8px; font-size:12.5px;">' +
-          '<div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:340px;"><strong>' + (r.productName || 'Reel #' + (i+1)) + '</strong> — ' + r.videoUrl + '</div>' +
-          '<button type="button" onclick="window.deleteAdminReel(' + i + ');" style="border:none; background:#fee2e2; color:#dc2626; border-radius:6px; padding:4px 8px; cursor:pointer; font-weight:700;">Delete</button>' +
-        '</div>';
-      }).join('') : '<p style="color:#64748b; font-size:13px; text-align:center;">No video reels added yet.</p>';
+      function drawList(reels) {
+        if (!Array.isArray(reels)) reels = [];
+        window._kcAdminReelsCache = reels;
+        try { localStorage.setItem('kc_shoppable_reels', JSON.stringify(reels)); } catch(e) {}
+        list.innerHTML = reels.length ? reels.map(function(r, i) {
+          return '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border:1px solid #e5e7eb; border-radius:8px; margin-bottom:8px; font-size:12.5px;">' +
+            '<div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:340px;"><strong>' + (r.productName || 'Reel #' + (i+1)) + '</strong> — ' + r.videoUrl + '</div>' +
+            '<button type="button" onclick="window.deleteAdminReel(' + i + ');" style="border:none; background:#fee2e2; color:#dc2626; border-radius:6px; padding:4px 8px; cursor:pointer; font-weight:700;">Delete</button>' +
+          '</div>';
+        }).join('') : '<p style="color:#64748b; font-size:13px; text-align:center;">No video reels added yet.</p>';
+      }
+      fetch('/api/reels').then(function(r){ return r.json(); }).then(drawList).catch(function() {
+        try { drawList(JSON.parse(localStorage.getItem('kc_shoppable_reels') || '[]')); } catch(e) { drawList([]); }
+      });
+    };
+    window.saveReelsToServer = function(reels) {
+      try { localStorage.setItem('kc_shoppable_reels', JSON.stringify(reels)); } catch(e) {}
+      fetch('/api/reels', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(reels)
+      }).then(function() { window.renderAdminReelsList(); }).catch(function() { window.renderAdminReelsList(); });
     };
     window.addAdminReel = function() {
       var url = (document.getElementById('kcReelUrlInput').value || '').trim();
       if (!url) { alert('Please enter a Video URL'); return; }
       var sel = document.getElementById('kcReelProductSelect');
       var opt = sel && sel.options[sel.selectedIndex];
-      var reels = [];
-      try { reels = JSON.parse(localStorage.getItem('kc_shoppable_reels') || '[]'); } catch(e) {}
+      var reels = Array.isArray(window._kcAdminReelsCache) ? window._kcAdminReelsCache.slice() : [];
       reels.push({
         videoUrl: url,
         productId: (sel && sel.value) || '',
@@ -3324,17 +3337,14 @@
         productPrice: (opt && opt.getAttribute('data-price')) || '',
         productImage: (opt && opt.getAttribute('data-img')) || ''
       });
-      localStorage.setItem('kc_shoppable_reels', JSON.stringify(reels));
       document.getElementById('kcReelUrlInput').value = '';
       if (sel) sel.value = '';
-      window.renderAdminReelsList();
+      window.saveReelsToServer(reels);
     };
     window.deleteAdminReel = function(idx) {
-      var reels = [];
-      try { reels = JSON.parse(localStorage.getItem('kc_shoppable_reels') || '[]'); } catch(e) {}
+      var reels = Array.isArray(window._kcAdminReelsCache) ? window._kcAdminReelsCache.slice() : [];
       reels.splice(idx, 1);
-      localStorage.setItem('kc_shoppable_reels', JSON.stringify(reels));
-      window.renderAdminReelsList();
+      window.saveReelsToServer(reels);
     };
   </script>
 </body>
