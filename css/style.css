@@ -8417,7 +8417,9 @@ section,
 
 body:not(.checkout-page) .product-card .product-price,
 body:not(.checkout-page) .product-card .product-price span,
-body:not(.checkout-page) .product-card .price-current {
+body:not(.checkout-page) .product-card .price-current,
+body:not(.checkout-page) .price-box,
+body:not(.checkout-page) .price-box .price-current {
   font-size: 20px !important;
   color: #111827 !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
@@ -8425,7 +8427,8 @@ body:not(.checkout-page) .product-card .price-current {
 
 body:not(.checkout-page) .product-card .product-mrp,
 body:not(.checkout-page) .product-card .product-mrp span,
-body:not(.checkout-page) .product-card .price-original {
+body:not(.checkout-page) .product-card .price-original,
+body:not(.checkout-page) .price-box .price-original {
   font-size: 14px !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
