@@ -8110,6 +8110,10 @@ body:not(.checkout-page) .hero-subtitle {
   box-shadow: -8px 0 32px rgba(15, 23, 42, 0.12) !important;
 }
 
+.cart-drawer-notice {
+  display: none !important;
+}
+
 .cart-drawer .cart-item-price,
 .cart-drawer .cart-price {
   color: #111827 !important;
