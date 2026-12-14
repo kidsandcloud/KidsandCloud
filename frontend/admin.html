@@ -859,7 +859,7 @@
                         img.style.cssText = 'width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;';
                         row.appendChild(img);
                       }
-                      var editId = (document.getElementById('editProdId') && document.getElementById('editProdId').value) || '';
+                      var editId = (document.getElementById('editingProductId') && document.getElementById('editingProductId').value) || '';
                       if (editId) {
                         try { localStorage.setItem('kc_product_gallery_' + editId, JSON.stringify(window._kcPendingGallery)); } catch(err) {}
                       }
