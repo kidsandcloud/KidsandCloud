@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -489,7 +489,7 @@
     <!-- ===================== ANNOUNCEMENT TOP BAR ===================== -->
     <!-- ===================== ANNOUNCEMENT TOP BAR ===================== -->
   <div class="top-announcement">
-    <span>Welcome to KidsandCloud: Use code <strong>KIDSANDCLOUD10</strong> for 10% OFF! Free shipping across India on orders above ₹799!</span>
+    <span>Welcome to KidsandCloud: Use code <strong>KIDSANDCLOUD10</strong> for 10% OFF! Free shipping across India on orders above â‚¹799!</span>
   </div>
   </div>
 
@@ -509,7 +509,7 @@
       </div>
 
       <a href="/" class="brand-logo" aria-label="KidsandCloud Home">
-        <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" style="height: 48px; width: auto; object-fit: contain;">
+        <img src="/assets/images/kidsandcloud-header-logo.jpg?v=1" alt="KidsandCloud" style="height: 48px; width: auto; object-fit: contain;">
       </a>
 
       <nav class="main-nav-bar">
@@ -555,9 +555,9 @@
   <aside id="mobileMenuDrawer" class="mobile-menu-drawer">
     <div class="mobile-drawer-header">
       <div class="brand-logo" style="gap: 6px;">
-        <img src="/assets/images/kidsandcloud-logo.png?v=5" alt="KidsandCloud" style="height: 42px; width: auto; max-width: 140px; object-fit: contain;">
+        <img src="/assets/images/kidsandcloud-header-logo.jpg?v=1" alt="KidsandCloud" style="height: 42px; width: auto; max-width: 140px; object-fit: contain;">
       </div>
-      <button class="mobile-drawer-close" onclick="toggleMobileMenu(false)" aria-label="Close Navigation">✕</button>
+      <button class="mobile-drawer-close" onclick="toggleMobileMenu(false)" aria-label="Close Navigation">âœ•</button>
     </div>
 
     <div class="mobile-drawer-content">
@@ -569,14 +569,14 @@
           <strong>Customer Login</strong>
           <small>Sign in to your account</small>
         </div>
-        <span class="drawer-login-arrow">›</span>
+        <span class="drawer-login-arrow">â€º</span>
       </a>
 
       <div class="mobile-drawer-section-title">Navigation</div>
       <ul class="mobile-nav-list">
         <li>
           <a href="/" class="mobile-nav-item" onclick="toggleMobileMenu(false);">
-            <span class="m-icon">🏠</span> <span>Home</span>
+            <span class="m-icon">ðŸ </span> <span>Home</span>
           </a>
         </li>
         <li>
@@ -587,7 +587,7 @@
         </li>
         <li>
           <a href="/track-order.html" class="mobile-nav-item active" onclick="toggleMobileMenu(false);">
-            <span class="m-icon">🚚</span> <span>Track Order</span>
+            <span class="m-icon">ðŸšš</span> <span>Track Order</span>
           </a>
         </li>
       </ul>
@@ -615,7 +615,7 @@
   <section class="track-hero">
     <div class="container">
       <span class="track-hero-tag">
-        🔍 Shipment &amp; Logistics Tracker
+        ðŸ” Shipment &amp; Logistics Tracker
       </span>
       <h1 style="text-transform: uppercase; letter-spacing: 0.03em;">TRACK YOUR ORDER STATUS</h1>
       <p>
@@ -634,13 +634,13 @@
           <h2 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0;">Look Up Your Order</h2>
           <p style="font-size: 13px; color: #64748b; margin: 4px 0 0;">Enter your Order ID and Registered Mobile Number to view live delivery status</p>
         </div>
-        <span class="read-only-badge">🔒 Secure Customer Verification</span>
+        <span class="read-only-badge">ðŸ”’ Secure Customer Verification</span>
       </div>
       <form id="trackOrderForm" onsubmit="handleTrackOrderSubmit(event)">
         <div class="track-grid-inputs" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px;">
           <div>
             <label for="orderSearchInput" style="display: block; font-weight: 700; color: #1e293b; font-size: 13.5px; margin-bottom: 6px;">
-              📦 Enter Your Order ID:
+              ðŸ“¦ Enter Your Order ID:
             </label>
             <input type="text" id="orderSearchInput" class="track-input" style="width: 100%; box-sizing: border-box;" placeholder="e.g. IK-2026-1002 (or ik-2026-1002)" required autocomplete="off">
             <span style="display: block; font-size: 11.5px; color: #64748b; margin-top: 4px;">Accepts caps or small letters (ik, IK, Ik, or #IK)</span>
@@ -648,7 +648,7 @@
 
           <div>
             <label for="orderPhoneInput" style="display: block; font-weight: 700; color: #1e293b; font-size: 13.5px; margin-bottom: 6px;">
-              📱 Registered Mobile Number:
+              ðŸ“± Registered Mobile Number:
             </label>
             <input type="tel" id="orderPhoneInput" class="track-input" style="width: 100%; box-sizing: border-box;" placeholder="e.g. 98765 43210 (or +91...)" required autocomplete="tel">
             <span style="display: block; font-size: 11.5px; color: #64748b; margin-top: 4px;">Accepts 10 digits, +91, 91, spaces or gaps</span>
@@ -656,7 +656,7 @@
         </div>
 
         <button type="submit" class="track-btn" id="trackSearchBtn" style="width: 100%; padding: 14px 24px; font-size: 15px; font-weight: 700;">
-          <span>🔎 Track Order Status</span>
+          <span>ðŸ”Ž Track Order Status</span>
         </button>
       </form>
     </div>
@@ -669,7 +669,7 @@
     <!-- Empty / Not Found / Mismatch State -->
     <div id="trackingNotFoundState"
       style="display: none; text-align: center; padding: 40px 20px; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 40px;">
-      <div id="trackingNotFoundIcon" style="font-size: 44px; margin-bottom: 12px;">🔎</div>
+      <div id="trackingNotFoundIcon" style="font-size: 44px; margin-bottom: 12px;">ðŸ”Ž</div>
       <h3 id="trackingNotFoundTitle" style="font-size: 19px; color: #1e293b; margin-bottom: 8px;">Order Not Found</h3>
       <p id="trackingNotFoundMsg" style="color: #64748b; max-width: 480px; margin: 0 auto 20px; font-size: 14px; line-height: 1.5;">
         We could not locate an order matching that ID. Please check the ID mentioned in your confirmation email or invoice.
@@ -716,10 +716,10 @@
         <div>
           <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Contact Us</h4>
           <div style="font-size: 13.5px; color: #475569; line-height: 1.8;">
-            <p style="margin: 0;">📞 <a href="tel:+919342730982" style="color: #0f172a; text-decoration: none; font-weight: 700;">+91 9342730982</a></p>
-            <p style="margin: 0;">💬 <a href="https://wa.me/919342730982" target="_blank" rel="noopener noreferrer" style="color: #15803d; text-decoration: none; font-weight: 600;">WhatsApp: +91 9342730982</a></p>
-            <p style="margin: 0;">✉️ <a href="mailto:kidsandcloud@gmail.com" style="color: #475569; text-decoration: none;">kidsandcloud@gmail.com</a></p>
-            <p style="margin: 0;">📍 265 Bharathiyar Street, Tiruppur Road, Kangeyam - 638701</p>
+            <p style="margin: 0;">ðŸ“ž <a href="tel:+919342730982" style="color: #0f172a; text-decoration: none; font-weight: 700;">+91 9342730982</a></p>
+            <p style="margin: 0;">ðŸ’¬ <a href="https://wa.me/919342730982" target="_blank" rel="noopener noreferrer" style="color: #15803d; text-decoration: none; font-weight: 600;">WhatsApp: +91 9342730982</a></p>
+            <p style="margin: 0;">âœ‰ï¸ <a href="mailto:kidsandcloud@gmail.com" style="color: #475569; text-decoration: none;">kidsandcloud@gmail.com</a></p>
+            <p style="margin: 0;">ðŸ“ 265 Bharathiyar Street, Tiruppur Road, Kangeyam - 638701</p>
           </div>
         </div>
       </div>
