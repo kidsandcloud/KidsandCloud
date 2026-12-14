@@ -1712,37 +1712,104 @@ function compressBase64Image(base64Str, maxWidth = 800, maxHeight = 800, quality
 }
 window.compressBase64Image = compressBase64Image;
 
-// Image File Selector & Smart Compressor
-function handleImageFileSelect(event, prefix) {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
+window._kcPendingGallery = window._kcPendingGallery || [];
+
+async function compressImageUnder100Kb(file) {
+  let quality = 0.80;
+  let maxDim = 800;
+  let compressed = await compressImageFile(file, maxDim, maxDim, quality);
+  while (compressed && compressed.length > 100 * 1024 && quality > 0.25) {
+    quality -= 0.12;
+    compressed = await compressImageFile(file, maxDim, maxDim, quality);
+  }
+  if (compressed && compressed.length > 100 * 1024) {
+    compressed = await compressImageFile(file, 550, 550, 0.55);
+  }
+  return compressed;
+}
+
+function renderKcProductThumbnails(prefix) {
+  const row = document.getElementById('kcGalleryPreviewRow');
+  const hiddenData = document.getElementById(`${prefix}ImageData`);
+  const preview = document.getElementById(`${prefix}ImagePreview`);
+  const nameEl = document.getElementById(`${prefix}ImageName`);
+  const wrapper = document.getElementById(`${prefix}ImagePreviewWrapper`);
+  const mainImg = hiddenData ? hiddenData.value.trim() : '';
+  const extra = Array.isArray(window._kcPendingGallery) ? window._kcPendingGallery.filter(Boolean) : [];
+  const allImgs = (mainImg ? [mainImg] : []).concat(extra.filter(u => u !== mainImg));
+
+  if (mainImg) {
+    if (preview) preview.src = mainImg;
+    if (wrapper) wrapper.style.display = 'flex';
+    if (nameEl) nameEl.textContent = allImgs.length > 1 ? `${allImgs.length} images selected` : 'Current Product Image';
+  } else {
+    if (preview) preview.src = '';
+    if (wrapper) wrapper.style.display = 'none';
+  }
+
+  if (!row) return;
+  row.innerHTML = '';
+  allImgs.forEach((src, idx) => {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:relative;width:60px;height:60px;border-radius:8px;overflow:hidden;border:2px solid ' + (idx === 0 ? '#2563eb' : '#cbd5e1') + ';flex-shrink:0;';
+    const img = document.createElement('img');
+    img.src = src;
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+    box.appendChild(img);
+    if (idx === 0) {
+      const badge = document.createElement('span');
+      badge.textContent = 'Main';
+      badge.style.cssText = 'position:absolute;left:2px;bottom:2px;background:#2563eb;color:#fff;font-size:9px;font-weight:700;padding:1px 4px;border-radius:4px;';
+      box.appendChild(badge);
+    }
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.textContent = '×';
+    rm.title = 'Remove image';
+    rm.style.cssText = 'position:absolute;top:2px;right:2px;width:18px;height:18px;border:none;border-radius:50%;background:rgba(15,23,42,0.75);color:#fff;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+    rm.onclick = function () {
+      if (idx === 0) {
+        const nextMain = extra.shift() || '';
+        if (hiddenData) hiddenData.value = nextMain;
+        window._kcPendingGallery = extra;
+      } else {
+        window._kcPendingGallery = extra.filter((_, i) => i !== (idx - 1));
+      }
+      renderKcProductThumbnails(prefix);
+    };
+    box.appendChild(rm);
+    row.appendChild(box);
+  });
+}
+
+// Image File Selector & Smart Compressor (supports single & multiple selection)
+async function handleImageFileSelect(event, prefix) {
+  const files = Array.from((event.target && event.target.files) || []);
+  if (!files.length) return;
 
   const preview = document.getElementById(`${prefix}ImagePreview`);
   const nameEl = document.getElementById(`${prefix}ImageName`);
   const wrapper = document.getElementById(`${prefix}ImagePreviewWrapper`);
   const hiddenData = document.getElementById(`${prefix}ImageData`);
+  if (nameEl) nameEl.textContent = `Optimizing ${files.length} image(s)...`;
+  if (wrapper) wrapper.style.display = 'flex';
 
-  // 1. Immediately read file and display preview so user gets instant visual feedback
-  const reader = new FileReader();
-  reader.onload = function (e) {
-    const rawDataUrl = e.target.result;
-    if (preview) preview.src = rawDataUrl;
-    if (nameEl) nameEl.textContent = file.name + ' (optimizing...)';
-    if (wrapper) wrapper.style.display = 'flex';
-    if (hiddenData) hiddenData.value = rawDataUrl; // Set immediately so form always has the chosen image
+  const compressedList = await Promise.all(files.map(f => compressImageUnder100Kb(f)));
+  const valid = compressedList.filter(Boolean);
+  if (!valid.length) return;
 
-    // 2. Compress image using Canvas in background to save upload bandwidth (~35-45KB)
-    compressImageFile(file, 800, 800, 0.80).then(compressed => {
-      if (compressed) {
-        if (hiddenData) hiddenData.value = compressed;
-        if (preview) preview.src = compressed;
-        if (nameEl) nameEl.textContent = file.name + ' (' + Math.round(compressed.length / 1024) + ' KB - optimized)';
-      }
-    }).catch(() => {
-      if (nameEl) nameEl.textContent = file.name;
-    });
-  };
-  reader.readAsDataURL(file);
+  const currentMain = hiddenData ? hiddenData.value.trim() : '';
+  if (valid.length > 1 || !currentMain) {
+    if (hiddenData) hiddenData.value = valid[0];
+    if (preview) preview.src = valid[0];
+    if (valid.length > 1) {
+      window._kcPendingGallery = valid.slice(1);
+    }
+  } else {
+    window._kcPendingGallery = (Array.isArray(window._kcPendingGallery) ? window._kcPendingGallery : []).concat(valid);
+  }
+  if (event.target) event.target.value = '';
+  renderKcProductThumbnails(prefix);
 }
 
 function removeSelectedImage(prefix) {
@@ -1751,6 +1818,9 @@ function removeSelectedImage(prefix) {
   document.getElementById(`${prefix}ImageData`).value = '';
   document.getElementById(`${prefix}ImagePreview`).src = '';
   document.getElementById(`${prefix}ImagePreviewWrapper`).style.display = 'none';
+  window._kcPendingGallery = [];
+  const row = document.getElementById('kcGalleryPreviewRow');
+  if (row) row.innerHTML = '';
 }
 
 // Dynamic Variants Builder
@@ -1895,7 +1965,7 @@ async function editProduct(productId) {
     document.getElementById('newProdIngredients').value = prod.ingredients || '';
   }
 
-  // Fill in Extra Gallery Images
+  // Fill in Image & Extra Gallery Images
   let existingGallery = Array.isArray(prod.images) ? prod.images.slice() : [];
   if (!existingGallery.length) {
     try {
@@ -1903,19 +1973,7 @@ async function editProduct(productId) {
       if (Array.isArray(savedGal) && savedGal.length) existingGallery = savedGal;
     } catch (e) {}
   }
-  window._kcPendingGallery = existingGallery.slice();
-  const galRow = document.getElementById('kcGalleryPreviewRow');
-  if (galRow) {
-    galRow.innerHTML = '';
-    existingGallery.forEach(src => {
-      const img = document.createElement('img');
-      img.src = src;
-      img.style.cssText = 'width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;';
-      galRow.appendChild(img);
-    });
-  }
 
-  // Fill in Image
   let curImg = prod.image || prod.imageUrl;
   if (!curImg && typeof IkDb !== 'undefined') {
     try {
@@ -1929,9 +1987,8 @@ async function editProduct(productId) {
   }
   if (curImg) {
     document.getElementById('newProdImageData').value = curImg;
-    document.getElementById('newProdImagePreview').src = curImg;
-    document.getElementById('newProdImageName').textContent = 'Current Product Image';
-    document.getElementById('newProdImagePreviewWrapper').style.display = 'flex';
+    window._kcPendingGallery = existingGallery.slice();
+    renderKcProductThumbnails('newProd');
   } else {
     removeSelectedImage('newProd');
   }
@@ -2063,9 +2120,7 @@ async function handleAddProductForm(event) {
     emoji,
     image: image || null,
     imageUrl: image || null,
-    images: (Array.isArray(window._kcPendingGallery) && window._kcPendingGallery.length)
-      ? window._kcPendingGallery.slice()
-      : (existing && Array.isArray(existing.images) ? existing.images.slice() : undefined),
+    images: Array.isArray(window._kcPendingGallery) ? window._kcPendingGallery.slice() : [],
     weights: sizes,  // backward compatibility key
     sizes,
     rating: existing ? (existing.rating !== undefined ? existing.rating : 0) : 0,

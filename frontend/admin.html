@@ -817,15 +817,15 @@
 
             <!-- Product Image Browser / Upload -->
             <div class="form-field" style="margin-bottom: 20px;">
-              <label style="font-weight: 700;">📸 Product Image (Browse & Pick from Computer / Device)</label>
+              <label style="font-weight: 700;">📸 Product Images (Browse &amp; Pick Multiple from Computer / Device)</label>
               <div class="image-picker-box" id="newProdImageDropzone">
-                <input type="file" id="newProdImageFile" accept="image/*"
+                <input type="file" id="newProdImageFile" accept="image/*" multiple
                   onchange="handleImageFileSelect(event, 'newProd')">
                 <div style="font-size: 32px;">🖼️</div>
                 <div style="font-weight: 600; font-size: 14px; color: var(--admin-blue);">
-                  Click to browse and pick image from your computer
+                  Click to browse and pick one or more images from your computer
                 </div>
-                <div style="font-size: 12px; color: var(--admin-muted);">Supports PNG, JPG, JPEG, WEBP</div>
+                <div style="font-size: 12px; color: var(--admin-muted);">Supports PNG, JPG, JPEG, WEBP (1st image is Main, extra images show as thumbnails)</div>
               </div>
 
               <div id="newProdImagePreviewWrapper" class="image-preview-wrapper" style="display: none;">
@@ -833,66 +833,11 @@
                 <div>
                   <strong id="newProdImageName" style="font-size: 13px; display: block;">photo.png</strong>
                   <button type="button" class="btn-remove-img" onclick="removeSelectedImage('newProd')">✕ Remove
-                    Image</button>
+                    All Images</button>
                 </div>
               </div>
+              <div id="kcGalleryPreviewRow" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;"></div>
               <input type="hidden" id="newProdImageData" value="">
-              <div style="margin-top: 10px; padding: 10px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc;">
-                <label style="font-size: 12.5px; font-weight: 700; color: #0f172a; display: block; margin-bottom: 6px;">📸 Extra Gallery Images (2+ images, optional)</label>
-                <input type="file" id="kcGalleryFiles" accept="image/*" multiple onchange="window.handleKcGallerySelect(this)" style="font-size: 12px;">
-                <div id="kcGalleryPreviewRow" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;"></div>
-              </div>
-              <script>
-                window._kcPendingGallery = [];
-                window.handleKcGallerySelect = function(input) {
-                  var files = Array.from(input.files || []);
-                  window._kcPendingGallery = [];
-                  var row = document.getElementById('kcGalleryPreviewRow');
-                  if (row) row.innerHTML = '';
-                  files.forEach(function(file) {
-                    var reader = new FileReader();
-                    reader.onload = function(e) {
-                      var imgEl = new Image();
-                      imgEl.onload = function() {
-                        var maxDim = 800;
-                        var w = imgEl.width, h = imgEl.height;
-                        if (w > maxDim || h > maxDim) {
-                          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-                          else { w = Math.round(w * maxDim / h); h = maxDim; }
-                        }
-                        var canvas = document.createElement('canvas');
-                        canvas.width = w; canvas.height = h;
-                        canvas.getContext('2d').drawImage(imgEl, 0, 0, w, h);
-                        var quality = 0.78;
-                        var compressed = canvas.toDataURL('image/jpeg', quality);
-                        while (compressed.length > 100 * 1024 && quality > 0.25) {
-                          quality -= 0.1;
-                          compressed = canvas.toDataURL('image/jpeg', quality);
-                        }
-                        if (compressed.length > 100 * 1024) {
-                          canvas.width = Math.round(w * 0.6);
-                          canvas.height = Math.round(h * 0.6);
-                          canvas.getContext('2d').drawImage(imgEl, 0, 0, canvas.width, canvas.height);
-                          compressed = canvas.toDataURL('image/jpeg', 0.6);
-                        }
-                        window._kcPendingGallery.push(compressed);
-                        if (row) {
-                          var thumb = document.createElement('img');
-                          thumb.src = compressed;
-                          thumb.style.cssText = 'width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;';
-                          row.appendChild(thumb);
-                        }
-                        var editId = (document.getElementById('editingProductId') && document.getElementById('editingProductId').value) || '';
-                        if (editId) {
-                          try { localStorage.setItem('kc_product_gallery_' + editId, JSON.stringify(window._kcPendingGallery)); } catch(err) {}
-                        }
-                      };
-                      imgEl.src = e.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                  });
-                };
-              </script>
             </div>
 
             <!-- Dynamic Product Variants (Pack Sizes & Prices) -->
