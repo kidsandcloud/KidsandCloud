@@ -2043,6 +2043,9 @@ async function handleAddProductForm(event) {
     emoji,
     image: image || null,
     imageUrl: image || null,
+    images: (Array.isArray(window._kcPendingGallery) && window._kcPendingGallery.length)
+      ? window._kcPendingGallery.slice()
+      : (existing && Array.isArray(existing.images) ? existing.images.slice() : undefined),
     weights: sizes,  // backward compatibility key
     sizes,
     rating: existing ? (existing.rating !== undefined ? existing.rating : 0) : 0,
