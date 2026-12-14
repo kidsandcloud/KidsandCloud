@@ -8050,8 +8050,9 @@ main,
 }
 
 .inaiyan-reviews-block .review-card-text {
-  color: #475569 !important;
-  font-size: 13.5px !important;
+  color: #0f172a !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
   line-height: 1.6 !important;
   text-align: center !important;
 }
