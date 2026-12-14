@@ -360,6 +360,43 @@
                   setInterval(syncShippingMethodBox, 350);
                 })();
               </script>
+              <script>
+                (function() {
+                  var pinEl = document.getElementById('custPincode');
+                  if (!pinEl) return;
+                  var lastLookedUp = '';
+                  function selectStateByName(stateName) {
+                    var sel = document.getElementById('custState');
+                    if (!sel || !stateName) return;
+                    var target = stateName.trim().toLowerCase();
+                    for (var i = 0; i < sel.options.length; i++) {
+                      var optVal = (sel.options[i].value || '').trim().toLowerCase();
+                      var optTxt = (sel.options[i].textContent || '').trim().toLowerCase();
+                      if (optVal === target || optTxt === target || optTxt.indexOf(target) !== -1 || target.indexOf(optVal) !== -1 && optVal.length > 2) {
+                        sel.value = sel.options[i].value;
+                        if (typeof window.onCheckoutStateChange === 'function') window.onCheckoutStateChange();
+                        return true;
+                      }
+                    }
+                    return false;
+                  }
+                  pinEl.addEventListener('input', function() {
+                    var pin = (pinEl.value || '').replace(/\D/g, '');
+                    if (pin.length !== 6 || pin === lastLookedUp) return;
+                    lastLookedUp = pin;
+                    fetch('https://api.postalpincode.in/pincode/' + pin)
+                      .then(function(r) { return r.json(); })
+                      .then(function(data) {
+                        var po = data && data[0] && data[0].Status === 'Success' && data[0].PostOffice && data[0].PostOffice[0];
+                        if (!po) return;
+                        var cityEl = document.getElementById('custCity');
+                        if (cityEl && po.District) cityEl.value = po.District;
+                        if (po.State) selectStateByName(po.State);
+                      })
+                      .catch(function() {});
+                  });
+                })();
+              </script>
             </div>
 
             <!-- Step 2: Payment Method -->
