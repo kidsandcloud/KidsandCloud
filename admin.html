@@ -3280,8 +3280,8 @@
   <script>
     window.renderAdminReelsList = function() {
       var sel = document.getElementById('kcReelProductSelect');
-      if (sel) {
-        var prods = (window.AdminState && window.AdminState.products) || window.allProducts || [];
+      function fillSelect(prods) {
+        if (!sel || !Array.isArray(prods)) return;
         var opts = '<option value="">-- Select Product (Auto-fills Name, Price & Image) --</option>';
         prods.forEach(function(p) {
           var price = (p.sizes && p.sizes[0] && p.sizes[0].price) || (p.weights && p.weights[0] && p.weights[0].price) || p.price || 0;
@@ -3289,6 +3289,16 @@
         });
         sel.innerHTML = opts;
       }
+      if (window.Api && typeof Api.getProducts === 'function') {
+        Api.getProducts().then(function(res) {
+          var listProds = Array.isArray(res) ? res : (res && res.products) || [];
+          if (listProds.length) fillSelect(listProds);
+        }).catch(function() {});
+      }
+      try {
+        var cachedProds = JSON.parse(localStorage.getItem('ik_products') || '[]');
+        if (cachedProds.length) fillSelect(cachedProds);
+      } catch(e) {}
       var list = document.getElementById('kcAdminReelsList');
       if (!list) return;
       var reels = [];
