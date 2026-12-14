@@ -8435,12 +8435,12 @@ section,
 
 .product-card .product-title,
 .product-card h3 {
-  font-size: 18px !important;
+  font-size: 14px !important;
 }
 
 .product-card .review-count,
 .product-card .product-rating {
-  font-size: 13.5px !important;
+  font-size: 11.5px !important;
 }
 
 .product-card .weight-pill,
@@ -8461,7 +8461,7 @@ body:not(.checkout-page) .product-card .product-price span,
 body:not(.checkout-page) .product-card .price-current,
 body:not(.checkout-page) .price-box,
 body:not(.checkout-page) .price-box .price-current {
-  font-size: 20px !important;
+  font-size: 16px !important;
   color: #111827 !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
@@ -8470,7 +8470,7 @@ body:not(.checkout-page) .product-card .product-mrp,
 body:not(.checkout-page) .product-card .product-mrp span,
 body:not(.checkout-page) .product-card .price-original,
 body:not(.checkout-page) .price-box .price-original {
-  font-size: 14px !important;
+  font-size: 12.5px !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
 
