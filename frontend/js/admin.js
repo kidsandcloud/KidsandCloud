@@ -2109,8 +2109,18 @@ async function handleAddProductForm(event) {
     sessionStorage.removeItem('ik_cache_products_active');
   } catch (e) { }
 
+  const sentGallery = Array.isArray(productData.images) && productData.images.length > 0;
+  const savedGalleryOk = savedResult && Array.isArray(savedResult.images) && savedResult.images.length > 0;
+  if (savedGalleryOk) {
+    try { localStorage.setItem('kc_product_gallery_' + (savedResult.id || productData.id), JSON.stringify(savedResult.images)); } catch (e) {}
+  } else if (savedResult && !savedResult._serverError && sentGallery) {
+    try { localStorage.removeItem('kc_product_gallery_' + (savedResult.id || productData.id)); } catch (e) {}
+  }
+
   if (savedResult && savedResult._serverError) {
     alert(`⚠️ Warning: Product "${name}" saved in browser, but server returned: ${savedResult._serverError}`);
+  } else if (sentGallery && !savedGalleryOk) {
+    alert(`⚠️ Product "${name}" saved, but the server backend did NOT store Extra Gallery Images. Rebuild & restart the backend JAR on the server.`);
   } else {
     alert(`✅ Product "${name}" saved and synced to database with ${sizes.length} variants!`);
   }
