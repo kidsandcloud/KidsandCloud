@@ -8421,6 +8421,14 @@ section,
   font-size: 13px !important;
 }
 
+body:not(.checkout-page) .price-box {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+
 body:not(.checkout-page) .product-card .product-price,
 body:not(.checkout-page) .product-card .product-price span,
 body:not(.checkout-page) .product-card .price-current,
