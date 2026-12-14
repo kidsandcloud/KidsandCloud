@@ -837,6 +837,37 @@
                 </div>
               </div>
               <input type="hidden" id="newProdImageData" value="">
+              <div style="margin-top: 10px; padding: 10px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc;">
+                <label style="font-size: 12.5px; font-weight: 700; color: #0f172a; display: block; margin-bottom: 6px;">📸 Extra Gallery Images (2+ images, optional)</label>
+                <input type="file" id="kcGalleryFiles" accept="image/*" multiple onchange="window.handleKcGallerySelect(this)" style="font-size: 12px;">
+                <div id="kcGalleryPreviewRow" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;"></div>
+              </div>
+              <script>
+                window._kcPendingGallery = [];
+                window.handleKcGallerySelect = function(input) {
+                  var files = Array.from(input.files || []);
+                  window._kcPendingGallery = [];
+                  var row = document.getElementById('kcGalleryPreviewRow');
+                  if (row) row.innerHTML = '';
+                  files.forEach(function(file) {
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                      window._kcPendingGallery.push(e.target.result);
+                      if (row) {
+                        var img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.style.cssText = 'width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;';
+                        row.appendChild(img);
+                      }
+                      var editId = (document.getElementById('editProdId') && document.getElementById('editProdId').value) || '';
+                      if (editId) {
+                        try { localStorage.setItem('kc_product_gallery_' + editId, JSON.stringify(window._kcPendingGallery)); } catch(err) {}
+                      }
+                    };
+                    reader.readAsDataURL(file);
+                  });
+                };
+              </script>
             </div>
 
             <!-- Dynamic Product Variants (Pack Sizes & Prices) -->

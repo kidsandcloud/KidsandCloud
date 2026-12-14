@@ -185,8 +185,17 @@ function renderProductDetail(prod) {
   if (!container) return;
 
   const prodImg = prod.image || prod.imageUrl;
+  let extraGallery = Array.isArray(prod.images) ? prod.images.slice() : [];
+  try {
+    const savedGal = JSON.parse(localStorage.getItem('kc_product_gallery_' + prod.id) || '[]');
+    if (Array.isArray(savedGal) && savedGal.length) extraGallery = savedGal;
+  } catch (e) {}
+  const allGalleryImgs = (prodImg ? [prodImg] : []).concat(extraGallery.filter(u => u && u !== prodImg));
+  const galleryThumbsHtml = allGalleryImgs.length > 1
+    ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">${allGalleryImgs.map((u, idx) => `<img src="${u}" onclick="var m=document.getElementById('detailMainImg');if(m)m.src='${u}';" style="width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid ${idx===0?'#0f172a':'#e5e7eb'};cursor:pointer;" alt="Thumbnail">`).join('')}</div>`
+    : '';
   const detailMediaHtml = prodImg
-    ? `<img src="${prodImg}" alt="${prod.name}" class="detail-product-img" decoding="async" fetchpriority="high" onerror="this.onerror=null; this.src='assets/images/placeholder-baby.svg';">`
+    ? `<img id="detailMainImg" src="${prodImg}" alt="${prod.name}" class="detail-product-img" decoding="async" fetchpriority="high" onerror="this.onerror=null; this.src='assets/images/placeholder-baby.svg';">${galleryThumbsHtml}`
     : `<span>${(prod.emoji && prod.emoji !== '🥘' ? prod.emoji : '👶')}</span>`;
 
   container.innerHTML = `
