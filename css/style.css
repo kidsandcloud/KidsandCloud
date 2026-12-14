@@ -8395,10 +8395,13 @@ body:not(.checkout-page) .product-price-wrap span,
 }
 
 .detail-image-box,
-.detail-gallery-main {
-  border-radius: 8px !important;
+.detail-gallery-main,
+.product-detail-media {
+  border-radius: 12px !important;
   border: none !important;
   box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
   overflow: hidden !important;
   display: flex !important;
   flex-direction: column !important;
