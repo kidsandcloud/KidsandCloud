@@ -2052,7 +2052,6 @@ h2.section-title {
   background: #fdfaf8;
   width: 100%;
   max-width: 450px;
-  aspect-ratio: 3 / 4 !important;
   height: auto !important;
   border-radius: var(--radius-md);
   display: flex;
@@ -2069,9 +2068,9 @@ h2.section-title {
 .detail-main-display img,
 .detail-product-img {
   width: 100% !important;
-  height: 100% !important;
+  height: auto !important;
   max-width: 100% !important;
-  max-height: 100% !important;
+  max-height: 600px !important;
   object-fit: contain !important;
   object-position: center !important;
   display: block !important;
