@@ -1208,11 +1208,16 @@ window.renderShoppableReels = function () {
       mediaHtml = '<video id="kcReelVid_' + idx + '" src="' + url + '" autoplay muted loop playsinline></video>' +
         '<button type="button" class="kc-reel-mute-btn" onclick="var v=document.getElementById(\'kcReelVid_' + idx + '\'); if(v){v.muted=!v.muted; this.textContent=v.muted?\'🔇\':\'🔊\';}" aria-label="Toggle sound">🔇</button>';
     }
+    var allProds = (window.AppState && window.AppState.products) || window.allProducts || [];
+    var matchedProd = r.productId ? allProds.find(function (p) { return String(p.id) === String(r.productId); }) : null;
+    var prodImg = (matchedProd && (matchedProd.image || matchedProd.imageUrl)) || r.productImage || '';
+    var thumbHtml = prodImg ? '<img src="' + prodImg + '" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;flex-shrink:0;">' : '';
     var prodBar = r.productId ? (
       '<div class="kc-reel-product-bar">' +
+        thumbHtml +
         '<div class="kc-reel-prod-info">' +
-          '<div class="kc-reel-prod-price">₹' + (r.productPrice || '0') + '</div>' +
-          '<div class="kc-reel-prod-name">' + (r.productName || 'Shop Now') + '</div>' +
+          '<div class="kc-reel-prod-price">₹' + (r.productPrice || (matchedProd && matchedProd.price) || '0') + '</div>' +
+          '<div class="kc-reel-prod-name">' + (r.productName || (matchedProd && matchedProd.name) || 'Shop Now') + '</div>' +
         '</div>' +
         '<button type="button" class="kc-reel-add-btn" onclick="if(window.quickAddToCart){quickAddToCart(\'' + r.productId + '\', event);}">Add to Cart</button>' +
       '</div>'
