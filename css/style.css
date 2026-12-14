@@ -8417,10 +8417,15 @@ body:not(.checkout-page) .product-price-wrap span,
 }
 
 @media (min-width: 769px) {
+  .product-detail-media {
+    height: auto !important;
+    max-height: none !important;
+  }
   .detail-product-img,
   #detailMainImg {
     aspect-ratio: auto !important;
     height: auto !important;
+    max-height: none !important;
     object-fit: contain !important;
   }
 }
