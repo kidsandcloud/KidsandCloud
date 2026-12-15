@@ -108,7 +108,16 @@
         0%, 100% { transform: rotateX(4deg) rotateZ(-4deg); }
         50% { transform: rotateX(-6deg) rotateZ(4deg); }
       }
-      .kc-santa-walker {
+      .kc-santa-lottie {
+        position: fixed;
+        top: 2px;
+        left: -170px;
+        width: 136px;
+        height: 102px;
+        z-index: 9993;
+        pointer-events: none;
+        animation: kcSantaWalk 16s linear infinite;
+      }
         position: fixed;
         top: 6px;
         left: -140px;
@@ -200,6 +209,20 @@
       wrap.appendChild(item);
     }
     overlay.appendChild(wrap);
+  }
+
+  function addLottieSanta(overlay) {
+    if (typeof window.lottie === 'undefined') return;
+    const box = document.createElement('div');
+    box.className = 'kc-santa-lottie';
+    overlay.appendChild(box);
+    window.lottie.loadAnimation({
+      container: box,
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      path: '/assets/santa-sleigh.json'
+    });
   }
 
   function addWalkingSanta(overlay) {
@@ -340,6 +363,7 @@
     let stopCanvas = null;
     switch (theme) {
       case 'christmas':
+        addLottieSanta(overlay);
         stopCanvas = startCanvasParticles(overlay, {
           count: 80, minR: 1.5, maxR: 4.5, speed: 1.25, glow: true,
           colors: ['#ffffff', '#e0f2fe', '#f8fafc']
