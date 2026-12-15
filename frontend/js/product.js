@@ -311,6 +311,16 @@ function renderProductDetail(prod) {
             </span>
           </div>
         </div>
+
+        <div class="kc-wash-care-box" style="border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: 4px;">
+          <h3 class="kc-fira-bold-italic" style="font-size: 14px !important; margin: 0 0 8px; color: #0f172a; text-transform: uppercase; letter-spacing: 0.03em;">Wash &amp; Care Instructions</h3>
+          <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: #334155;">
+            <li>Gentle cold hand wash or delicate cycle with mild, baby-safe detergent.</li>
+            <li>Do not bleach, soak harshly, or wring dry.</li>
+            <li>Line dry in shade to preserve fabric softness and natural colour.</li>
+            <li>Steam or warm iron on low heat from the reverse side.</li>
+          </ul>
+        </div>
       </div>
     </div>
   `;
