@@ -17,6 +17,7 @@ public class SiteControl {
     private String contactEmail = "support@kidsandcloud.shop";
     private String estimatedDowntime = "Back shortly";
     private boolean codEnabled = true;
+    private String festivalTheme = "christmas";
     private String updatedAt;
     private String updatedBy = "Admin";
 
@@ -42,6 +43,9 @@ public class SiteControl {
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
+
+    public String getFestivalTheme() { return festivalTheme; }
+    public void setFestivalTheme(String festivalTheme) { this.festivalTheme = festivalTheme; }
 
     public boolean isMaintenanceMode() { return maintenanceMode; }
     public void setMaintenanceMode(boolean maintenanceMode) { this.maintenanceMode = maintenanceMode; }

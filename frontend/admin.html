@@ -2274,6 +2274,75 @@
             </div>
           </div>
 
+          <!-- Festival & Celebration Theme Manager (Homepage Only) -->
+          <div style="margin: 18px 0 22px; padding: 18px 20px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+              <div>
+                <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a;">🎉 Homepage Festival Celebration Theme (3D Effects)</h3>
+                <p style="margin: 4px 0 0; font-size: 12.5px; color: #64748b;">Click any festival below and save to activate its 3D animation on the homepage.</p>
+              </div>
+              <span id="kcFestivalStatusBadge" style="font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: #e0f2fe; color: #0369a1;">Active: Christmas</span>
+            </div>
+            <div id="kcFestivalBtnGrid" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="none" onclick="selectKcFestivalTheme('none')">🚫 None / Default</button>
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="christmas" onclick="selectKcFestivalTheme('christmas')">❄️ Christmas</button>
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="newyear" onclick="selectKcFestivalTheme('newyear')">🎆 New Year</button>
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="pongal" onclick="selectKcFestivalTheme('pongal')">🌾 Pongal</button>
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="diwali" onclick="selectKcFestivalTheme('diwali')">🪔 Diwali</button>
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="holi" onclick="selectKcFestivalTheme('holi')">🎨 Holi</button>
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="onam" onclick="selectKcFestivalTheme('onam')">🌼 Onam / Navratri</button>
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="ganesh" onclick="selectKcFestivalTheme('ganesh')">🐘 Ganesh Chaturthi</button>
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="eid" onclick="selectKcFestivalTheme('eid')">🌙 Eid</button>
+              <button type="button" class="btn-admin btn-admin-outline kc-fest-btn" data-theme="independence" onclick="selectKcFestivalTheme('independence')">🇮🇳 Independence / Republic Day</button>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="saveKcFestivalTheme()">💾 Save Festival Theme</button>
+            <script>
+              window._kcSelectedFestival = localStorage.getItem('kc_festival_theme') || 'christmas';
+              window.selectKcFestivalTheme = function(t) {
+                window._kcSelectedFestival = t;
+                document.querySelectorAll('.kc-fest-btn').forEach(function(b) {
+                  var active = b.getAttribute('data-theme') === t;
+                  b.style.background = active ? '#0f172a' : '#ffffff';
+                  b.style.color = active ? '#ffffff' : '#0f172a';
+                  b.style.borderColor = active ? '#0f172a' : '#cbd5e1';
+                });
+                var badge = document.getElementById('kcFestivalStatusBadge');
+                if (badge) badge.textContent = 'Selected: ' + t.toUpperCase();
+              };
+              window.saveKcFestivalTheme = async function() {
+                var theme = window._kcSelectedFestival || 'christmas';
+                try { localStorage.setItem('kc_festival_theme', theme); } catch (e) {}
+                try {
+                  var res = await fetch('/api/site-control');
+                  var cur = res.ok ? await res.json() : {};
+                  cur.festivalTheme = theme;
+                  var saveRes = await fetch('/api/site-control', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(cur)
+                  });
+                  if (saveRes.ok) {
+                    alert('✅ Festival theme "' + theme + '" saved and live on homepage!');
+                  } else {
+                    alert('⚠️ Saved locally, but server returned HTTP ' + saveRes.status);
+                  }
+                } catch (err) {
+                  alert('⚠️ Saved locally, network error: ' + err.message);
+                }
+              };
+              (async function() {
+                try {
+                  var r = await fetch('/api/site-control');
+                  if (r.ok) {
+                    var d = await r.json();
+                    if (d && d.festivalTheme) window.selectKcFestivalTheme(d.festivalTheme);
+                    else window.selectKcFestivalTheme(window._kcSelectedFestival);
+                  }
+                } catch (e) { window.selectKcFestivalTheme(window._kcSelectedFestival); }
+              })();
+            </script>
+          </div>
+
           <!-- Main Control Grid -->
           <div style="display: grid; grid-template-columns: 1fr 440px; gap: 24px; margin-top: 14px;">
 
