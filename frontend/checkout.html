@@ -336,8 +336,8 @@
                     }
                     var cleanDelText = delText.replace(/\s*\(Offer Applied\)/i, '').trim();
                     var isOfferApplied = /offer applied/i.test(delText);
-                    var zoneInfo = (typeof getSelectedShippingZoneInfo === 'function' && stateEl && stateEl.value)
-                      ? getSelectedShippingZoneInfo(stateEl.value)
+                    var zoneInfo = (typeof getShippingRateForState === 'function' && stateEl && stateEl.value)
+                      ? getShippingRateForState(stateEl.value)
                       : null;
                     var stdRate = (zoneInfo && (zoneInfo.rate !== undefined || zoneInfo.fee !== undefined))
                       ? Number(zoneInfo.rate !== undefined ? zoneInfo.rate : zoneInfo.fee)
