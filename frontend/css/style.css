@@ -8646,6 +8646,13 @@ html body .kc-protest-normal.kc-protest-normal {
   font-style: normal !important;
 }
 
+html body .site-footer p,
+html body .site-footer a,
+html body .site-footer li,
+html body .site-footer span {
+  font-size: 13px !important;
+}
+
 @media (min-width: 769px) {
   html body .kc-brand-story-copy.kc-brand-story-copy p,
   html body .kc-brand-story-copy.kc-brand-story-copy li {
