@@ -108,6 +108,48 @@
         0%, 100% { transform: rotateX(4deg) rotateZ(-4deg); }
         50% { transform: rotateX(-6deg) rotateZ(4deg); }
       }
+      .kc-santa-walker {
+        position: fixed;
+        top: 6px;
+        left: -140px;
+        z-index: 9993;
+        pointer-events: none;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        animation: kcSantaWalk 18s linear infinite;
+        filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.22));
+      }
+      .kc-santa-body-3d {
+        animation: kcSantaBob 0.55s ease-in-out infinite alternate;
+        transform-origin: bottom center;
+      }
+      .kc-santa-bubble {
+        background: #ffffff;
+        color: #0f172a;
+        font-family: 'Alkatra', system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 14px 14px 14px 4px;
+        border: 1.5px solid #ef4444;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        white-space: nowrap;
+        margin-top: 2px;
+        animation: kcBubblePop 3.2s ease-in-out infinite;
+      }
+      @keyframes kcSantaWalk {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(calc(100vw + 220px)); }
+      }
+      @keyframes kcSantaBob {
+        0% { transform: translateY(0) rotateY(-8deg) rotateZ(-2deg); }
+        100% { transform: translateY(-4px) rotateY(8deg) rotateZ(2deg); }
+      }
+      @keyframes kcBubblePop {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+      }
     `;
     document.head.appendChild(style);
   }
@@ -158,6 +200,53 @@
       wrap.appendChild(item);
     }
     overlay.appendChild(wrap);
+  }
+
+  function addWalkingSanta(overlay) {
+    const walker = document.createElement('div');
+    walker.className = 'kc-santa-walker';
+    walker.innerHTML = `
+      <div class="kc-santa-body-3d">
+        <svg width="52" height="58" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="kcSantaFace" cx="40%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#ffe0bd"/>
+              <stop offset="100%" stop-color="#f1b890"/>
+            </radialGradient>
+            <linearGradient id="kcSantaSuit" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ef4444"/>
+              <stop offset="100%" stop-color="#991b1b"/>
+            </linearGradient>
+          </defs>
+          <!-- Boots -->
+          <rect x="20" y="60" width="9" height="8" rx="3" fill="#1e293b"/>
+          <rect x="35" y="60" width="9" height="8" rx="3" fill="#1e293b"/>
+          <!-- 3D Coat -->
+          <rect x="16" y="34" width="32" height="27" rx="10" fill="url(#kcSantaSuit)"/>
+          <rect x="16" y="46" width="32" height="5" fill="#1e293b"/>
+          <rect x="28" y="45" width="8" height="7" rx="1.5" fill="#facc15"/>
+          <rect x="15" y="56" width="34" height="6" rx="3" fill="#ffffff"/>
+          <!-- Waving Arm -->
+          <path d="M47 38 C56 32, 58 22, 54 18" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="54" cy="17" r="4.5" fill="#ffffff"/>
+          <!-- Left Arm -->
+          <path d="M17 38 C11 43, 11 49, 15 51" stroke="#b91c1c" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="15" cy="51" r="4" fill="#ffffff"/>
+          <!-- Head & Beard -->
+          <circle cx="32" cy="23" r="11" fill="url(#kcSantaFace)"/>
+          <path d="M21 25 C21 38, 43 38, 43 25 C38 29, 26 29, 21 25 Z" fill="#ffffff"/>
+          <circle cx="28" cy="21" r="1.5" fill="#0f172a"/>
+          <circle cx="36" cy="21" r="1.5" fill="#0f172a"/>
+          <circle cx="32" cy="24" r="2" fill="#f87171"/>
+          <!-- Hat -->
+          <path d="M20 16 C22 5, 40 4, 46 14 L43 17 L20 17 Z" fill="#dc2626"/>
+          <rect x="19" y="14" width="26" height="5" rx="2.5" fill="#ffffff"/>
+          <circle cx="47" cy="14" r="3.5" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div class="kc-santa-bubble">Hi Everyone! 🎄</div>
+    `;
+    overlay.appendChild(walker);
   }
 
   function startCanvasParticles(overlay, cfg) {
@@ -251,7 +340,7 @@
     let stopCanvas = null;
     switch (theme) {
       case 'christmas':
-        addFestoonBulbs(overlay, ['#ef4444', '#22c55e', '#facc15', '#38bdf8']);
+        addWalkingSanta(overlay);
         stopCanvas = startCanvasParticles(overlay, {
           count: 80, minR: 1.5, maxR: 4.5, speed: 1.25, glow: true,
           colors: ['#ffffff', '#e0f2fe', '#f8fafc']
