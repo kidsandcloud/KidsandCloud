@@ -8609,6 +8609,8 @@ html body .drawer-nav-list .drawer-nav-item {
 }
 
 html body .kc-alkatra-normal.kc-alkatra-normal,
+html body #cartDrawer,
+html body #cartDrawer *:not(.star):not(.stars),
 html body .kc-wash-care-box li,
 html body .detail-info label,
 html body .detail-stock-indicator,
