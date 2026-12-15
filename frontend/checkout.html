@@ -339,7 +339,7 @@
                       priceTag.style.color = isFree ? '#16a34a' : '#0f172a';
                     }
                     if (offerBadge) {
-                      offerBadge.style.display = isFree ? 'inline-block' : 'none';
+                      offerBadge.style.display = 'none';
                     }
                     if (st) {
                       var zoneInfo = (typeof getSelectedShippingZoneInfo === 'function' && stateEl && stateEl.value)
@@ -351,7 +351,7 @@
                         st.style.color = '#64748b';
                         st.style.background = '#f1f5f9';
                       } else if (isFree) {
-                        st.textContent = 'Free Shipping • Est. Delivery: ' + estDays;
+                        st.textContent = 'Free Shipping - Est. Delivery: ' + estDays;
                         st.style.color = '#16a34a';
                         st.style.background = '#dcfce7';
                       } else {
