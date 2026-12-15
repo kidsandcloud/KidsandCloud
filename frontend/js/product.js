@@ -292,7 +292,7 @@ function renderProductDetail(prod) {
         </div>
 
         <div style="border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: -12px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <span style="font-size: 14px; font-weight: 600; color: #111827;">Guaranteed safe checkout:</span>
+          <span class="kc-alkatra-normal" style="font-size: 14px; font-weight: 600; color: #111827;">Guaranteed safe checkout:</span>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span style="border: 1px solid #e5e7eb; border-radius: 5px; padding: 4px 8px; background: #fff; display: inline-flex; align-items: center; height: 28px;" title="Visa">
               <svg width="34" height="12" viewBox="0 0 48 16" fill="none"><text x="2" y="13" fill="#1A1F71" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="14" letter-spacing="0.5">VISA</text></svg>
