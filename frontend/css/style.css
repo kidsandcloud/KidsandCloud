@@ -8611,7 +8611,8 @@ html body .kc-brand-story-copy.kc-brand-story-copy,
 html body .kc-brand-story-copy.kc-brand-story-copy p,
 html body .kc-brand-story-copy.kc-brand-story-copy h3,
 html body .kc-brand-story-copy.kc-brand-story-copy strong,
-html body .kc-brand-story-copy.kc-brand-story-copy li {
+html body .kc-brand-story-copy.kc-brand-story-copy li,
+html body .kc-protest-normal.kc-protest-normal {
   font-family: 'Protest Riot', sans-serif !important;
   font-weight: 400 !important;
   font-style: normal !important;

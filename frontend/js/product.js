@@ -233,9 +233,9 @@ function renderProductDetail(prod) {
           <span>In Stock (${prod.stock || 25} units available)</span>
         </div>
 
-        ${prod.description ? `<p class="detail-desc" style="margin: 6px 0 8px;">${prod.description}</p>` : ''}
+        ${prod.description ? `<p class="detail-desc kc-protest-normal" style="margin: 6px 0 8px;">${prod.description}</p>` : ''}
 
-        <div style="margin: 4px 0 18px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #334155;">
+        <div class="kc-protest-normal" style="margin: 4px 0 18px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #334155;">
           ${(escapeHtml(prod.ingredients || '100% Pure organic cotton and skin-friendly baby-safe fabric with zero harmful chemicals.')).replace(/\n/g, '<br>')}
         </div>
 
