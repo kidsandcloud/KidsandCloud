@@ -315,10 +315,10 @@ function renderProductDetail(prod) {
         <div class="kc-wash-care-box" style="border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: 4px;">
           <h3 class="kc-fira-bold-italic" style="font-size: 14px !important; margin: 0 0 8px; color: #0f172a; text-transform: uppercase; letter-spacing: 0.03em;">Wash &amp; Care Instructions</h3>
           <ul class="kc-protest-normal" style="list-style: none; margin: 0; padding-left: 0; font-size: 13.5px; line-height: 1.65; color: #111827;">
-            <li>✓ Gentle cold hand wash or delicate cycle with mild, baby-safe detergent.</li>
-            <li>✓ Do not bleach, soak harshly, or wring dry.</li>
-            <li>✓ Line dry in shade to preserve fabric softness and natural colour.</li>
-            <li>✓ Steam or warm iron on low heat from the reverse side.</li>
+            <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Gentle cold hand wash or delicate cycle with mild, baby-safe detergent.</li>
+            <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Do not bleach, soak harshly, or wring dry.</li>
+            <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Line dry in shade to preserve fabric softness and natural colour.</li>
+            <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Steam or warm iron on low heat from the reverse side.</li>
           </ul>
         </div>
       </div>
