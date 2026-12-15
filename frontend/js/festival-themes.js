@@ -149,7 +149,20 @@
       }
       @keyframes kcSantaWalk {
         0% { transform: translateX(0) rotate(14.5deg); }
-        100% { transform: translateX(calc(100vw + 300px)) rotate(14.5deg); }
+        100% { transform: translateX(calc(100vw + 420px)) rotate(14.5deg); }
+      }
+      .kc-santa-gift {
+        position: fixed;
+        font-size: 20px;
+        pointer-events: none;
+        z-index: 9992;
+        animation: kcGiftDrop 3.4s ease-in forwards;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+      }
+      @keyframes kcGiftDrop {
+        0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(0.8); }
+        25% { opacity: 1; transform: translateY(80px) rotate(15deg) scale(1); }
+        100% { opacity: 0; transform: translateY(380px) rotate(-20deg) scale(0.9); }
       }
       @keyframes kcSantaBob {
         0% { transform: translateY(0) rotateY(-8deg) rotateZ(-2deg); }
@@ -223,6 +236,22 @@
       autoplay: true,
       path: '/assets/santa-sleigh.json'
     });
+    const giftTimer = setInterval(() => {
+      if (!document.body.contains(box)) {
+        clearInterval(giftTimer);
+        return;
+      }
+      const rect = box.getBoundingClientRect();
+      if (rect.left > 20 && rect.left < window.innerWidth - 40) {
+        const gift = document.createElement('span');
+        gift.className = 'kc-santa-gift';
+        gift.textContent = '🎁';
+        gift.style.left = Math.round(rect.left + 35) + 'px';
+        gift.style.top = Math.round(rect.top + 95) + 'px';
+        overlay.appendChild(gift);
+        setTimeout(() => { if (gift.parentNode) gift.remove(); }, 3400);
+      }
+    }, 750);
   }
 
   function addWalkingSanta(overlay) {
