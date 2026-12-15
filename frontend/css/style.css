@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
 
 /* ==========================================================================
    KidsandCloud — BABY & MOTHER CLOTHING E-COMMERCE DESIGN SYSTEM
@@ -8595,12 +8595,12 @@ body:not(.checkout-page) .product-reviews-header h3 {
   font-size: 16px !important;
 }
 
-/* Fira Sans Bold (Requested Headings, Badges & Header Nav) */
+/* Poppins Bold (Requested Headings, Badges & Header Nav) */
 .kc-fira-bold-italic,
 .detail-title,
 #mainHeaderNavLinks .nav-link,
 .drawer-nav-list .drawer-nav-item {
-  font-family: 'Fira Sans', sans-serif !important;
-  font-weight: 800 !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
   font-style: normal !important;
 }
