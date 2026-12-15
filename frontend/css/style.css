@@ -8610,6 +8610,9 @@ html body .drawer-nav-list .drawer-nav-item {
 
 html body .kc-alkatra-normal.kc-alkatra-normal,
 html body .site-footer p,
+html body .site-footer a,
+html body .site-footer li,
+html body .site-footer span,
 html body .inaiyan-reviews-block .inaiyan-review-card p,
 html body .inaiyan-reviews-block .inaiyan-review-card span:not(.star):not(.stars) {
   font-family: 'Alkatra', system-ui, sans-serif !important;
