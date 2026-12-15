@@ -110,13 +110,13 @@
       }
       .kc-santa-lottie {
         position: fixed;
-        top: 18vh;
+        top: -12px;
         left: -320px;
-        width: 300px;
-        height: 190px;
+        width: 280px;
+        height: 175px;
         z-index: 9993;
         pointer-events: none;
-        animation: kcSantaWalk 24s linear infinite;
+        animation: kcSantaWalk 18s linear infinite;
       }
         position: fixed;
         top: 6px;
@@ -148,11 +148,8 @@
         animation: kcBubblePop 3.2s ease-in-out infinite;
       }
       @keyframes kcSantaWalk {
-        0% { transform: translate(0, 0) rotate(14.5deg); }
-        25% { transform: translate(calc(35vw + 120px), 22vh) rotate(14.5deg); }
-        50% { transform: translate(calc(70vw + 240px), 8vh) rotate(14.5deg); }
-        75% { transform: translate(calc(90vw + 340px), 34vh) rotate(14.5deg); }
-        100% { transform: translate(calc(100vw + 420px), 16vh) rotate(14.5deg); }
+        0% { transform: translateX(0) rotate(14.5deg); }
+        100% { transform: translateX(calc(100vw + 420px)) rotate(14.5deg); }
       }
       @keyframes kcSantaBob {
         0% { transform: translateY(0) rotateY(-8deg) rotateZ(-2deg); }
