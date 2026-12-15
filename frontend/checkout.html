@@ -343,7 +343,10 @@
                       ? Number(zoneInfo.rate !== undefined ? zoneInfo.rate : zoneInfo.fee)
                       : null;
                     if (priceTag) {
-                      priceTag.textContent = (!isUnconfigured && stdRate !== null && !isNaN(stdRate)) ? ('— ₹' + stdRate) : '';
+                      var displayRate = (!isUnconfigured && stdRate !== null && !isNaN(stdRate))
+                        ? ('— ₹' + stdRate)
+                        : (!isUnconfigured && cleanDelText ? ('— ' + cleanDelText) : '');
+                      priceTag.textContent = displayRate;
                       priceTag.style.color = '#0f172a';
                     }
                     if (offerBadge) {
