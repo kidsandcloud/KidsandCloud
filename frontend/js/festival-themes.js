@@ -110,13 +110,13 @@
       }
       .kc-santa-lottie {
         position: fixed;
-        top: -30px;
+        top: 18vh;
         left: -320px;
         width: 300px;
         height: 190px;
         z-index: 9993;
         pointer-events: none;
-        animation: kcSantaWalk 16s linear infinite;
+        animation: kcSantaWalk 24s linear infinite;
       }
         position: fixed;
         top: 6px;
@@ -148,21 +148,11 @@
         animation: kcBubblePop 3.2s ease-in-out infinite;
       }
       @keyframes kcSantaWalk {
-        0% { transform: translateX(0) rotate(14.5deg); }
-        100% { transform: translateX(calc(100vw + 420px)) rotate(14.5deg); }
-      }
-      .kc-santa-gift {
-        position: fixed;
-        font-size: 20px;
-        pointer-events: none;
-        z-index: 9992;
-        animation: kcGiftDrop 3.4s ease-in forwards;
-        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
-      }
-      @keyframes kcGiftDrop {
-        0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(0.8); }
-        25% { opacity: 1; transform: translateY(80px) rotate(15deg) scale(1); }
-        100% { opacity: 0; transform: translateY(380px) rotate(-20deg) scale(0.9); }
+        0% { transform: translate(0, 0) rotate(14.5deg); }
+        25% { transform: translate(calc(35vw + 120px), 22vh) rotate(14.5deg); }
+        50% { transform: translate(calc(70vw + 240px), 8vh) rotate(14.5deg); }
+        75% { transform: translate(calc(90vw + 340px), 34vh) rotate(14.5deg); }
+        100% { transform: translate(calc(100vw + 420px), 16vh) rotate(14.5deg); }
       }
       @keyframes kcSantaBob {
         0% { transform: translateY(0) rotateY(-8deg) rotateZ(-2deg); }
@@ -236,22 +226,6 @@
       autoplay: true,
       path: '/assets/santa-sleigh.json'
     });
-    const giftTimer = setInterval(() => {
-      if (!document.body.contains(box)) {
-        clearInterval(giftTimer);
-        return;
-      }
-      const rect = box.getBoundingClientRect();
-      if (rect.left > 20 && rect.left < window.innerWidth - 40) {
-        const gift = document.createElement('span');
-        gift.className = 'kc-santa-gift';
-        gift.textContent = '🎁';
-        gift.style.left = Math.round(rect.left + 35) + 'px';
-        gift.style.top = Math.round(rect.top + 95) + 'px';
-        overlay.appendChild(gift);
-        setTimeout(() => { if (gift.parentNode) gift.remove(); }, 3400);
-      }
-    }, 750);
   }
 
   function addWalkingSanta(overlay) {
