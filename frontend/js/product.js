@@ -320,6 +320,17 @@ function renderProductDetail(prod) {
             <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Line dry in shade to preserve fabric softness and natural colour.</li>
             <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Steam or warm iron on low heat from the reverse side.</li>
           </ul>
+          <div style="display: flex; align-items: center; gap: 20px; margin-top: 12px; color: #111827;">
+            <span title="Gentle Cold Wash" style="display: inline-flex; align-items: center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l1.8 9a2 2 0 0 0 2 1.6h10.4a2 2 0 0 0 2-1.6L21 8"/><path d="M3.5 10c1.5 1.2 3.2 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 2.5-.8 3.5 0"/></svg>
+            </span>
+            <span title="Do Not Bleach" style="display: inline-flex; align-items: center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4 3 19 21 19"/><line x1="5" y1="6" x2="19" y2="20"/><line x1="19" y1="6" x2="5" y2="20"/></svg>
+            </span>
+            <span title="Low Heat Iron" style="display: inline-flex; align-items: center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h15l-1.5-5.5A3.5 3.5 0 0 0 15.1 9H8"/><path d="M8 9L6.5 17"/><path d="M7 6h6"/><circle cx="13" cy="14" r="1" fill="#111827"/></svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
