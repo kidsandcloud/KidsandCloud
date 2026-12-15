@@ -594,26 +594,22 @@
 
             <!-- Coupon Selector / Input in Checkout -->
             <div class="checkout-coupon-section"
-              style="display: none; margin-bottom: 16px; padding: 14px; background: #fff; border: 1.5px dashed var(--primary-glow, #15803d40); border-radius: 8px;">
-              <label
-                style="display: block; font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">
-                🏷️ Apply Coupon Code
-              </label>
-
-              <!-- Quick Select Available Coupons Dropdown -->
-              <div style="margin-bottom: 8px;">
-                <select id="checkoutCouponSelect" class="form-control" style="font-size: 13px; padding: 8px 10px;"
+              style="margin: 14px 0 16px; padding: 0; background: transparent; border: none;">
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <select id="checkoutCouponSelect" class="form-control"
+                  style="font-size: 13px; padding: 9px 12px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; font-weight: 500;"
                   onchange="onSelectCheckoutCouponDropdown(this.value)">
-                  <option value="">-- Choose from Available Coupons --</option>
+                  <option value="">🏷️ Select an available coupon</option>
                   <!-- Populated via JS -->
                 </select>
-              </div>
-
-              <div class="coupon-box" style="margin-bottom: 0;">
-                <input type="text" id="checkoutCouponInput" class="coupon-input"
-                  placeholder="enter coupon code (e.g. KIDSANDCLOUD10)" style="text-transform: uppercase;">
-                <button type="button" class="btn btn-secondary btn-sm"
-                  onclick="applyCheckoutCouponCode()">Apply</button>
+                <div class="coupon-box" style="margin-bottom: 0; display: flex; gap: 8px; align-items: stretch;">
+                  <input type="text" id="checkoutCouponInput" class="coupon-input"
+                    placeholder="Discount code (e.g. KIDSANDCLOUD10)"
+                    style="flex: 1; font-size: 13px; padding: 9px 12px; border-radius: 8px; border: 1px solid #e2e8f0; background: #ffffff; text-transform: uppercase;">
+                  <button type="button" class="btn btn-secondary btn-sm"
+                    style="padding: 0 16px; border-radius: 8px; font-weight: 600; font-size: 13px; background: #0f172a; color: #ffffff; border: none;"
+                    onclick="applyCheckoutCouponCode()">Apply</button>
+                </div>
               </div>
 
               <div id="checkoutAppliedCouponTag"
