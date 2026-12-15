@@ -340,7 +340,6 @@
     let stopCanvas = null;
     switch (theme) {
       case 'christmas':
-        addWalkingSanta(overlay);
         stopCanvas = startCanvasParticles(overlay, {
           count: 80, minR: 1.5, maxR: 4.5, speed: 1.25, glow: true,
           colors: ['#ffffff', '#e0f2fe', '#f8fafc']
