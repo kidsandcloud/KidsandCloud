@@ -8616,3 +8616,14 @@ html body .kc-brand-story-copy.kc-brand-story-copy li {
   font-weight: 400 !important;
   font-style: normal !important;
 }
+
+@media (min-width: 769px) {
+  html body .kc-brand-story-copy.kc-brand-story-copy p,
+  html body .kc-brand-story-copy.kc-brand-story-copy li {
+    font-size: 17px !important;
+    line-height: 1.7 !important;
+  }
+  html body .kc-brand-story-copy.kc-brand-story-copy h3 {
+    font-size: 22px !important;
+  }
+}
