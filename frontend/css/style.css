@@ -8662,6 +8662,16 @@ html body .site-footer span {
   font-size: 13px !important;
 }
 
+/* Checkout Page Text Size (-1pt) */
+html body.checkout-page {
+  font-size: 14px !important;
+}
+html body.checkout-page p,
+html body.checkout-page li,
+html body.checkout-page label {
+  font-size: 13.5px !important;
+}
+
 @media (min-width: 769px) {
   html body .kc-brand-story-copy.kc-brand-story-copy p,
   html body .kc-brand-story-copy.kc-brand-story-copy li {
