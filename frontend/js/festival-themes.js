@@ -110,10 +110,10 @@
       }
       .kc-santa-lottie {
         position: fixed;
-        top: -14px;
-        left: -240px;
-        width: 210px;
-        height: 140px;
+        top: -30px;
+        left: -320px;
+        width: 300px;
+        height: 190px;
         z-index: 9993;
         pointer-events: none;
         animation: kcSantaWalk 16s linear infinite;
