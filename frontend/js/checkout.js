@@ -819,7 +819,7 @@ function renderCheckoutSummary() {
         deliveryElem.innerHTML = `₹${totals.delivery}`;
       }
     } else {
-      deliveryElem.innerHTML = `<span style="color: #dc2626; font-size: 12px; font-weight: 600;">⚠️ Shipping not configured</span>`;
+      deliveryElem.innerHTML = `<span style="color: #64748b; font-size: 13px; font-weight: 500;">Select state</span>`;
     }
   }
   if (grandTotalElem) grandTotalElem.textContent = `₹${totals.grandTotal}`;
