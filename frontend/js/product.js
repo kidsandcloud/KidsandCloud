@@ -225,7 +225,7 @@ function renderProductDetail(prod) {
           <span class="stars" id="topRatingStars" style="font-size: 18px; color: #cbd5e1;">☆☆☆☆☆</span>
           <span style="font-weight: 700; font-size: 16px; display: none;" id="topRatingScore"></span>
           <span class="review-count" id="topRatingCount" style="color: #64748b; font-weight: 500;">No reviews yet</span>
-          <span class="badge badge-success" style="margin-left: 10px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">100% Pure Organic Cotton</span>
+          <span class="badge badge-success kc-fira-bold-italic" style="margin-left: 10px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">100% Pure Organic Cotton</span>
         </div>
 
         <div class="detail-stock-indicator">
