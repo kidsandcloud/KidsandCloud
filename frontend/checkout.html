@@ -337,8 +337,7 @@
                     var cleanDelText = delText.replace(/\s*\(Offer Applied\)/i, '').trim();
                     var isOfferApplied = /offer applied/i.test(delText);
                     if (priceTag) {
-                      priceTag.textContent = isUnconfigured ? '' : (isFree ? '— FREE' : '— ' + cleanDelText);
-                      priceTag.style.color = isFree ? '#16a34a' : '#0f172a';
+                      priceTag.textContent = '';
                     }
                     if (offerBadge) {
                       offerBadge.style.display = 'none';
