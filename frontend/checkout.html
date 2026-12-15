@@ -334,8 +334,10 @@
                         s.style.color = '#0f172a';
                       }
                     }
+                    var cleanDelText = delText.replace(/\s*\(Offer Applied\)/i, '').trim();
+                    var isOfferApplied = /offer applied/i.test(delText);
                     if (priceTag) {
-                      priceTag.textContent = isUnconfigured ? '' : (isFree ? '— FREE' : '— ' + delText);
+                      priceTag.textContent = isUnconfigured ? '' : (isFree ? '— FREE' : '— ' + cleanDelText);
                       priceTag.style.color = isFree ? '#16a34a' : '#0f172a';
                     }
                     if (offerBadge) {
@@ -351,9 +353,13 @@
                         st.style.color = '#64748b';
                         st.style.background = '#f1f5f9';
                       } else if (isFree) {
-                        st.textContent = 'Free Shipping - Est. Delivery: ' + estDays;
+                        st.textContent = 'Est. Delivery: ' + estDays + ' - Free Shipping';
                         st.style.color = '#16a34a';
                         st.style.background = '#dcfce7';
+                      } else if (isOfferApplied) {
+                        st.textContent = 'Est. Delivery: ' + estDays + ' - Offer Applied';
+                        st.style.color = '#0369a1';
+                        st.style.background = '#e0f2fe';
                       } else {
                         st.textContent = 'Est. Delivery: ' + estDays;
                         st.style.color = '#0369a1';
