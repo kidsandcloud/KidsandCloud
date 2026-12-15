@@ -8609,6 +8609,8 @@ html body .drawer-nav-list .drawer-nav-item {
 }
 
 html body .kc-alkatra-normal.kc-alkatra-normal,
+html body #mobileMenuDrawer,
+html body #mobileMenuDrawer *,
 html body #cartDrawer,
 html body #cartDrawer div,
 html body #cartDrawer span:not(.star):not(.stars),
