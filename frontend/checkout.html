@@ -336,16 +336,20 @@
                     }
                     var cleanDelText = delText.replace(/\s*\(Offer Applied\)/i, '').trim();
                     var isOfferApplied = /offer applied/i.test(delText);
+                    var zoneInfo = (typeof getSelectedShippingZoneInfo === 'function' && stateEl && stateEl.value)
+                      ? getSelectedShippingZoneInfo(stateEl.value)
+                      : null;
+                    var stdRate = (zoneInfo && (zoneInfo.rate !== undefined || zoneInfo.fee !== undefined))
+                      ? Number(zoneInfo.rate !== undefined ? zoneInfo.rate : zoneInfo.fee)
+                      : null;
                     if (priceTag) {
-                      priceTag.textContent = '';
+                      priceTag.textContent = (!isUnconfigured && stdRate !== null && !isNaN(stdRate)) ? ('— ₹' + stdRate) : '';
+                      priceTag.style.color = '#0f172a';
                     }
                     if (offerBadge) {
                       offerBadge.style.display = 'none';
                     }
                     if (st) {
-                      var zoneInfo = (typeof getSelectedShippingZoneInfo === 'function' && stateEl && stateEl.value)
-                        ? getSelectedShippingZoneInfo(stateEl.value)
-                        : null;
                       var estDays = (zoneInfo && zoneInfo.deliveryDays) ? zoneInfo.deliveryDays : '2 - 3 Days';
                       if (isUnconfigured) {
                         st.textContent = 'Select State for delivery date';
