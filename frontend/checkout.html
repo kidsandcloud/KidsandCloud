@@ -342,17 +342,24 @@
                       offerBadge.style.display = isFree ? 'inline-block' : 'none';
                     }
                     if (st) {
+                      var zoneInfo = (typeof getSelectedShippingZoneInfo === 'function' && stateEl && stateEl.value)
+                        ? getSelectedShippingZoneInfo(stateEl.value)
+                        : null;
+                      var estDays = (zoneInfo && zoneInfo.deliveryDays) ? zoneInfo.deliveryDays : '2 - 3 Days';
                       if (isUnconfigured) {
-                        st.textContent = 'Select State to calculate';
+                        st.textContent = 'Select State for delivery date';
                         st.style.color = '#64748b';
                         st.style.background = '#f1f5f9';
                       } else if (isFree) {
-                        st.textContent = 'Free Shipping Unlocked';
+                        st.textContent = 'Free Shipping • Est. Delivery: ' + estDays;
                         st.style.color = '#16a34a';
                         st.style.background = '#dcfce7';
                       } else {
-                        st.textContent = 'State: ' + stateEl.value;
+                        st.textContent = 'Est. Delivery: ' + estDays;
                         st.style.color = '#0369a1';
+                        st.style.background = '#e0f2fe';
+                      }
+                    }
                         st.style.background = '#e0f2fe';
                       }
                     }
