@@ -8595,9 +8595,11 @@ body:not(.checkout-page) .product-reviews-header h3 {
   font-size: 16px !important;
 }
 
-/* Alkatra Bold (Requested Headings, Badges & Header Nav) */
+/* Alkatra Bold (Requested Headings, Badges, Product Card Titles & Header Nav) */
 html body .kc-fira-bold-italic.kc-fira-bold-italic,
 html body .detail-title.detail-title,
+html body .product-card .product-title,
+html body .product-card h3,
 html body #mainHeaderNavLinks .nav-link,
 html body #mainHeaderNavLinks a,
 html body .drawer-nav-list .drawer-nav-item {
