@@ -594,20 +594,20 @@
 
             <!-- Coupon Selector / Input in Checkout -->
             <div class="checkout-coupon-section"
-              style="margin: 14px 0 16px; padding: 0; background: transparent; border: none;">
-              <div style="display: flex; flex-direction: column; gap: 8px;">
+              style="margin: 12px 0 14px; padding: 0; background: transparent; border: none;">
+              <div style="display: flex; flex-direction: column; gap: 4px;">
                 <select id="checkoutCouponSelect" class="form-control"
-                  style="font-size: 13px; padding: 9px 12px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; font-weight: 500;"
+                  style="margin: 0 !important; font-size: 13px; padding: 9px 12px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; font-weight: 500;"
                   onchange="onSelectCheckoutCouponDropdown(this.value)">
                   <option value="">🏷️ Select an available coupon</option>
                   <!-- Populated via JS -->
                 </select>
-                <div class="coupon-box" style="margin-bottom: 0; display: flex; gap: 8px; align-items: stretch;">
+                <div class="coupon-box" style="margin: 0 !important; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 8px !important; align-items: stretch !important; width: 100% !important;">
                   <input type="text" id="checkoutCouponInput" class="coupon-input"
                     placeholder="Discount code (e.g. KIDSANDCLOUD10)"
-                    style="flex: 1; font-size: 13px; padding: 9px 12px; border-radius: 8px; border: 1px solid #e2e8f0; background: #ffffff; text-transform: uppercase;">
+                    style="flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; margin: 0 !important; font-size: 13px; padding: 9px 12px; border-radius: 8px; border: 1px solid #e2e8f0; background: #ffffff; text-transform: uppercase;">
                   <button type="button" class="btn btn-secondary btn-sm"
-                    style="padding: 0 16px; border-radius: 8px; font-weight: 600; font-size: 13px; background: #0f172a; color: #ffffff; border: none;"
+                    style="flex: 0 0 auto !important; width: auto !important; margin: 0 !important; padding: 0 18px !important; border-radius: 8px; font-weight: 600; font-size: 13px; background: #0f172a; color: #ffffff; border: none; white-space: nowrap !important;"
                     onclick="applyCheckoutCouponCode()">Apply</button>
                 </div>
               </div>
