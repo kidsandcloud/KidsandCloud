@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@600;700&family=Protest+Riot&display=swap');
 
 /* ==========================================================================
    KidsandCloud — BABY & MOTHER CLOTHING E-COMMERCE DESIGN SYSTEM
@@ -8603,5 +8603,16 @@ html body #mainHeaderNavLinks a,
 html body .drawer-nav-list .drawer-nav-item {
   font-family: 'Alkatra', system-ui, sans-serif !important;
   font-weight: 700 !important;
+  font-style: normal !important;
+}
+
+/* Protest Riot (Brand Story & Why Choose KidsandCloud Section) */
+html body .kc-brand-story-copy.kc-brand-story-copy,
+html body .kc-brand-story-copy.kc-brand-story-copy p,
+html body .kc-brand-story-copy.kc-brand-story-copy h3,
+html body .kc-brand-story-copy.kc-brand-story-copy strong,
+html body .kc-brand-story-copy.kc-brand-story-copy li {
+  font-family: 'Protest Riot', sans-serif !important;
+  font-weight: 400 !important;
   font-style: normal !important;
 }
