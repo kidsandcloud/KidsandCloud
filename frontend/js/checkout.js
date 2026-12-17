@@ -896,10 +896,20 @@ function renderCheckoutSummary() {
       codTab.style.opacity = '0.55';
       codTab.title = totals.codCheck.reason;
     }
-    if (codSubtext) codSubtext.textContent = 'Unavailable for this order';
+    if (codSubtext) {
+      const selState = (CheckoutState.selectedState || '').trim();
+      if (!selState) {
+        codSubtext.textContent = 'Tamil Nadu only';
+      } else if (selState.toLowerCase() !== 'tamil nadu') {
+        codSubtext.textContent = `${selState} not available`;
+      } else if (totals.subtotal > 1500) {
+        codSubtext.textContent = 'COD limit ₹1500 only';
+      } else {
+        codSubtext.textContent = 'Unavailable';
+      }
+    }
     if (codEligibleBox) codEligibleBox.style.display = 'none';
-    if (codIneligibleBox) codIneligibleBox.style.display = 'block';
-    if (codReasonElem) codReasonElem.textContent = totals.codCheck.reason;
+    if (codIneligibleBox) codIneligibleBox.style.display = 'none';
   }
 
   // Update Pay Button
