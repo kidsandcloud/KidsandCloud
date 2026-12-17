@@ -133,8 +133,8 @@ public class OrderService {
             if (item == null || item.getQty() <= 0) continue;
             try {
                 Product prod = null;
-                if (item.getProductId() != null && !item.getProductId().isBlank()) {
-                    prod = productRepository.findById(item.getProductId()).orElse(null);
+                if (item.getId() != null && !item.getId().isBlank()) {
+                    prod = productRepository.findById(item.getId()).orElse(null);
                 }
                 if (prod == null && item.getName() != null && !item.getName().isBlank()) {
                     prod = productRepository.findAll().stream()
@@ -149,11 +149,13 @@ public class OrderService {
                     int totalVariantStock = 0;
                     for (WeightOption wo : prod.getWeights()) {
                         String woSize = wo.getSize() != null ? wo.getSize().trim() : (wo.getWeight() != null ? wo.getWeight().trim() : "");
+                        int curStock = wo.getStock() != null ? wo.getStock() : 0;
                         if (!updatedVariant && !targetWeight.isEmpty() && woSize.equalsIgnoreCase(targetWeight)) {
-                            wo.setStock(Math.max(0, wo.getStock() - item.getQty()));
+                            curStock = Math.max(0, curStock - item.getQty());
+                            wo.setStock(curStock);
                             updatedVariant = true;
                         }
-                        totalVariantStock += Math.max(0, wo.getStock());
+                        totalVariantStock += Math.max(0, curStock);
                     }
                     prod.setStock(totalVariantStock);
                 } else {

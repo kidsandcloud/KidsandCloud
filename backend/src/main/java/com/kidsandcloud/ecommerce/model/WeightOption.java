@@ -5,6 +5,7 @@ public class WeightOption {
     private double price;
     private double originalPrice;
     private double cost;
+    private Integer stock;
 
     public WeightOption() {}
 
@@ -29,4 +30,7 @@ public class WeightOption {
 
     public double getCost() { return cost; }
     public void setCost(double cost) { this.cost = cost; }
+
+    public Integer getStock() { return stock; }
+    public void setStock(Integer stock) { this.stock = stock; }
 }
