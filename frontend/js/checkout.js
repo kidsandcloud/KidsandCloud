@@ -626,7 +626,7 @@ function renderCheckoutSummary() {
   // If user selected COD, but order is NOT eligible, immediately fallback to Prepaid
   if (CheckoutState.activePaymentMethod === 'cod' && !totals.codCheck.eligible) {
     CheckoutState.activePaymentMethod = 'prepaid';
-    showToast(`COD unavailable: ${totals.codCheck.reason}`, 'error');
+    // Silently switch to prepaid when COD is unavailable
     // Recalculate with prepaid selected
     return renderCheckoutSummary();
   }
@@ -957,7 +957,7 @@ function selectPaymentMethod(method, triggerSummaryUpdate = true) {
     const subtotal = CheckoutState.cart.reduce((sum, item) => sum + (Math.round(Number(item.price || 0) * (Number(item.qty) || 1))), 0);
     const check = evaluateCodEligibility(subtotal, CheckoutState.selectedState);
     if (!check.eligible) {
-      showToast(check.reason, 'error');
+      // COD unavailable
       // Do not allow switching to COD if ineligible
       CheckoutState.activePaymentMethod = 'prepaid';
       method = 'prepaid';
