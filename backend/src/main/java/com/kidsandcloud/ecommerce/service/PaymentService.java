@@ -124,9 +124,9 @@ public class PaymentService {
                     "Cash on Delivery is only available for deliveries within Tamil Nadu. Prepaid payment is available for all destinations.");
         }
 
-        if (subtotal > 500.0) {
+        if (subtotal > 1500.0) {
             return new CodEligibilityResult(false, String.format(
-                    "Cash on Delivery is only available for orders up to \u20B9500 (your subtotal is \u20B9%.0f). Please choose Prepaid online payment.",
+                    "Cash on Delivery is only available for orders up to \u20B91500 (your subtotal is \u20B9%.0f). Please choose Prepaid online payment.",
                     subtotal));
         }
 

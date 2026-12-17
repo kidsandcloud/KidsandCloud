@@ -245,10 +245,10 @@ function evaluateCodEligibility(subtotal, state) {
     };
   }
 
-  if (subtotal > 500) {
+  if (subtotal > 1500) {
     return {
       eligible: false,
-      reason: `Cash on Delivery is unavailable because your order subtotal is ₹${Math.round(subtotal)} (limit is ₹500). Please select Prepaid online payment to complete your order.`
+      reason: `Cash on Delivery is unavailable because your order subtotal is ₹${Math.round(subtotal)} (limit is ₹1500). Please select Prepaid online payment to complete your order.`
     };
   }
 
