@@ -2087,7 +2087,8 @@ async function handleAddProductForm(event) {
     const size = row.querySelector('.v-weight').value.trim();
     const price = parseFloat(row.querySelector('.v-price').value) || 0;
     const originalPrice = parseFloat(row.querySelector('.v-orig-price').value) || (price + 25);
-    const vStock = parseInt(row.querySelector('.v-stock').value) || stock;
+    const rawVStock = parseInt(row.querySelector('.v-stock').value, 10);
+    const vStock = isNaN(rawVStock) ? stock : rawVStock;
     if (size && price > 0) {
       sizes.push({
         size,
