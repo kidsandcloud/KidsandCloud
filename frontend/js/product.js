@@ -142,9 +142,12 @@ function renderProductDetail(prod) {
   }
   ProductState.selectedProduct = prod;
   const availableOptions = (prod.sizes && prod.sizes.length) ? prod.sizes : ((prod.weights && prod.weights.length) ? prod.weights : (prod.variants || []));
-  const initialOption = availableOptions.length > 0 ? availableOptions[0] : { size: 'Free Size', weight: 'Free Size', price: 999, originalPrice: 0 };
-  ProductState.activeSizeOption = initialOption;
-  ProductState.activeWeightOption = initialOption;
+  const getOptStock = (opt) => (opt && opt.stock !== undefined && opt.stock !== null) ? Number(opt.stock) : Number(prod.stock !== undefined && prod.stock !== null ? prod.stock : 25);
+  const firstInStock = availableOptions.find(o => getOptStock(o) > 0) || availableOptions[0];
+  const initialOption = firstInStock || { size: 'Free Size', weight: 'Free Size', price: 999, originalPrice: 0, stock: getOptStock(null) };
+  const initialStock = getOptStock(initialOption);
+  ProductState.activeSizeOption = { ...initialOption, stock: initialStock };
+  ProductState.activeWeightOption = ProductState.activeSizeOption;
 
   // Free shipping check for visual badge
   const rawRules = (Array.isArray(ProductState.shippingRules) && ProductState.shippingRules.length > 0)
@@ -229,8 +232,8 @@ function renderProductDetail(prod) {
         </div>
 
         <div class="detail-stock-indicator">
-          <span class="stock-dot"></span>
-          <span>In Stock (${prod.stock || 25} units available)</span>
+          <span class="stock-dot" id="detailStockDot" style="background:${initialStock > 0 ? '#16a34a' : '#dc2626'};"></span>
+          <span id="detailStockText" style="color:${initialStock > 0 ? '' : '#dc2626'};">${initialStock > 0 ? `In Stock (${initialStock} units available)` : 'Out of Stock'}</span>
         </div>
 
         ${prod.description ? `<p class="detail-desc kc-alkatra-normal" style="margin: 6px 0 8px;">${prod.description}</p>` : ''}
@@ -248,10 +251,13 @@ function renderProductDetail(prod) {
             ${(prod.sizes || prod.weights || []).map((s, i) => {
               const sLabel = s.size || s.weight || '';
               const safeLabel = String(sLabel).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+              const sStock = getOptStock(s);
+              const isSelected = (s === firstInStock);
+              const isOos = sStock <= 0;
               return `
-              <button class="weight-pill ${i === 0 ? 'selected' : ''}" style="padding: 8px 18px; font-size: 14px;"
-                onclick="setDetailSize('${safeLabel}', ${s.price}, ${s.originalPrice || 0}, this)">
-                <strong>${sLabel}</strong> — ₹${s.price}
+              <button class="weight-pill ${isSelected ? 'selected' : ''}" ${isOos ? 'disabled' : ''} style="padding: 8px 18px; font-size: 14px;${isOos ? ' opacity: 0.45; cursor: not-allowed; text-decoration: line-through;' : ''}"
+                onclick="setDetailSize('${safeLabel}', ${s.price}, ${s.originalPrice || 0}, this, ${sStock})">
+                <strong>${sLabel}</strong> — ₹${s.price}${isOos ? ' (Out of Stock)' : ''}
               </button>
             `;
             }).join('')}
@@ -358,27 +364,45 @@ function toggleIngredientsAccordion() {
 }
 window.toggleIngredientsAccordion = toggleIngredientsAccordion;
 
-function setDetailSize(size, price, origPrice, elem) {
+function setDetailSize(size, price, origPrice, elem, stock) {
+  if (elem && elem.disabled) return;
   document.querySelectorAll('.detail-info .weight-pill').forEach(p => p.classList.remove('selected'));
-  elem.classList.add('selected');
+  if (elem) elem.classList.add('selected');
 
-  const option = { size, weight: size, price, originalPrice: origPrice };
+  const parsedStock = (stock !== undefined && stock !== null) ? Number(stock) : 25;
+  const option = { size, weight: size, price, originalPrice: origPrice, stock: parsedStock };
   ProductState.activeSizeOption = option;
   ProductState.activeWeightOption = option;
 
   const priceElem = document.getElementById('detailPriceDisplay');
   const origElem = document.getElementById('detailOrigPriceDisplay');
+  const stockText = document.getElementById('detailStockText');
+  const stockDot = document.getElementById('detailStockDot');
+  const qtyInput = document.getElementById('detailQtyInput');
 
   if (priceElem) priceElem.textContent = `₹${price}`;
   if (origElem) origElem.textContent = origPrice ? `₹${origPrice}` : '';
+  if (stockText) {
+    stockText.textContent = parsedStock > 0 ? `In Stock (${parsedStock} units available)` : 'Out of Stock';
+    stockText.style.color = parsedStock > 0 ? '' : '#dc2626';
+  }
+  if (stockDot) {
+    stockDot.style.background = parsedStock > 0 ? '#16a34a' : '#dc2626';
+  }
+  if (qtyInput && parsedStock > 0 && parseInt(qtyInput.value, 10) > parsedStock) {
+    qtyInput.value = parsedStock;
+  }
 }
 
 function stepDetailQty(delta) {
   const input = document.getElementById('detailQtyInput');
   if (!input) return;
+  const maxStock = (ProductState.activeSizeOption && ProductState.activeSizeOption.stock !== undefined)
+    ? Math.min(25, Math.max(1, Number(ProductState.activeSizeOption.stock)))
+    : 25;
   let val = parseInt(input.value) + delta;
   if (val < 1) val = 1;
-  if (val > 25) val = 25;
+  if (val > maxStock) val = maxStock;
   input.value = val;
 }
 

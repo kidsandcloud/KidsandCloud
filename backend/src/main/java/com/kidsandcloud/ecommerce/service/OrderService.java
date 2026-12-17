@@ -1,7 +1,11 @@
 package com.kidsandcloud.ecommerce.service;
 
 import com.kidsandcloud.ecommerce.model.Order;
+import com.kidsandcloud.ecommerce.model.OrderItem;
+import com.kidsandcloud.ecommerce.model.Product;
+import com.kidsandcloud.ecommerce.model.WeightOption;
 import com.kidsandcloud.ecommerce.repository.OrderRepository;
+import com.kidsandcloud.ecommerce.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -15,10 +19,12 @@ public class OrderService {
     private static final Logger log = LoggerFactory.getLogger(OrderService.class);
 
     private final OrderRepository orderRepository;
+    private final ProductRepository productRepository;
     private final Map<String, Order> memoryOrders = new ConcurrentHashMap<>();
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(OrderRepository orderRepository, ProductRepository productRepository) {
         this.orderRepository = orderRepository;
+        this.productRepository = productRepository;
     }
 
     public List<Order> getAllOrders() {
@@ -98,11 +104,19 @@ public class OrderService {
     }
 
     public Order saveOrder(Order order) {
+        boolean isNewOrder = false;
+        try {
+            isNewOrder = (order.getId() == null) || !orderRepository.existsById(order.getId());
+        } catch (Throwable ignored) {}
+
         if (order.getId() != null) {
             memoryOrders.put(order.getId(), order);
         }
         try {
             Order saved = orderRepository.save(order);
+            if (isNewOrder && saved != null && saved.getItems() != null) {
+                deductStockForItems(saved.getItems());
+            }
             if (saved != null && saved.getId() != null) {
                 memoryOrders.put(saved.getId(), saved);
                 return saved;
@@ -111,6 +125,45 @@ public class OrderService {
             log.warn("[OrderService] MongoDB offline during order save: {}. Stored safely in memory.", t.getMessage());
         }
         return order;
+    }
+
+    private void deductStockForItems(List<OrderItem> items) {
+        if (productRepository == null || items == null) return;
+        for (OrderItem item : items) {
+            if (item == null || item.getQty() <= 0) continue;
+            try {
+                Product prod = null;
+                if (item.getProductId() != null && !item.getProductId().isBlank()) {
+                    prod = productRepository.findById(item.getProductId()).orElse(null);
+                }
+                if (prod == null && item.getName() != null && !item.getName().isBlank()) {
+                    prod = productRepository.findAll().stream()
+                            .filter(p -> p.getName() != null && p.getName().equalsIgnoreCase(item.getName().trim()))
+                            .findFirst().orElse(null);
+                }
+                if (prod == null) continue;
+
+                String targetWeight = item.getWeight() != null ? item.getWeight().trim() : "";
+                boolean updatedVariant = false;
+                if (prod.getWeights() != null && !prod.getWeights().isEmpty()) {
+                    int totalVariantStock = 0;
+                    for (WeightOption wo : prod.getWeights()) {
+                        String woSize = wo.getSize() != null ? wo.getSize().trim() : (wo.getWeight() != null ? wo.getWeight().trim() : "");
+                        if (!updatedVariant && !targetWeight.isEmpty() && woSize.equalsIgnoreCase(targetWeight)) {
+                            wo.setStock(Math.max(0, wo.getStock() - item.getQty()));
+                            updatedVariant = true;
+                        }
+                        totalVariantStock += Math.max(0, wo.getStock());
+                    }
+                    prod.setStock(totalVariantStock);
+                } else {
+                    prod.setStock(Math.max(0, prod.getStock() - item.getQty()));
+                }
+                productRepository.save(prod);
+            } catch (Throwable t) {
+                log.warn("[OrderService] Failed to deduct stock for item {}: {}", item.getName(), t.getMessage());
+            }
+        }
     }
 
     public boolean deleteOrder(String id) {
