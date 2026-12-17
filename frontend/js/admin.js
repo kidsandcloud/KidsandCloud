@@ -1457,15 +1457,29 @@ function viewOrderReceipt(orderId) {
           </tr>
         </thead>
         <tbody>
-          ${(ord.items || []).map(item => `
+          ${(ord.items || []).map(item => {
+            const matchedProd = (AdminState.products || []).find(p =>
+              (item.id && p.id === item.id) ||
+              (item.productId && p.id === item.productId) ||
+              (item.name && p.name && p.name.toLowerCase() === item.name.toLowerCase())
+            );
+            const itemImg = item.image || item.imageUrl || (matchedProd && (matchedProd.image || matchedProd.imageUrl)) || '/assets/images/placeholder-baby.svg';
+            return `
             <tr>
-              <td><strong>${item.name}</strong>${item.selectedVarieties && item.selectedVarieties.length ? `<div style="margin-top:4px;font-size:11.5px;color:#15803d;background:#ecfdf5;padding:4px 8px;border-radius:6px;border:1px solid #bbf7d0;display:inline-block;"><strong>🌿 Selected Varieties:</strong><br>${item.selectedVarieties.join(' • ')}</div>` : ''}</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <img src="${itemImg}" alt="${item.name || 'Item'}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;flex-shrink:0;" onerror="this.onerror=null;this.src='/assets/images/placeholder-baby.svg';">
+                  <div>
+                    <strong>${item.name}</strong>${item.selectedVarieties && item.selectedVarieties.length ? `<div style="margin-top:4px;font-size:11.5px;color:#15803d;background:#ecfdf5;padding:4px 8px;border-radius:6px;border:1px solid #bbf7d0;display:inline-block;"><strong>🌿 Selected Varieties:</strong><br>${item.selectedVarieties.join(' • ')}</div>` : ''}
+                  </div>
+                </div>
+              </td>
               <td><span class="badge badge-primary">${item.weight || 'Standard'}</span></td>
               <td>₹${item.price}</td>
               <td><strong>${item.qty}</strong></td>
               <td style="text-align: right; font-weight: 700;">₹${item.price * item.qty}</td>
             </tr>
-          `).join('')}
+          `; }).join('')}
         </tbody>
       </table>
 
