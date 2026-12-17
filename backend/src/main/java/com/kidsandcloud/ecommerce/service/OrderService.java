@@ -133,10 +133,7 @@ public class OrderService {
             if (item == null || item.getQty() <= 0) continue;
             try {
                 Product prod = null;
-                if (item.getId() != null && !item.getId().isBlank()) {
-                    prod = productRepository.findById(item.getId()).orElse(null);
-                }
-                if (prod == null && item.getName() != null && !item.getName().isBlank()) {
+                if (item.getName() != null && !item.getName().isBlank()) {
                     prod = productRepository.findAll().stream()
                             .filter(p -> p.getName() != null && p.getName().equalsIgnoreCase(item.getName().trim()))
                             .findFirst().orElse(null);
