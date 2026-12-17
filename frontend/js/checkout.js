@@ -395,6 +395,9 @@ function renderCheckoutStateDropdown() {
   }
 
   updateShippingZoneForState(CheckoutState.selectedState);
+  if (!CheckoutState.selectedState && typeof window.kcTriggerPinStateSync === 'function') {
+    window.kcTriggerPinStateSync();
+  }
 }
 
 /**

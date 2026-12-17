@@ -390,6 +390,7 @@
                       var optTxt = (sel.options[i].textContent || '').trim().toLowerCase();
                       if (optVal === target || optTxt === target || optTxt.indexOf(target) !== -1 || (optVal.length > 2 && target.indexOf(optVal) !== -1)) {
                         sel.value = sel.options[i].value;
+                        sel.dispatchEvent(new Event('change', { bubbles: true }));
                         if (typeof window.onCheckoutStateChange === 'function') window.onCheckoutStateChange();
                         return true;
                       }
@@ -440,6 +441,10 @@
                   pinEl.addEventListener('input', handlePinLookup);
                   pinEl.addEventListener('change', handlePinLookup);
                   pinEl.addEventListener('blur', handlePinLookup);
+                  window.kcTriggerPinStateSync = function() {
+                    lastLookedUp = '';
+                    handlePinLookup();
+                  };
                   if ((pinEl.value || '').replace(/\D/g, '').length === 6) handlePinLookup();
                 })();
               </script>
