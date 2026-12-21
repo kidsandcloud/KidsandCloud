@@ -200,8 +200,15 @@ function renderProductDetail(prod) {
   const galleryThumbsHtml = allGalleryImgs.length > 1
     ? `<div class="kc-gallery-thumbs" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;width:100%;max-width:450px;">${allGalleryImgs.map((u, idx) => `<img class="kc-gallery-thumb" src="${u}" onclick="var m=document.getElementById('detailMainImg');if(m)m.src=this.src;document.querySelectorAll('.kc-gallery-thumb').forEach(function(t){t.style.borderColor='#e5e7eb';});this.style.borderColor='#0f172a';" style="width:64px !important;height:80px !important;min-width:64px;max-width:64px;object-fit:cover;object-position:center top;border-radius:8px;border:2px solid ${idx===0?'#0f172a':'#e5e7eb'};cursor:pointer;display:inline-block;" alt="Thumbnail ${idx+1}">`).join('')}</div>`
     : '';
+  const allOutOfStock = availableOptions.length > 0
+    ? availableOptions.every(o => getOptStock(o) <= 0)
+    : (Number(prod.stock !== undefined && prod.stock !== null ? prod.stock : 25) <= 0);
+  const stockBadgeColor = initialStock === 1 ? '#ea580c' : (initialStock > 1 ? '#16a34a' : '#dc2626');
+  const stockLabelText = initialStock === 1
+    ? 'Hurry! Only 1 unit left'
+    : (initialStock > 1 ? `In Stock (${initialStock} units available)` : 'Out of Stock');
   const detailMediaHtml = prodImg
-    ? `<img id="detailMainImg" src="${prodImg}" alt="${prod.name}" class="detail-product-img" decoding="async" fetchpriority="high" style="width:100%;display:block;" onerror="this.onerror=null; this.src='assets/images/placeholder-baby.svg';">`
+    ? `<div style="position:relative;width:100%;"><img id="detailMainImg" src="${prodImg}" alt="${prod.name}" class="detail-product-img" decoding="async" fetchpriority="high" style="width:100%;display:block;${allOutOfStock ? 'filter:grayscale(35%);opacity:0.75;' : ''}" onerror="this.onerror=null; this.src='assets/images/placeholder-baby.svg';">${allOutOfStock ? '<span style="position:absolute;top:14px;left:14px;background:#dc2626;color:#fff;font-weight:800;font-size:13px;padding:6px 14px;border-radius:8px;letter-spacing:0.04em;box-shadow:0 4px 12px rgba(220,38,38,0.35);">OUT OF STOCK</span>' : ''}</div>`
     : `<span>${(prod.emoji && prod.emoji !== '🥘' ? prod.emoji : '👶')}</span>`;
 
   container.innerHTML = `
@@ -232,8 +239,8 @@ function renderProductDetail(prod) {
         </div>
 
         <div class="detail-stock-indicator">
-          <span class="stock-dot" id="detailStockDot" style="background:${initialStock > 0 ? '#16a34a' : '#dc2626'};"></span>
-          <span id="detailStockText" style="color:${initialStock > 0 ? '' : '#dc2626'};">${initialStock > 0 ? `In Stock (${initialStock} units available)` : 'Out of Stock'}</span>
+          <span class="stock-dot" id="detailStockDot" style="background:${stockBadgeColor};"></span>
+          <span id="detailStockText" style="font-weight:700 !important;color:${initialStock === 1 ? '#ea580c' : (initialStock > 1 ? '#0f172a' : '#dc2626')};">${stockLabelText}</span>
         </div>
 
         ${prod.description ? `<p class="detail-desc kc-alkatra-normal" style="margin: 6px 0 8px;">${prod.description}</p>` : ''}
@@ -255,7 +262,7 @@ function renderProductDetail(prod) {
               const isSelected = (s === firstInStock);
               const isOos = sStock <= 0;
               return `
-              <button class="weight-pill ${isSelected ? 'selected' : ''}" ${isOos ? 'disabled' : ''} style="padding: 8px 18px; font-size: 14px;${isOos ? ' opacity: 0.45; cursor: not-allowed; text-decoration: line-through;' : ''}"
+              <button class="weight-pill ${isSelected ? 'selected' : ''}" ${isOos ? 'disabled' : ''} style="padding: 8px 18px; font-size: 14px;${isOos ? ' opacity: 0.45 !important; cursor: not-allowed !important; text-decoration: line-through !important;' : ''}"
                 onclick="setDetailSize('${safeLabel}', ${s.price}, ${s.originalPrice || 0}, this, ${sStock})">
                 <strong>${sLabel}</strong> — ₹${s.price}${isOos ? ' (Out of Stock)' : ''}
               </button>
@@ -383,11 +390,14 @@ function setDetailSize(size, price, origPrice, elem, stock) {
   if (priceElem) priceElem.textContent = `₹${price}`;
   if (origElem) origElem.textContent = origPrice ? `₹${origPrice}` : '';
   if (stockText) {
-    stockText.textContent = parsedStock > 0 ? `In Stock (${parsedStock} units available)` : 'Out of Stock';
-    stockText.style.color = parsedStock > 0 ? '' : '#dc2626';
+    stockText.textContent = parsedStock === 1
+      ? 'Hurry! Only 1 unit left'
+      : (parsedStock > 1 ? `In Stock (${parsedStock} units available)` : 'Out of Stock');
+    stockText.style.fontWeight = '700';
+    stockText.style.color = parsedStock === 1 ? '#ea580c' : (parsedStock > 1 ? '#0f172a' : '#dc2626');
   }
   if (stockDot) {
-    stockDot.style.background = parsedStock > 0 ? '#16a34a' : '#dc2626';
+    stockDot.style.background = parsedStock === 1 ? '#ea580c' : (parsedStock > 1 ? '#16a34a' : '#dc2626');
   }
   if (qtyInput && parsedStock > 0 && parseInt(qtyInput.value, 10) > parsedStock) {
     qtyInput.value = parsedStock;
