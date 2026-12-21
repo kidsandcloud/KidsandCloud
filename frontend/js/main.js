@@ -537,7 +537,10 @@ function renderFeaturedCombos() {
 
 function createProductCardHTML(prod, index = 0) {
   const variants = prod.sizes || prod.weights || [];
-  const defaultVariant = variants[0] || {};
+  const getVarStock = (v) => (v && v.stock !== undefined && v.stock !== null) ? Number(v.stock) : Number(prod.stock !== undefined && prod.stock !== null ? prod.stock : 25);
+  const allOos = variants.length > 0 ? variants.every(v => getVarStock(v) <= 0) : (Number(prod.stock !== undefined && prod.stock !== null ? prod.stock : 25) <= 0);
+  const firstInStock = variants.find(v => getVarStock(v) > 0) || variants[0];
+  const defaultVariant = firstInStock || {};
   const isWishlisted = MainState.wishlist.includes(prod.id);
   const prodImg = prod.image || prod.imageUrl;
   const isAboveFold = (typeof index === 'number' && index < 4);
@@ -551,8 +554,9 @@ function createProductCardHTML(prod, index = 0) {
 
   return `
     <div class="product-card" data-product-id="${prod.id}">
-      <a href="product.html?id=${prod.id}" class="product-image-wrap" style="text-decoration: none;">
+      <a href="product.html?id=${prod.id}" class="product-image-wrap" style="text-decoration: none; position: relative;">
         ${mediaHtml}
+        ${allOos ? `<span style="position:absolute;top:10px;left:10px;background:#dc2626;color:#fff;font-weight:800;font-size:11px;padding:4px 10px;border-radius:6px;letter-spacing:0.04em;z-index:2;">OUT OF STOCK</span>` : ''}
       </a>
 
       <div class="product-content">
@@ -576,8 +580,10 @@ function createProductCardHTML(prod, index = 0) {
           ${variants.map((v, idx) => {
             const label = v.size || v.weight || '';
             const safeLabel = String(label).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const vOos = getVarStock(v) <= 0;
+            const isSel = (v === firstInStock && !vOos);
             return `
-            <button class="weight-pill ${idx === 0 ? 'selected' : ''}" 
+            <button class="weight-pill ${isSel ? 'selected' : ''}" ${vOos ? 'disabled' : ''} style="${vOos ? 'opacity:0.45 !important;cursor:not-allowed !important;text-decoration:line-through !important;' : ''}"
               onclick="selectCardWeight('${prod.id}', '${safeLabel}', ${v.price}, ${v.originalPrice || 0}, this, event)">
               ${label}
             </button>
@@ -590,8 +596,8 @@ function createProductCardHTML(prod, index = 0) {
             <span class="price-current" id="price-display-${prod.id}">₹${defaultVariant.price || 0}</span>
             ${defaultVariant.originalPrice ? `<span class="price-original" id="orig-display-${prod.id}">₹${defaultVariant.originalPrice}</span>` : ''}
           </div>
-          <button class="btn btn-card-add btn-primary btn-sm" onclick="quickAddToCart('${prod.id}', event)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Add to Cart
+          <button class="btn btn-card-add btn-primary btn-sm" ${allOos ? 'disabled style="opacity:0.55;cursor:not-allowed;background:#64748b;border-color:#64748b;"' : ''} onclick="quickAddToCart('${prod.id}', event)">
+            ${allOos ? 'Out of Stock' : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Add to Cart'}
           </button>
         </div>
       </div>
