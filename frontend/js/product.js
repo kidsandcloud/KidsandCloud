@@ -419,9 +419,19 @@ function stepDetailQty(delta) {
 // Add to Cart / Buy Now
 function addDetailToCart(buyNow = false) {
   const prod = ProductState.selectedProduct;
+  const allSizePills = document.querySelectorAll('.detail-info .weight-pill');
+  const selectedSizePill = document.querySelector('.detail-info .weight-pill.selected:not(:disabled)');
+  if (allSizePills.length > 0 && !selectedSizePill) {
+    showToast('Please select an available size first.', 'warning');
+    return;
+  }
   const sizeOption = ProductState.activeSizeOption || ProductState.activeWeightOption;
   if (!prod || !sizeOption) {
     showToast('Please select a size first.', 'warning');
+    return;
+  }
+  if (sizeOption.stock !== undefined && Number(sizeOption.stock) <= 0) {
+    showToast('This size is currently out of stock.', 'warning');
     return;
   }
 
