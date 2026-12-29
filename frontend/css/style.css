@@ -7085,10 +7085,15 @@ a.footer-contact-item .contact-text {
 /* ==========================================================================
    INAIYAN STYLED CUSTOMER REVIEWS SECTION & CATEGORY PROPORTIONS
    ========================================================================== */
+.categories-grid {
+  gap: 12px !important;
+}
+
 @media (min-width: 992px) {
   .categories-grid {
     grid-template-columns: repeat(auto-fit, minmax(185px, 220px)) !important;
     justify-content: center;
+    gap: 14px !important;
     max-width: 1080px;
     margin: 0 auto;
   }
