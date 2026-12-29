@@ -266,17 +266,14 @@ function renderProductDetail(prod) {
         </div>
 
         <!-- Price Display -->
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
           <span id="detailPriceDisplay" style="font-size: 28px; font-weight: 800; color: var(--primary-hover);">
             Rs. ${initialOption.price || 999}
           </span>
           <span id="detailOrigPriceDisplay" style="font-size: 16px; color: var(--text-light); text-decoration: line-through;">
             ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `Rs. ${initialOption.originalPrice}` : ''}
           </span>
-          ${isFreeDeliveryEligible ? `<span class="badge" style="background:#f8fafc; color:#0f172a; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; border:1px solid #cbd5e1; display:inline-flex; align-items:center; gap:5px;">🚚 FREE Delivery</span>` : (isDiscountedDeliveryEligible ? `<span class="badge" style="background:#fffbeb; color:#b45309; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; border:1px solid #fde68a; display:inline-flex; align-items:center; gap:5px;">🚚 Rs. ${ruleFee} Delivery Offer</span>` : '')}
-        </div>
-        <div style="margin-bottom: 10px;">
-          <span id="detailSaveBadge" style="display: ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? 'inline-block' : 'none'}; background: #dc2626; color: #ffffff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.03em; text-transform: uppercase;">
+          <span id="detailSaveBadge" style="display: ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? 'inline-block' : 'none'}; background: #dc2626; color: #ffffff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.03em; text-transform: uppercase;">
             ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `SAVE ${Math.round(((initialOption.originalPrice - initialOption.price) / initialOption.originalPrice) * 100)}%` : ''}
           </span>
         </div>
