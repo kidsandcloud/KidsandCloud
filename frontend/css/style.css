@@ -8633,12 +8633,19 @@ html body .detail-title.detail-title {
 }
 
 html body .detail-desc,
-html body .kc-wash-care-box li,
 html body .kc-brand-story-copy p,
 html body .kc-brand-story-copy li {
   font-size: 14px !important;
   font-weight: 400 !important;
   line-height: 1.65 !important;
+  color: #475569 !important;
+}
+
+html body .kc-wash-care-box li,
+html body .section-title-wrap p.kc-alkatra-normal {
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
   color: #475569 !important;
 }
 
