@@ -522,41 +522,39 @@
                 <!-- COD Eligible Container -->
                 <div id="codEligibleBox" style="display: none;">
                   <div
-                    style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 16px; margin-bottom: 16px;">
-                    <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px;">
-                      <span style="font-size: 22px;">ℹ️</span>
-                      <div>
-                        <strong style="color: #b45309; font-size: 14px;">Cash on Delivery Policy for Tamil Nadu</strong>
-                      </div>
+                    style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                      <strong style="color: #0f172a; font-size: 13.5px; font-weight: 600;">Cash on Delivery Policy for Tamil Nadu</strong>
                     </div>
 
                     <!-- Financial Breakdown for COD -->
                     <div
-                      style="background: #ffffff; border: 1px solid #fed7aa; border-radius: 8px; padding: 12px 14px; font-size: 13px;">
+                      style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #475569;">
                       <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
                         <span>Product Subtotal:</span>
-                        <strong id="codCalcSubtotal">₹0</strong>
+                        <strong id="codCalcSubtotal" style="color: #0f172a; font-weight: 600;">₹0</strong>
                       </div>
                       <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
                         <span>COD Shipping Charge:</span>
-                        <strong id="codCalcShipping" style="color: #b45309;">₹100</strong>
+                        <strong id="codCalcShipping" style="color: #0f172a; font-weight: 600;">₹100</strong>
                       </div>
-                      <div id="codCalcDiscountRow" style="display: none; justify-content: space-between; margin-bottom: 6px; color: #166534;">
+                      <div id="codCalcDiscountRow" style="display: none; justify-content: space-between; margin-bottom: 6px; color: #047857;">
                         <span>Coupon Discount:</span>
                         <strong id="codCalcDiscount">-₹0</strong>
                       </div>
                       <div
-                        style="display: flex; justify-content: space-between; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px dashed #e2e8f0;">
+                        style="display: flex; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0;">
                         <span>Total Order Amount:</span>
-                        <strong id="codCalcTotal">₹0</strong>
+                        <strong id="codCalcTotal" style="color: #0f172a; font-weight: 600;">₹0</strong>
                       </div>
                       <div
-                        style="display: flex; justify-content: space-between; margin-bottom: 6px; color: #166534; font-weight: 700;">
+                        style="display: flex; justify-content: space-between; margin-bottom: 8px; color: #047857; font-weight: 600;">
                         <span>Mandatory Online Advance (Pay Now):</span>
                         <span id="codCalcAdvance">₹100</span>
                       </div>
                       <div
-                        style="display: flex; justify-content: space-between; padding-top: 6px; border-top: 1.5px solid #fed7aa; font-weight: 800; font-size: 14px; color: #ea580c;">
+                        style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #e2e8f0; font-weight: 700; font-size: 13.5px; color: #0f172a;">
                         <span>Payable to Courier at Delivery:</span>
                         <span id="codCalcRemaining">₹0</span>
                       </div>
