@@ -8812,3 +8812,24 @@ html body.checkout-page label {
     font-size: 22px !important;
   }
 }
+
+/* Editorial serif font (Cormorant Garamond) across storefront (excluding admin) with clean lining numbers */
+body:not(.admin-page),
+body:not(.admin-page) h1,
+body:not(.admin-page) h2,
+body:not(.admin-page) h3,
+body:not(.admin-page) h4,
+body:not(.admin-page) h5,
+body:not(.admin-page) h6,
+body:not(.admin-page) p,
+body:not(.admin-page) a,
+body:not(.admin-page) span,
+body:not(.admin-page) button,
+body:not(.admin-page) input,
+body:not(.admin-page) select,
+body:not(.admin-page) textarea,
+body:not(.admin-page) li,
+body:not(.admin-page) label {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
