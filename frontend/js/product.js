@@ -272,19 +272,21 @@ function renderProductDetail(prod) {
         </div>
 
         <!-- Price Display -->
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
           <span id="detailPriceDisplay" style="font-size: 28px; font-weight: 800; color: var(--primary-hover);">
             Rs. ${initialOption.price || 999}
           </span>
           <span id="detailOrigPriceDisplay" style="font-size: 16px; color: var(--text-light); text-decoration: line-through;">
             ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `Rs. ${initialOption.originalPrice}` : ''}
           </span>
-          <span id="detailSaveBadge" style="display: ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? 'inline-block' : 'none'}; background: #dc2626; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.02em;">
-            ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `Save ${Math.round(((initialOption.originalPrice - initialOption.price) / initialOption.originalPrice) * 100)}%` : ''}
-          </span>
-          ${isFreeDeliveryEligible ? `<span class="badge" style="background:#dcfce7; color:#15803d; font-size:12px; font-weight:700; padding:4px 8px; border-radius:6px; border:1px solid #86efac; display:inline-flex; align-items:center; gap:4px;">🚚 FREE Delivery</span>` : (isDiscountedDeliveryEligible ? `<span class="badge" style="background:#fef3c7; color:#b45309; font-size:12px; font-weight:700; padding:4px 8px; border-radius:6px; border:1px solid #fde68a; display:inline-flex; align-items:center; gap:4px;">🚚 ₹${ruleFee} Delivery Offer</span>` : '')}
+          ${isFreeDeliveryEligible ? `<span class="badge" style="background:#f8fafc; color:#0f172a; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; border:1px solid #cbd5e1; display:inline-flex; align-items:center; gap:5px;">🚚 FREE Delivery</span>` : (isDiscountedDeliveryEligible ? `<span class="badge" style="background:#fffbeb; color:#b45309; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; border:1px solid #fde68a; display:inline-flex; align-items:center; gap:5px;">🚚 Rs. ${ruleFee} Delivery Offer</span>` : '')}
         </div>
-        ${isFreeDeliveryEligible ? `<div style="font-size: 12.5px; color: #047857; font-weight: 600; margin-top: -14px; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; padding: 5px 10px; border-radius: 6px; border: 1px solid #a7f3d0;"><span>✓</span><span>Free Shipping Included across ${matchedRule?.stateScope === 'ALL' ? 'India' : (matchedRule?.stateScope || 'Tamil Nadu')}</span></div>` : (isDiscountedDeliveryEligible ? `<div style="font-size: 12.5px; color: #b45309; font-weight: 600; margin-top: -14px; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 6px; background: #fffbeb; padding: 5px 10px; border-radius: 6px; border: 1px solid #fde68a;"><span>✓</span><span>Special Rs. ${ruleFee} Delivery across ${matchedRule?.stateScope === 'ALL' ? 'India' : (matchedRule?.stateScope || 'Tamil Nadu')}</span></div>` : '')}
+        <div style="margin-bottom: 10px;">
+          <span id="detailSaveBadge" style="display: ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? 'inline-block' : 'none'}; background: #dc2626; color: #ffffff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.03em; text-transform: uppercase;">
+            ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `SAVE ${Math.round(((initialOption.originalPrice - initialOption.price) / initialOption.originalPrice) * 100)}%` : ''}
+          </span>
+        </div>
+        ${isFreeDeliveryEligible ? `<div style="font-size: 13px; color: #047857; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 6px;"><span>✓</span><span>Free Shipping Included across ${matchedRule?.stateScope === 'ALL' ? 'India' : (matchedRule?.stateScope || 'Tamil Nadu')}</span></div>` : (isDiscountedDeliveryEligible ? `<div style="font-size: 13px; color: #b45309; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 6px;"><span>✓</span><span>Special Rs. ${ruleFee} Delivery across ${matchedRule?.stateScope === 'ALL' ? 'India' : (matchedRule?.stateScope || 'Tamil Nadu')}</span></div>` : '')}
 
         <!-- Dynamic Combo Selection Box (Rendered synchronously to eliminate any popping or glitch) -->
         <div id="comboSelectionContainer">${renderProductComboSelectionHtml(prod)}</div>
