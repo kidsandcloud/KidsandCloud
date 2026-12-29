@@ -273,10 +273,13 @@ function renderProductDetail(prod) {
           <span id="detailOrigPriceDisplay" style="font-size: 16px; color: var(--text-light); text-decoration: line-through;">
             ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `Rs. ${initialOption.originalPrice}` : ''}
           </span>
+          ${isFreeDeliveryEligible ? `<span class="badge" style="background:#f8fafc; color:#0f172a; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; border:1px solid #cbd5e1; display:inline-flex; align-items:center; gap:5px;">🚚 FREE Delivery</span>` : (isDiscountedDeliveryEligible ? `<span class="badge" style="background:#fffbeb; color:#b45309; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; border:1px solid #fde68a; display:inline-flex; align-items:center; gap:5px;">🚚 Rs. ${ruleFee} Delivery Offer</span>` : `<span id="detailSaveBadge" style="display: ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? 'inline-block' : 'none'}; background: #dc2626; color: #ffffff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.03em; text-transform: uppercase;">${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `SAVE ${Math.round(((initialOption.originalPrice - initialOption.price) / initialOption.originalPrice) * 100)}%` : ''}</span>`)}
+        </div>
+        ${(isFreeDeliveryEligible || isDiscountedDeliveryEligible) ? `<div style="margin-bottom: 10px;">
           <span id="detailSaveBadge" style="display: ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? 'inline-block' : 'none'}; background: #dc2626; color: #ffffff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.03em; text-transform: uppercase;">
             ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `SAVE ${Math.round(((initialOption.originalPrice - initialOption.price) / initialOption.originalPrice) * 100)}%` : ''}
           </span>
-        </div>
+        </div>` : ''}
         ${isFreeDeliveryEligible ? `<div style="font-size: 13px; color: #047857; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 6px;"><span>✓</span><span>Free Shipping Included across ${matchedRule?.stateScope === 'ALL' ? 'India' : (matchedRule?.stateScope || 'Tamil Nadu')}</span></div>` : (isDiscountedDeliveryEligible ? `<div style="font-size: 13px; color: #b45309; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 6px;"><span>✓</span><span>Special Rs. ${ruleFee} Delivery across ${matchedRule?.stateScope === 'ALL' ? 'India' : (matchedRule?.stateScope || 'Tamil Nadu')}</span></div>` : '')}
 
         <!-- Dynamic Combo Selection Box (Rendered synchronously to eliminate any popping or glitch) -->
