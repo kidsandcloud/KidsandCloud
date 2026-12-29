@@ -8733,6 +8733,58 @@ html body.checkout-page label {
   transform: translateY(-1px) !important;
 }
 
+/* Boutique Product Detail Page & Action Buttons */
+.detail-info .weight-pill {
+  border-radius: 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  color: #334155 !important;
+  transition: all 0.18s ease !important;
+}
+
+.detail-info .weight-pill.selected {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
+}
+
+.detail-info .qty-stepper {
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+
+.detail-info .btn-detail-cart {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16) !important;
+}
+
+.detail-info .btn-detail-cart:hover {
+  background: #1e293b !important;
+  border-color: #1e293b !important;
+}
+
+.detail-info .btn-detail-buy {
+  background: #047857 !important;
+  border-color: #047857 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 0 6px 16px rgba(4, 120, 87, 0.22) !important;
+}
+
+.detail-info .btn-detail-buy:hover {
+  background: #065f46 !important;
+  border-color: #065f46 !important;
+}
+
 @media (min-width: 769px) {
   html body .kc-brand-story-copy.kc-brand-story-copy p,
   html body .kc-brand-story-copy.kc-brand-story-copy li {
