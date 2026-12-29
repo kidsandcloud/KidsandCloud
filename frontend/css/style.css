@@ -8672,11 +8672,6 @@ html body.checkout-page label {
   font-size: 13.5px !important;
 }
 
-.home-categories-section .categories-grid {
-  gap: 8px !important;
-  justify-content: center !important;
-}
-
 @media (min-width: 769px) {
   html body .kc-brand-story-copy.kc-brand-story-copy p,
   html body .kc-brand-story-copy.kc-brand-story-copy li {
