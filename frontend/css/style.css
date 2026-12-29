@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400;500;600;700&family=Protest+Riot&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* ==========================================================================
    KidsandCloud — BABY & MOTHER CLOTHING E-COMMERCE DESIGN SYSTEM
@@ -8595,64 +8595,18 @@ body:not(.checkout-page) .product-reviews-header h3 {
   font-size: 16px !important;
 }
 
-/* Alkatra Bold (Requested Headings, Badges, Product Card Titles & Header Nav) */
+/* Global Boutique Clothing-Brand Font (Plus Jakarta Sans) */
+html body *:not(.star):not(.stars),
 html body .kc-fira-bold-italic.kc-fira-bold-italic,
 html body .detail-title.detail-title,
 html body .product-card .product-title,
 html body .product-card h3,
 html body #mainHeaderNavLinks .nav-link,
 html body #mainHeaderNavLinks a,
-html body .drawer-nav-list .drawer-nav-item {
-  font-family: 'Alkatra', system-ui, sans-serif !important;
-  font-weight: 700 !important;
-  font-style: normal !important;
-}
-
+html body .drawer-nav-list .drawer-nav-item,
 html body .kc-alkatra-normal.kc-alkatra-normal,
-html body.kc-alkatra-page *:not(.star):not(.stars),
-html body #mobileMenuDrawer,
-html body #mobileMenuDrawer *,
-html body #cartDrawer,
-html body #cartDrawer div,
-html body #cartDrawer span:not(.star):not(.stars),
-html body #cartDrawer button,
-html body #cartDrawer a,
-html body #cartDrawer p,
-html body .kc-wash-care-box li,
-html body .detail-info label,
-html body .detail-stock-indicator,
-html body .detail-stock-indicator span,
-html body #topRatingCount,
-html body #reviewsSummaryCard p,
-html body #writeReviewContainer p,
-html body .site-footer p,
-html body .site-footer a,
-html body .site-footer li,
-html body .site-footer span,
-html body .inaiyan-reviews-block .inaiyan-review-card p,
-html body .inaiyan-reviews-block .inaiyan-review-card span:not(.star):not(.stars) {
-  font-family: 'Alkatra', system-ui, sans-serif !important;
-  font-weight: 400 !important;
-  font-style: normal !important;
-}
-
-/* Alkatra (Brand Story Paragraph & Bullet List) */
-html body .kc-brand-story-copy.kc-brand-story-copy p,
-html body .kc-brand-story-copy.kc-brand-story-copy strong,
-html body .kc-brand-story-copy.kc-brand-story-copy li {
-  font-family: 'Alkatra', system-ui, sans-serif !important;
-  font-weight: 400 !important;
-  font-style: normal !important;
-}
-
-/* Protest Riot (Why Choose KidsandCloud? Heading & Marked Sections) */
-html body .kc-brand-story-copy.kc-brand-story-copy h3,
-html body #writeReviewContainer h3,
-html body #writeReviewContainer h4,
 html body .kc-protest-normal.kc-protest-normal {
-  font-family: 'Protest Riot', sans-serif !important;
-  font-weight: 400 !important;
-  font-style: normal !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
 
 html body .site-footer p,
