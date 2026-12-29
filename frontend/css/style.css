@@ -8088,7 +8088,7 @@ body:not(.checkout-page) h2:not(.checkout-header *),
 body:not(.checkout-page) .section-title,
 body:not(.checkout-page) .inaiyan-reviews-heading {
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-  font-family: 'Lora', Georgia, serif !important;
+  font-family: Georgia, serif !important;
   font-weight: 500 !important;
   font-size: clamp(26px, 3.8vw, 36px) !important;
   letter-spacing: -0.01em !important;
@@ -8099,7 +8099,7 @@ body:not(.checkout-page) .section-subtitle,
 body:not(.checkout-page) .section-eyebrow,
 body:not(.checkout-page) .hero-subtitle {
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-  font-family: 'Lora', Georgia, serif !important;
+  font-family: Georgia, serif !important;
   font-weight: 400 !important;
   font-size: clamp(16px, 2vw, 20px) !important;
   color: #475569 !important;
@@ -8313,7 +8313,7 @@ body:not(.checkout-page) a,
 body:not(.checkout-page) button,
 body:not(.checkout-page) span:not(.star):not(.stars) {
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-  font-family: 'Lora', Georgia, serif !important;
+  font-family: Georgia, serif !important;
 }
 
 .site-navbar .nav-links a,
@@ -8834,7 +8834,7 @@ body:not(.admin-page) textarea,
 body:not(.admin-page) li,
 body:not(.admin-page) label {
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-  font-family: 'Lora', Georgia, serif !important;
+  font-family: Georgia, serif !important;
   font-variant-numeric: lining-nums tabular-nums !important;
 }
 
