@@ -231,12 +231,15 @@ function renderProductDetail(prod) {
 
         <h1 class="detail-title">${prod.name}</h1>
 
-        <div class="product-rating" id="topProductRatingRow" style="margin-bottom: 8px; cursor: pointer;" onclick="scrollToReviewsSection()" title="Click to view verified customer reviews">
+        <style>
+          .kc-mobile-break { display: none; }
+          @media (max-width: 768px) { .kc-mobile-break { display: block; flex-basis: 100%; height: 0; } }
+        </style>
+        <div class="product-rating" id="topProductRatingRow" style="margin-bottom: 14px; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;" onclick="scrollToReviewsSection()" title="Click to view verified customer reviews">
           <span class="stars" id="topRatingStars" style="font-size: 18px; color: #cbd5e1;">☆☆☆☆☆</span>
           <span style="font-weight: 700; font-size: 16px; display: none;" id="topRatingScore"></span>
           <span class="review-count" id="topRatingCount" style="color: #64748b; font-weight: 500;">No reviews yet</span>
-        </div>
-        <div style="margin-bottom: 14px;">
+          <span class="kc-mobile-break"></span>
           <span id="kcRotatingHighlightBadge" class="badge badge-success kc-fira-bold-italic" style="background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-size: 10.5px; padding: 3px 8px; white-space: nowrap;">100% Premium Cotton</span>
         </div>
 
