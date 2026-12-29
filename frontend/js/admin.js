@@ -454,7 +454,7 @@ function switchAdminTab(tabName) {
     'coupons': 'Promotional Coupons & Discounts',
     'inventory': 'Inventory Alerts & Stock Warning',
     'bestsellers': 'Best Sellers & Stock Analytics',
-    'reviews': 'Customer Reviews & Cooking Experiences',
+    'reviews': 'Customer Reviews & Shopping Experiences',
     'gallery': 'Customer Moments Gallery',
     'announcement': 'Store Announcement Bar Manager',
     'websitecontrol': 'Website Control & Maintenance Mode Hub',
