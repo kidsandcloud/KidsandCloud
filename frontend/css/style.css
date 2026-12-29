@@ -8837,3 +8837,8 @@ body:not(.admin-page) label {
   font-family: 'Lora', Georgia, serif !important;
   font-variant-numeric: lining-nums tabular-nums !important;
 }
+
+body:not(.admin-page) {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
