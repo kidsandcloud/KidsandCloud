@@ -272,12 +272,15 @@ function renderProductDetail(prod) {
         </div>
 
         <!-- Price Display -->
-        <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px;">
-          <span id="detailPriceDisplay" style="font-size: 32px; font-weight: 800; color: var(--primary-hover);">
-            ₹${(prod.sizes || prod.weights || [{ price: 999 }])[0].price}
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px; flex-wrap: wrap;">
+          <span id="detailPriceDisplay" style="font-size: 28px; font-weight: 800; color: var(--primary-hover);">
+            Rs. ${initialOption.price || 999}
           </span>
-          <span id="detailOrigPriceDisplay" style="font-size: 18px; color: var(--text-light); text-decoration: line-through;">
-            ${(prod.sizes || prod.weights || [])[0]?.originalPrice ? `₹${(prod.sizes || prod.weights)[0].originalPrice}` : ''}
+          <span id="detailOrigPriceDisplay" style="font-size: 16px; color: var(--text-light); text-decoration: line-through;">
+            ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `Rs. ${initialOption.originalPrice}` : ''}
+          </span>
+          <span id="detailSaveBadge" style="display: ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? 'inline-block' : 'none'}; background: #dc2626; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.02em;">
+            ${initialOption.originalPrice && initialOption.originalPrice > initialOption.price ? `Save ${Math.round(((initialOption.originalPrice - initialOption.price) / initialOption.originalPrice) * 100)}%` : ''}
           </span>
           ${isFreeDeliveryEligible ? `<span class="badge" style="background:#dcfce7; color:#15803d; font-size:12px; font-weight:700; padding:4px 8px; border-radius:6px; border:1px solid #86efac; display:inline-flex; align-items:center; gap:4px;">🚚 FREE Delivery</span>` : (isDiscountedDeliveryEligible ? `<span class="badge" style="background:#fef3c7; color:#b45309; font-size:12px; font-weight:700; padding:4px 8px; border-radius:6px; border:1px solid #fde68a; display:inline-flex; align-items:center; gap:4px;">🚚 ₹${ruleFee} Delivery Offer</span>` : '')}
         </div>
@@ -383,12 +386,22 @@ function setDetailSize(size, price, origPrice, elem, stock) {
 
   const priceElem = document.getElementById('detailPriceDisplay');
   const origElem = document.getElementById('detailOrigPriceDisplay');
+  const saveBadge = document.getElementById('detailSaveBadge');
   const stockText = document.getElementById('detailStockText');
   const stockDot = document.getElementById('detailStockDot');
   const qtyInput = document.getElementById('detailQtyInput');
 
-  if (priceElem) priceElem.textContent = `₹${price}`;
-  if (origElem) origElem.textContent = origPrice ? `₹${origPrice}` : '';
+  if (priceElem) priceElem.textContent = `Rs. ${price}`;
+  if (origElem) origElem.textContent = (origPrice && origPrice > price) ? `Rs. ${origPrice}` : '';
+  if (saveBadge) {
+    if (origPrice && origPrice > price) {
+      const pct = Math.round(((origPrice - price) / origPrice) * 100);
+      saveBadge.textContent = `Save ${pct}%`;
+      saveBadge.style.display = 'inline-block';
+    } else {
+      saveBadge.style.display = 'none';
+    }
+  }
   if (stockText) {
     stockText.textContent = parsedStock === 1
       ? 'Hurry! Only 1 unit left'
