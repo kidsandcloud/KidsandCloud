@@ -193,11 +193,11 @@
                 .kc-float-field { position: relative; margin-bottom: 10px; }
                 .kc-float-label {
                   position: absolute;
-                  top: 12px;
+                  top: 11px;
                   left: 12px;
                   background: transparent;
                   padding: 0 4px;
-                  font-size: 13.5px;
+                  font-size: 12.5px;
                   font-weight: 400;
                   color: #64748b;
                   z-index: 2;
@@ -208,20 +208,20 @@
                 .kc-float-field .form-control:focus ~ .kc-float-label,
                 .kc-float-field .form-control:not(:placeholder-shown) ~ .kc-float-label,
                 .kc-float-field select.form-control ~ .kc-float-label {
-                  top: -7px;
+                  top: -6px;
                   left: 10px;
                   background: #ffffff;
                   padding: 0 5px;
-                  font-size: 11px;
+                  font-size: 10.5px;
                   font-weight: 500;
                   color: #475569;
                 }
                 .kc-float-field .form-control {
-                  height: 44px !important;
+                  height: 40px !important;
                   border: 1px solid #d1d5db !important;
                   border-radius: 8px !important;
-                  padding: 10px 12px !important;
-                  font-size: 14px !important;
+                  padding: 8px 12px !important;
+                  font-size: 13px !important;
                   color: #111827 !important;
                   background: #ffffff !important;
                   width: 100% !important;
@@ -233,7 +233,7 @@
                   outline: none !important;
                 }
               </style>
-              <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 14px;">Shipping Address</h3>
+              <h3 style="font-size: 14.5px; font-weight: 600; color: #111827; margin: 0 0 12px; letter-spacing: -0.01em;">Shipping Address</h3>
 
               <div class="kc-float-field">
                 <input type="text" id="custPincode" class="form-control" placeholder=" " required value="">
@@ -259,7 +259,7 @@
                 <label class="kc-float-label" for="custAddress">Flat, House no., Street, Landmark *</label>
               </div>
 
-              <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 14px;">Customer Information</h3>
+              <h3 style="font-size: 14.5px; font-weight: 600; color: #111827; margin: 0 0 12px; letter-spacing: -0.01em;">Customer Information</h3>
 
               <div class="kc-float-field">
                 <input type="text" id="custName" class="form-control" placeholder=" " required value="">
@@ -276,16 +276,16 @@
                 <label class="kc-float-label" for="custEmail">Email Address (for invoice receipt)</label>
               </div>
 
-              <h3 style="font-size: 16px; font-weight: 500; color: #111827; margin: 0 0 12px;">Shipping Method</h3>
-              <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; background: #ffffff; margin-bottom: 8px;">
-                <div style="display: flex; align-items: center; justify-content: space-between; font-weight: 600; color: #0f172a; font-size: 14px;">
-                  <div style="display: flex; align-items: center; gap: 10px;">
-                    <input type="radio" checked readonly style="accent-color: #0284c7; width: 16px; height: 16px;">
+              <h3 style="font-size: 14.5px; font-weight: 600; color: #111827; margin: 0 0 10px; letter-spacing: -0.01em;">Shipping Method</h3>
+              <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; background: #ffffff; margin-bottom: 8px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; font-weight: 600; color: #0f172a; font-size: 13px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <input type="radio" checked readonly style="accent-color: #0284c7; width: 15px; height: 15px;">
                     <span>🚚 Standard Shipping <span id="shippingMethodPriceTag" style="color:#475569; font-weight:600;"></span></span>
                   </div>
-                  <span id="shippingOfferBadge" style="display:none; color:#16a34a; font-size:12px; font-weight:700;">(Offer Applied)</span>
+                  <span id="shippingOfferBadge" style="display:none; color:#16a34a; font-size:11.5px; font-weight:700;">(Offer Applied)</span>
                 </div>
-                <div style="margin-top: 6px; padding-left: 26px; font-size: 12px; color: #64748b;">
+                <div style="margin-top: 6px; padding-left: 23px; font-size: 11.5px; color: #64748b;">
                   <span id="shippingMethodStatus" style="background: #f1f5f9; padding: 3px 10px; border-radius: 999px; display: inline-block;">Select State to calculate</span>
                 </div>
                 <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e5e7eb; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #475569;">
