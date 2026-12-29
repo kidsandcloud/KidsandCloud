@@ -8817,28 +8817,28 @@ html body.checkout-page label {
 }
 
 /* Editorial serif font (Cormorant Garamond) across storefront (excluding admin) with clean lining numbers */
-body:not(.admin-page),
-body:not(.admin-page) h1,
-body:not(.admin-page) h2,
-body:not(.admin-page) h3,
-body:not(.admin-page) h4,
-body:not(.admin-page) h5,
-body:not(.admin-page) h6,
-body:not(.admin-page) p,
-body:not(.admin-page) a,
-body:not(.admin-page) span,
-body:not(.admin-page) button,
-body:not(.admin-page) input,
-body:not(.admin-page) select,
-body:not(.admin-page) textarea,
-body:not(.admin-page) li,
-body:not(.admin-page) label {
+body:not(.admin-page):not(.checkout-page),
+body:not(.admin-page):not(.checkout-page) h1,
+body:not(.admin-page):not(.checkout-page) h2,
+body:not(.admin-page):not(.checkout-page) h3,
+body:not(.admin-page):not(.checkout-page) h4,
+body:not(.admin-page):not(.checkout-page) h5,
+body:not(.admin-page):not(.checkout-page) h6,
+body:not(.admin-page):not(.checkout-page) p,
+body:not(.admin-page):not(.checkout-page) a,
+body:not(.admin-page):not(.checkout-page) span,
+body:not(.admin-page):not(.checkout-page) button,
+body:not(.admin-page):not(.checkout-page) input,
+body:not(.admin-page):not(.checkout-page) select,
+body:not(.admin-page):not(.checkout-page) textarea,
+body:not(.admin-page):not(.checkout-page) li,
+body:not(.admin-page):not(.checkout-page) label {
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
   font-family: Georgia, serif !important;
   font-variant-numeric: lining-nums tabular-nums !important;
 }
 
-body:not(.admin-page) {
+body:not(.admin-page):not(.checkout-page) {
   font-size: 14.5px;
   line-height: 1.6;
 }
