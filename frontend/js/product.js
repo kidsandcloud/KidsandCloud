@@ -238,15 +238,9 @@ function renderProductDetail(prod) {
           <span class="badge badge-success kc-fira-bold-italic" style="margin-left: 10px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">100% Pure Organic Cotton</span>
         </div>
 
-        <div class="detail-stock-indicator">
+        <div class="detail-stock-indicator" style="margin-bottom: 16px;">
           <span class="stock-dot" id="detailStockDot" style="background:${stockBadgeColor};"></span>
           <span id="detailStockText" style="font-weight:700 !important;color:${initialStock === 1 ? '#ea580c' : (initialStock > 1 ? '#0f172a' : '#dc2626')};">${stockLabelText}</span>
-        </div>
-
-        ${prod.description ? `<p class="detail-desc kc-alkatra-normal" style="margin: 6px 0 8px;">${prod.description}</p>` : ''}
-
-        <div class="kc-alkatra-normal" style="margin: 4px 0 18px; font-size: 13px; font-weight: 400; line-height: 1.6; color: #334155;">
-          ${(escapeHtml(prod.ingredients || '100% Pure organic cotton and skin-friendly baby-safe fabric with zero harmful chemicals.')).replace(/\n/g, '<br>')}
         </div>
 
         <!-- Size Selection -->
@@ -330,14 +324,25 @@ function renderProductDetail(prod) {
           </div>
         </div>
 
-        <div class="kc-wash-care-box" style="border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: 4px;">
-          <h3 class="kc-fira-bold-italic" style="font-size: 14px !important; margin: 0 0 8px; color: #0f172a; text-transform: uppercase; letter-spacing: 0.03em;">Wash &amp; Care Instructions</h3>
-          <ul class="kc-alkatra-normal" style="list-style: none; margin: 0; padding-left: 0; font-size: 13.5px; line-height: 1.65; color: #111827;">
-            <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Gentle cold hand wash or delicate cycle with mild, baby-safe detergent.</li>
-            <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Do not bleach, soak harshly, or wring dry.</li>
-            <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Line dry in shade to preserve fabric softness and natural colour.</li>
-            <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Steam or warm iron on low heat from the reverse side.</li>
-          </ul>
+        <div class="kc-wash-care-box" style="margin-top: 14px;">
+          <div style="display: flex; border-bottom: 1px solid #e5e7eb; margin-bottom: 14px;">
+            <button type="button" id="kcTabDetailsBtn" onclick="document.getElementById('kcTabDetailsPane').style.display='block';document.getElementById('kcTabCarePane').style.display='none';this.style.borderBottom='2px solid #111827';this.style.color='#111827';document.getElementById('kcTabCareBtn').style.borderBottom='2px solid transparent';document.getElementById('kcTabCareBtn').style.color='#64748b';" style="background: none; border: none; border-bottom: 2px solid #111827; padding: 10px 18px; font-size: 14px; font-weight: 700; color: #111827; cursor: pointer; text-decoration: underline; text-underline-offset: 4px;">Details</button>
+            <button type="button" id="kcTabCareBtn" onclick="document.getElementById('kcTabDetailsPane').style.display='none';document.getElementById('kcTabCarePane').style.display='block';this.style.borderBottom='2px solid #111827';this.style.color='#111827';document.getElementById('kcTabDetailsBtn').style.borderBottom='2px solid transparent';document.getElementById('kcTabDetailsBtn').style.color='#64748b';" style="background: none; border: none; border-bottom: 2px solid transparent; padding: 10px 18px; font-size: 14px; font-weight: 700; color: #64748b; cursor: pointer; text-decoration: underline; text-underline-offset: 4px;">Wash &amp; Care</button>
+          </div>
+          <div id="kcTabDetailsPane" style="font-size: 14px; line-height: 1.7; color: #1e293b;">
+            ${prod.description ? `<p class="detail-desc" style="margin: 0 0 10px;">${prod.description}</p>` : ''}
+            <div style="font-size: 13.5px; line-height: 1.65; color: #334155;">
+              ${(escapeHtml(prod.ingredients || '100% Pure organic cotton and skin-friendly baby-safe fabric with zero harmful chemicals.')).replace(/\n/g, '<br>')}
+            </div>
+          </div>
+          <div id="kcTabCarePane" style="display: none;">
+            <ul style="list-style: none; margin: 0; padding-left: 0; font-size: 13.5px; line-height: 1.7; color: #111827;">
+              <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Gentle cold hand wash or delicate cycle with mild, baby-safe detergent.</li>
+              <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Do not bleach, soak harshly, or wring dry.</li>
+              <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Line dry in shade to preserve fabric softness and natural colour.</li>
+              <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Steam or warm iron on low heat from the reverse side.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
