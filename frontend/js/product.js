@@ -334,11 +334,11 @@ function renderProductDetail(prod) {
             </div>
           </div>
           <div id="kcTabCarePane" style="display: none;">
-            <ul style="list-style: none; margin: 0; padding-left: 0; font-size: 13.5px; font-weight: 700; line-height: 1.7; color: #111827;">
-              <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Gentle cold hand wash or delicate cycle with mild, baby-safe detergent.</li>
-              <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Do not bleach, soak harshly, or wring dry.</li>
-              <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Line dry in shade to preserve fabric softness and natural colour.</li>
-              <li><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Steam or warm iron on low heat from the reverse side.</li>
+            <ul style="list-style: none; margin: 0; padding-left: 0; font-size: 13.5px; font-weight: 700 !important; line-height: 1.7; color: #111827;">
+              <li style="font-weight: 700 !important;"><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Gentle cold hand wash or delicate cycle with mild, baby-safe detergent.</li>
+              <li style="font-weight: 700 !important;"><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Do not bleach, soak harshly, or wring dry.</li>
+              <li style="font-weight: 700 !important;"><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Line dry in shade to preserve fabric softness and natural colour.</li>
+              <li style="font-weight: 700 !important;"><strong style="color: #000000; font-weight: 900; margin-right: 4px;">✓</strong> Steam or warm iron on low heat from the reverse side.</li>
             </ul>
           </div>
         </div>
